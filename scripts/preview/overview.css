@@ -69,6 +69,7 @@ p { margin: 0.75rem 0 0; color: var(--muted); }
 }
 .walkthrough img { display: block; width: 100%; height: auto; border-radius: 0.7rem 0.7rem 0 0; cursor: zoom-in; }
 .walkthrough span { display: block; padding: 0.7rem; }
+.walkthrough-note { font-size: 0.875rem; }
 
 .workflow { border-top: 1px solid var(--line); padding-block: 2.75rem 3.5rem; }
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }

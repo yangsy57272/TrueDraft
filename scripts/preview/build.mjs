@@ -1,6 +1,6 @@
 import { build } from "esbuild";
 import { mkdir, writeFile, cp, access } from "node:fs/promises";
-import { overviewPages, renderOverview } from "./overview.mjs";
+import { overviewPages, renderOverview, walkthroughFile } from "./overview.mjs";
 
 const out = "dist/preview";
 await mkdir(out, { recursive: true });
@@ -19,7 +19,12 @@ for (const { language, filename } of overviewPages) {
   await writeFile(`${out}/${filename}`, renderOverview(language));
 }
 await cp("scripts/preview/overview.css", `${out}/overview.css`);
-await cp("public/showcase/walkthrough-overview.jpg", `${out}/walkthrough-overview.jpg`);
+for (const { language } of overviewPages) {
+  for (const kind of ["overview", "full"]) {
+    const file = walkthroughFile(kind, language);
+    await cp(`public/showcase/${file}`, `${out}/${file}`);
+  }
+}
 await writeFile(
   `${out}/demo.html`,
   `<!doctype html>

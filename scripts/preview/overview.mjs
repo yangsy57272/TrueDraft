@@ -14,8 +14,9 @@ const translations = {
     intro: "Follow a fictional student through the seven-step application journey in the full TrueDraft app.",
     download: "Download for desktop",
     platforms: "macOS, Windows, and Linux · AI feedback is optional",
-    walkthroughAlt: "TrueDraft screenshots showing sign-in, profile building, major exploration, how to read the Common Data Set, school search, list building, essay feedback, application tracking, privacy settings, and the Chinese interface.",
-    fullSize: "View the full-size walkthrough image",
+    walkthroughAlt: "Three screens from the TrueDraft desktop app: Reach, Target and Safety college suggestions with the admit rate and score range behind each; today’s focus with up to three timed tasks; and essay feedback that quotes the student’s draft, with notes in Chinese.",
+    fullSize: "See all seven steps in the full walkthrough",
+    walkthroughNote: "Fictional student and essay. The feedback shown is TrueDraft’s prepared example, not a live AI response.",
     workflow: "From your shortlist to your next revision",
     features: [
       ["Build your college list", "Explore schools and programs across six application systems. See the evidence behind suggested Reach, Target, and Safety groupings, then choose your own labels."],
@@ -43,8 +44,9 @@ const translations = {
     intro: "跟随一位虚构学生，看看如何用完整版 TrueDraft 完成大学申请的七个步骤。",
     download: "下载桌面版",
     platforms: "支持 macOS、Windows 和 Linux · 可选用 AI 反馈",
-    walkthroughAlt: "TrueDraft 截图展示了登录、建立个人档案、探索专业、解读 Common Data Set、搜索院校、建立选校名单、文书反馈、跟踪申请进度、隐私设置和中文界面。",
-    fullSize: "查看原尺寸流程图",
+    walkthroughAlt: "TrueDraft 桌面版的三张截图：附录取率和成绩区间依据的冲刺、匹配、保底院校建议；最多三项限时任务的今日安排；以及引用学生原文、附中文说明的文书反馈。",
+    fullSize: "查看完整七步导览",
+    walkthroughNote: "学生和文书均为虚构。图中反馈为 TrueDraft 预先写好的示例，并非实时 AI 回复。",
     workflow: "从选校到修改文书",
     features: [
       ["建立选校名单", "查询六个申请体系的院校和专业，查看冲刺、匹配和保底分组的依据，并为自己的名单调整分组。"],
@@ -63,6 +65,9 @@ const translations = {
     source: "GitHub 源代码",
   },
 };
+
+/** Walkthrough images: a three-screen hero and the full seven-step board, per language. */
+export const walkthroughFile = (kind, language) => `walkthrough-${kind}${language === "en" ? "" : `.${language}`}.jpg`;
 
 export const overviewPages = [
   { language: "en", filename: "index.html" },
@@ -107,10 +112,11 @@ export function renderOverview(language) {
       <a class="eyebrow" href="${release}">${copy.release}</a>
       <h1 id="title">${copy.headline}</h1>
       <p class="intro">${copy.intro}</p>
-      <a class="walkthrough" href="./walkthrough-overview.jpg">
-        <img src="./walkthrough-overview.jpg" width="1800" height="1316" alt="${copy.walkthroughAlt}">
+      <a class="walkthrough" href="./${walkthroughFile("full", language)}">
+        <img src="./${walkthroughFile("overview", language)}" width="2400" height="1068" alt="${copy.walkthroughAlt}">
         <span>${copy.fullSize}</span>
       </a>
+      <p class="walkthrough-note">${copy.walkthroughNote}</p>
       <div class="actions">
         <a class="button primary" href="${release}">${copy.download}</a>
       </div>

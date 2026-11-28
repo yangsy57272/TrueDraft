@@ -1,6 +1,6 @@
 # TrueDraft
 
-[Try the interactive demo](https://yangsy57272.github.io/TrueDraft/) · [Download](https://github.com/yangsy57272/TrueDraft/releases) · [简体中文](README.zh-CN.md) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/yangsy57272/TrueDraft/issues)
+[Product overview](https://yangsy57272.github.io/TrueDraft/) · [Interactive demo](https://yangsy57272.github.io/TrueDraft/demo.html) · [Download](https://github.com/yangsy57272/TrueDraft/releases) · [简体中文](README.zh-CN.md) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/yangsy57272/TrueDraft/issues)
 
 **Your story. Your voice. Clearer feedback.**
 
@@ -21,7 +21,7 @@ TrueDraft is designed to support your writing and decisions. AI can make mistake
 
 ## Try it in your browser
 
-**[Open the interactive demo](https://yangsy57272.github.io/TrueDraft/)** — no account or AI key needed. Explore a fictional college list, today’s work, a quoted essay comment, and a revision comparison. English and Chinese are available. Changes reset on reload.
+**[Open the interactive demo](https://yangsy57272.github.io/TrueDraft/demo.html)** — no account or AI key needed. Explore a fictional college list, today’s work, a quoted essay comment, and a revision comparison. English and Chinese are available. Changes reset on reload.
 
 [Watch the short walkthrough](https://yangsy57272.github.io/TrueDraft/demo-tour.webm) · [Quality methods and limits](docs/QUALITY.md) · [What’s new in 0.2.0](RELEASE_NOTES.md)
 

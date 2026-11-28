@@ -1,5 +1,7 @@
 import { build } from "esbuild";
 import { mkdir, writeFile, cp, access } from "node:fs/promises";
+import { overviewPages, renderOverview } from "./overview.mjs";
+
 const out = "dist/preview";
 await mkdir(out, { recursive: true });
 await build({
@@ -13,10 +15,15 @@ await build({
   define: { "process.env.NODE_ENV": '"production"' },
   legalComments: "linked",
 });
+for (const { language, filename } of overviewPages) {
+  await writeFile(`${out}/${filename}`, renderOverview(language));
+}
+await cp("scripts/preview/overview.css", `${out}/overview.css`);
+await cp("docs/images/application-centre.png", `${out}/application-centre.png`);
 await writeFile(
-  `${out}/index.html`,
+  `${out}/demo.html`,
   `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Try TrueDraft: an open-source college application planner and AI essay coach. Explore a fictional college list, day plan, and essay revision. No sign-in required."><meta name="theme-color" content="#182c2b"><meta property="og:title" content="TrueDraft — Your next clear step"><meta property="og:description" content="A college application journey you can try without signing in. English and Chinese. Open source."><meta property="og:type" content="website"><meta property="og:url" content="https://yangsy57272.github.io/TrueDraft/"><meta property="og:image" content="https://yangsy57272.github.io/TrueDraft/social-preview.png"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>TrueDraft — College applications, with a clearer next step</title><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./demo.css"><style>body{margin:0}*{box-sizing:border-box}a.skip{position:absolute;top:-100px;left:12px}a.skip:focus{top:12px;z-index:100;background:white;padding:10px}</style></head><body><a href="#main" class="skip">Skip to content</a><main id="main" tabindex="-1"><div id="demo"></div></main><noscript>This interactive demo requires JavaScript. <a href="https://github.com/yangsy57272/TrueDraft">Read about TrueDraft on GitHub</a>.</noscript><script type="module" src="./demo.js"></script></body></html>`,
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Try TrueDraft: an open-source college application planner and AI essay coach. Explore a fictional college list, day plan, and essay revision. No sign-in required."><meta name="theme-color" content="#182c2b"><meta property="og:title" content="TrueDraft — Your next clear step"><meta property="og:description" content="A college application journey you can try without signing in. English and Chinese. Open source."><meta property="og:type" content="website"><meta property="og:url" content="https://yangsy57272.github.io/TrueDraft/demo.html"><meta property="og:image" content="https://yangsy57272.github.io/TrueDraft/social-preview.png"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>TrueDraft — Interactive demo</title><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./demo.css"><style>body{margin:0}*{box-sizing:border-box}a.skip{position:absolute;top:-100px;left:12px}a.skip:focus{top:12px;z-index:100;background:white;padding:10px}.preview-nav{padding:8px 16px;background:#182c2b;font:14px/1.5 system-ui,sans-serif}.preview-nav a{color:white;text-underline-offset:3px}.preview-nav a+a{margin-left:16px}</style></head><body><a href="#main" class="skip">Skip to content</a><nav class="preview-nav" aria-label="TrueDraft overview"><a href="./">Product overview</a><a href="./overview.zh-CN.html" lang="zh-CN">产品概览</a></nav><main id="main" tabindex="-1"><div id="demo"></div></main><noscript>This interactive demo requires JavaScript. <a href="https://github.com/yangsy57272/TrueDraft">Read about TrueDraft on GitHub</a>.</noscript><script type="module" src="./demo.js"></script></body></html>`,
 );
 await writeFile(
   `${out}/icon.svg`,
@@ -29,7 +36,7 @@ await writeFile(
 );
 await writeFile(
   `${out}/sitemap.xml`,
-  '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://yangsy57272.github.io/TrueDraft/</loc></url></urlset>',
+  '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://yangsy57272.github.io/TrueDraft/</loc></url><url><loc>https://yangsy57272.github.io/TrueDraft/overview.zh-CN.html</loc></url><url><loc>https://yangsy57272.github.io/TrueDraft/demo.html</loc></url></urlset>',
 );
 for (const name of ["social-preview.png", "demo-tour.webm"]) {
   try {

@@ -11,7 +11,11 @@ const context = await browser.newContext({
 });
 const page = await context.newPage();
 const video = page.video();
-await page.goto(process.env.PREVIEW_URL || "http://localhost:4173");
+const demoUrl = new URL(process.env.PREVIEW_URL || "http://localhost:4173/");
+if (!demoUrl.pathname.endsWith(".html")) {
+  demoUrl.pathname = demoUrl.pathname.replace(/\/?$/, "/demo.html");
+}
+await page.goto(demoUrl.href);
 await page.getByRole("heading", { name: /A little less overwhelm/ }).waitFor();
 await page.waitForTimeout(4000);
 await page.locator(".td-section-heading").scrollIntoViewIfNeeded();

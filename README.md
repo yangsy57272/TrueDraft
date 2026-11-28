@@ -12,10 +12,13 @@ Whether you are choosing a major or polishing a final draft, TrueDraft helps you
 
 ## What you can do
 
-- **Explore majors and colleges.** Build a profile of your interests and activities, compare schools, and understand the data behind suggested matches. Research covers the U.S., U.K., Hong Kong, Canada, Australia, and Singapore, with coverage varying by system.
-- **Plan your applications.** Keep a college list, deadlines, document checklists, follow-ups, and application statuses together. Estimate costs and remaining work.
-- **Develop your essays.** Use writing guides and supplemental prompts, save drafts automatically, compare versions, and export your writing.
-- **Get optional AI coaching.** Unpack a prompt, brainstorm ideas, request passage feedback, and turn suggestions into a revision plan. Feedback is available in English, Chinese, or both.
+- **Start from what you've done.** Build a profile of courses, activities and interests (or paste a CV and review what is extracted), then shortlist possible majors.
+- **Find colleges for your majors.** Search 1,573 U.S. colleges plus programmes in the U.K., Hong Kong, Canada, Australia and Singapore. Reach / Target / Safety suggestions show the evidence behind them — admit rate, where your score sits, graduation rate — and you choose the label.
+- **Check the numbers yourself.** School pages show the college's own Common Data Set and U.S. Department of Education data, each value marked with its source and year.
+- **Plan your applications.** Keep your list, application rounds, checklists and deadlines together. Dates are filled automatically only when two official publications agree, with links. See costs per school (unknown fees stay visibly unknown) and the work that remains.
+- **Know what to do today.** The action centre picks up to three ready tasks that fit the time you have set aside, and says why each comes first.
+- **Write and revise your essays.** Use a personal statement guide and 2026–27 supplemental prompts for 134 colleges; start a draft from any prompt. Drafts save automatically; compare versions word by word and export your writing.
+- **Get optional AI coaching.** Unpack a prompt, brainstorm, request feedback that quotes your own sentences, and turn it into a revision plan — in English, Chinese or both. AI never writes the essay for you.
 
 TrueDraft is designed to support your writing and decisions. AI can make mistakes; review its suggestions and confirm current requirements with each college. School groupings are planning aids, and a “Safety” label guarantees neither admission nor affordability.
 
@@ -23,21 +26,23 @@ TrueDraft is designed to support your writing and decisions. AI can make mistake
 
 **[Open the interactive demo](https://yangsy57272.github.io/TrueDraft/demo.html)** — no account or AI key needed. Explore a fictional college list, today’s work, a quoted essay comment, and a revision comparison. English and Chinese are available. Changes reset on reload.
 
-[Watch the short walkthrough](https://yangsy57272.github.io/TrueDraft/demo-tour.webm) · [Quality methods and limits](docs/QUALITY.md) · [What’s new in 0.2.0](RELEASE_NOTES.md)
+[See the seven-step walkthrough](https://yangsy57272.github.io/TrueDraft/walkthrough-full.jpg) · [Watch the short demo tour](https://yangsy57272.github.io/TrueDraft/demo-tour.webm) · [Quality methods and limits](docs/QUALITY.md) · [What’s new in 0.2.0](RELEASE_NOTES.md)
 
 ## Screenshots
 
-Explore colleges with search, filters, and sourced data.
+These come from the desktop app with a fictional student. College figures are TrueDraft's sourced data; the essay and its feedback are the [prepared example](docs/EXAMPLE_FEEDBACK.md), not a live AI response.
 
-![College explorer with filters and school comparison options](docs/images/college-explorer.png)
+Reach, Target and Safety suggestions for your majors, with the evidence behind each.
 
-Read structured feedback alongside a draft, with English and Chinese options. This built-in example is fictional and hand-written, rather than a live AI response.
+![Reach, Target and Safety college suggestions showing admit rates, score ranges and graduation rates](docs/images/recommendations.png)
 
-![Fictional sample essay beside bilingual feedback](docs/images/sample-feedback.png)
+Today's focus: up to three ready tasks that fit the time you set aside, with the reason for each.
 
-See application progress, checklists, and next steps together. The schools and application records below are fictional demonstration data.
+![Application action centre showing today's focus with three timed tasks](docs/images/todays-focus.png)
 
-![Application action centre showing next steps for fictional colleges](docs/images/application-centre.png)
+Feedback that quotes your draft, with one priority, revision tasks and optional Chinese notes.
+
+![Essay workspace with the draft beside its most important revision and revision tasks](docs/images/essay-feedback.png)
 
 ## Try the desktop app
 

@@ -1,7 +1,7 @@
 const site = "https://yangsy57272.github.io/TrueDraft/";
 const repo = "https://github.com/yangsy57272/TrueDraft";
 const release = `${repo}/releases/tag/desktop-v0.2.0`;
-const example = `${repo}/blob/a58ceee4ef71d8861950f72acce3843f6c9c320d/docs/EXAMPLE_FEEDBACK.md`;
+const example = `${repo}/blob/main/docs/EXAMPLE_FEEDBACK.md`;
 
 const translations = {
   en: {

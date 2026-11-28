@@ -19,7 +19,7 @@ for (const { language, filename } of overviewPages) {
   await writeFile(`${out}/${filename}`, renderOverview(language));
 }
 await cp("scripts/preview/overview.css", `${out}/overview.css`);
-await cp("docs/images/application-centre.png", `${out}/application-centre.png`);
+await cp("public/showcase/walkthrough-overview.jpg", `${out}/walkthrough-overview.jpg`);
 await writeFile(
   `${out}/demo.html`,
   `<!doctype html>

@@ -10,13 +10,13 @@ const translations = {
     skip: "Skip to content",
     language: "简体中文",
     release: "Latest release · v0.2.0",
-    headline: "A clearer next step for your college applications.",
-    intro: "TrueDraft brings your college shortlist, deadlines, budget, and essay drafts into one workspace. Get feedback in English or Simplified Chinese and revise in your own voice.",
+    headline: "From “who am I?” to submitted applications",
+    intro: "Follow a fictional student through the seven steps of the TrueDraft application journey.",
     demo: "Try the interactive demo",
     download: "Download for desktop",
     platforms: "macOS, Windows, and Linux · AI feedback is optional",
-    screenshotAlt: "TrueDraft’s application action centre showing priorities, available work time, and upcoming tasks",
-    screenshotCaption: "The application action centre in TrueDraft.",
+    walkthroughAlt: "TrueDraft screenshots showing sign-in, profile building, major exploration, how to read the Common Data Set, school search, list building, essay feedback, application tracking, privacy settings, and the Chinese interface.",
+    fullSize: "View the full-size walkthrough image",
     workflow: "From your shortlist to your next revision",
     features: [
       ["Build your college list", "Explore schools and programs across six application systems. See the evidence behind suggested Reach, Target, and Safety groupings, then choose your own labels."],
@@ -40,13 +40,13 @@ const translations = {
     skip: "跳转到主要内容",
     language: "English",
     release: "最新发布 · v0.2.0",
-    headline: "让大学申请的下一步更清楚。",
-    intro: "在同一个工作台管理选校名单、截止日期、预算和文书草稿。你可以用简体中文或英文查看反馈，保留自己的表达方式。",
+    headline: "从「我是谁」到提交大学申请",
+    intro: "跟随一位虚构学生，看看如何用 TrueDraft 完成大学申请的七个步骤。",
     demo: "打开互动演示",
     download: "下载桌面版",
     platforms: "支持 macOS、Windows 和 Linux · 可选用 AI 反馈",
-    screenshotAlt: "TrueDraft 申请行动中心，显示优先事项、可用时间和待办任务",
-    screenshotCaption: "TrueDraft 的申请行动中心。",
+    walkthroughAlt: "TrueDraft 截图展示了登录、建立个人档案、探索专业、解读 Common Data Set、搜索院校、建立选校名单、文书反馈、跟踪申请进度、隐私设置和中文界面。",
+    fullSize: "查看原尺寸流程图",
     workflow: "从选校到修改文书",
     features: [
       ["建立选校名单", "查询六个申请体系的院校和专业，查看冲刺、匹配和保底分组的依据，并为自己的名单调整分组。"],
@@ -106,20 +106,18 @@ export function renderOverview(language) {
   </header>
   <main id="main" tabindex="-1">
     <section class="shell hero" aria-labelledby="title">
-      <div>
-        <a class="eyebrow" href="${release}">${copy.release}</a>
-        <h1 id="title">${copy.headline}</h1>
-        <p class="intro">${copy.intro}</p>
-        <div class="actions">
-          <a class="button primary" href="./demo.html">${copy.demo}</a>
-          <a class="button secondary" href="${release}">${copy.download}</a>
-        </div>
-        <p class="platforms">${copy.platforms}</p>
+      <a class="eyebrow" href="${release}">${copy.release}</a>
+      <h1 id="title">${copy.headline}</h1>
+      <p class="intro">${copy.intro}</p>
+      <a class="walkthrough" href="./walkthrough-overview.jpg">
+        <img src="./walkthrough-overview.jpg" width="1800" height="1316" alt="${copy.walkthroughAlt}">
+        <span>${copy.fullSize}</span>
+      </a>
+      <div class="actions">
+        <a class="button primary" href="./demo.html">${copy.demo}</a>
+        <a class="button secondary" href="${release}">${copy.download}</a>
       </div>
-      <figure>
-        <img class="screenshot" src="./application-centre.png" width="1440" height="1000" alt="${copy.screenshotAlt}">
-        <figcaption>${copy.screenshotCaption}</figcaption>
-      </figure>
+      <p class="platforms">${copy.platforms}</p>
     </section>
     <section class="shell workflow" aria-labelledby="workflow">
       <h2 id="workflow">${copy.workflow}</h2>

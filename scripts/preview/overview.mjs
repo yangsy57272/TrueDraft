@@ -6,13 +6,12 @@ const example = `${repo}/blob/a58ceee4ef71d8861950f72acce3843f6c9c320d/docs/EXAM
 const translations = {
   en: {
     title: "TrueDraft — College application planner and essay coach",
-    description: "Explore TrueDraft, a bilingual college application planner and essay feedback tool. See what’s new in v0.2.0, try the interactive demo, or download the desktop app.",
+    description: "Explore TrueDraft, a bilingual college application planner and essay feedback tool. See the full desktop app in a visual walkthrough and download v0.2.0.",
     skip: "Skip to content",
     language: "简体中文",
     release: "Latest release · v0.2.0",
     headline: "From “who am I?” to submitted applications",
-    intro: "Follow a fictional student through the seven steps of the TrueDraft application journey.",
-    demo: "Try the interactive demo",
+    intro: "Follow a fictional student through the seven-step application journey in the full TrueDraft app.",
     download: "Download for desktop",
     platforms: "macOS, Windows, and Linux · AI feedback is optional",
     walkthroughAlt: "TrueDraft screenshots showing sign-in, profile building, major exploration, how to read the Common Data Set, school search, list building, essay feedback, application tracking, privacy settings, and the Chinese interface.",
@@ -29,20 +28,19 @@ const translations = {
     exampleFeedback: "The feedback asks the student to stay with one real exchange: what they thought at first, what their classmate heard differently, and what the student was still unsure about.",
     exampleLink: "Read the full illustrative draft and feedback",
     localTitle: "Your drafts stay on your device",
-    localText: "The desktop app stores your drafts locally. If you enable a cloud AI provider, it receives the text you submit for feedback. The browser demo uses fictional data and works without an account or AI key.",
+    localText: "The desktop app stores your drafts locally. If you enable a cloud AI provider, it receives the text you submit for feedback.",
     guide: "Installation and backup guide",
     notes: "Release notes",
     source: "Source on GitHub",
   },
   "zh-CN": {
     title: "TrueDraft — 大学申请规划与文书反馈",
-    description: "了解中英双语大学申请工具 TrueDraft，查看 v0.2.0 的更新、体验互动演示，或下载桌面版。",
+    description: "通过截图了解中英双语大学申请工具 TrueDraft 的完整流程，并下载 v0.2.0 桌面版。",
     skip: "跳转到主要内容",
     language: "English",
     release: "最新发布 · v0.2.0",
     headline: "从「我是谁」到提交大学申请",
-    intro: "跟随一位虚构学生，看看如何用 TrueDraft 完成大学申请的七个步骤。",
-    demo: "打开互动演示",
+    intro: "跟随一位虚构学生，看看如何用完整版 TrueDraft 完成大学申请的七个步骤。",
     download: "下载桌面版",
     platforms: "支持 macOS、Windows 和 Linux · 可选用 AI 反馈",
     walkthroughAlt: "TrueDraft 截图展示了登录、建立个人档案、探索专业、解读 Common Data Set、搜索院校、建立选校名单、文书反馈、跟踪申请进度、隐私设置和中文界面。",
@@ -59,7 +57,7 @@ const translations = {
     exampleFeedback: "反馈建议选一个真实的交流片段写清楚：自己最初是怎么理解的，同学听出了什么不同的语气，还有哪些地方没有想明白。",
     exampleLink: "阅读完整示例草稿与反馈（英文）",
     localTitle: "草稿保存在你的设备上",
-    localText: "桌面版把草稿保存在本机。如果启用云端 AI 服务，服务商会收到你主动提交以获取反馈的文字。网页演示使用虚构数据，无需账号或 AI 密钥。",
+    localText: "桌面版把草稿保存在本机。如果启用云端 AI 服务，服务商会收到你主动提交以获取反馈的文字。",
     guide: "安装与备份指南",
     notes: "版本更新说明",
     source: "GitHub 源代码",
@@ -114,8 +112,7 @@ export function renderOverview(language) {
         <span>${copy.fullSize}</span>
       </a>
       <div class="actions">
-        <a class="button primary" href="./demo.html">${copy.demo}</a>
-        <a class="button secondary" href="${release}">${copy.download}</a>
+        <a class="button primary" href="${release}">${copy.download}</a>
       </div>
       <p class="platforms">${copy.platforms}</p>
     </section>

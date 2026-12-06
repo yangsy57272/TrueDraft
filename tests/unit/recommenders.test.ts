@@ -12,10 +12,13 @@ const SCHOOLS: RecSchool[] = [
 const rec = (o: Record<string, unknown>) => recommenderSchema.parse({ id: "r1", name: "Ms. Li", ...o });
 
 describe("recommender tasks", () => {
-  it("uses the earliest open application deadline among active linked schools", () => {
-    const { linked, due } = linkedSchools(rec({ entryIds: ["e1", "e2", "e3"] }), SCHOOLS);
+  it("uses the earliest upcoming application deadline among active linked schools", () => {
+    const { linked, due } = linkedSchools(rec({ entryIds: ["e1", "e2", "e3"] }), SCHOOLS, "2026-10-01");
     expect(linked.map((s) => s.name)).toEqual(["College A", "College B"]);
     expect(due).toBe("2026-11-30");
+    // A deadline that has passed is no longer a letter target.
+    expect(linkedSchools(rec({ entryIds: ["e1", "e2"] }), SCHOOLS, "2026-12-06").due).toBe("2027-01-05");
+    expect(recommenderTasks([rec({ entryIds: ["e2"] })], SCHOOLS, "2026-12-06")[0]).toMatchObject({ kind: "ask", targetDate: "2026-12-06", late: false, dueDate: null });
   });
 
   it("asks six weeks ahead, and flags a late ask", () => {
@@ -51,7 +54,7 @@ describe("brag sheet", () => {
   };
 
   it("lists linked schools by deadline, related courses and the student's own entries", () => {
-    const text = bragSheet(profile, rec({ subject: "Physics", entryIds: ["e1", "e2"] }), SCHOOLS, "Mei");
+    const text = bragSheet(profile, rec({ subject: "Physics", entryIds: ["e1", "e2"] }), SCHOOLS, "2026-10-01", "Mei");
     expect(text).toContain("Dear Ms. Li,");
     expect(text.indexOf("College B — application deadline 2026-11-30")).toBeLessThan(text.indexOf("College A — application deadline 2027-01-05"));
     expect(text).toContain("Courses related to Physics:\n- Physics HL (7)");

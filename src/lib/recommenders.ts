@@ -20,17 +20,22 @@ export type RecTask = { id: string; recommenderId: string; name: string; kind: R
 const APPLICATION_TYPES = new Set(["application", "early_action", "early_decision", "early_decision_2", "restrictive_early_action"]);
 const CLOSED = new Set(["denied", "withdrawn"]);
 
-/** The linked schools still in play, and the earliest open application deadline among them. */
-export function linkedSchools(r: Pick<Recommender, "entryIds">, schools: RecSchool[]) {
+/** The next open application deadline for a school on or after `today` (past dates are the planner's warnings, not letter targets). */
+export function nextDeadline(s: RecSchool, today: string) {
+  return s.deadlines.filter((d) => !d.done && APPLICATION_TYPES.has(d.type) && d.date >= today).map((d) => d.date).sort()[0] ?? null;
+}
+
+/** The linked schools still in play, and the earliest upcoming application deadline among them. */
+export function linkedSchools(r: Pick<Recommender, "entryIds">, schools: RecSchool[], today: string) {
   const linked = schools.filter((s) => r.entryIds.includes(s.id) && !CLOSED.has(s.status));
-  const dates = linked.flatMap((s) => s.deadlines.filter((d) => !d.done && APPLICATION_TYPES.has(d.type)).map((d) => d.date)).sort();
+  const dates = linked.map((s) => nextDeadline(s, today)).filter((d): d is string => Boolean(d)).sort();
   return { linked, due: dates[0] ?? null };
 }
 
 export function recommenderTasks(recommenders: Recommender[], schools: RecSchool[], today: string): RecTask[] {
   const tasks: RecTask[] = [];
   for (const r of recommenders) {
-    const { linked, due } = linkedSchools(r, schools);
+    const { linked, due } = linkedSchools(r, schools, today);
     if (!linked.length) continue;
     const base = { recommenderId: r.id, name: r.name, schools: linked.map((s) => s.name), dueDate: due };
     const add = (kind: RecTaskKind, target: string) => tasks.push({ ...base, id: `${r.id}:${kind}`, kind, targetDate: target < today ? today : target, late: target < today });
@@ -63,8 +68,8 @@ const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w
  * A brag sheet: the facts a recommender needs, taken from the student's own profile. Written in
  * English because letters for most systems are written in English; the student edits before sending.
  */
-export function bragSheet(profile: StudentProfile, r: Recommender, schools: RecSchool[], studentName = "") {
-  const { linked } = linkedSchools(r, schools);
+export function bragSheet(profile: StudentProfile, r: Recommender, schools: RecSchool[], today: string, studentName = "") {
+  const { linked } = linkedSchools(r, schools, today);
   const subject = words(r.subject);
   const related = subject.length ? profile.courses.filter((c) => words(c.name).some((w) => subject.includes(w))) : [];
   const lines: string[] = [];
@@ -72,7 +77,7 @@ export function bragSheet(profile: StudentProfile, r: Recommender, schools: RecS
   lines.push(`Dear ${r.name},`, "", "Thank you for considering writing a recommendation for me. Here is some information that may help.", "");
   if (linked.length) {
     lines.push("Where I'm applying (earliest deadline first):");
-    const rows = linked.map((s) => ({ s, d: s.deadlines.filter((d) => !d.done && APPLICATION_TYPES.has(d.type)).map((d) => d.date).sort()[0] ?? null }));
+    const rows = linked.map((s) => ({ s, d: nextDeadline(s, today) }));
     rows.sort((a, b) => (a.d ?? "9999").localeCompare(b.d ?? "9999"));
     for (const { s, d } of rows) lines.push(`- ${s.name}${d ? ` — application deadline ${d}` : " — deadline to confirm"}`);
     lines.push("");

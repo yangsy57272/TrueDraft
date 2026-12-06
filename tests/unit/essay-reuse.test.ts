@@ -10,6 +10,8 @@ describe("classifyPrompt", () => {
     ["Why are you interested in attending Columbia University? We encourage you to consider the aspect(s) that you find unique and compelling about Columbia.", w(150), "why_school"],
     ["Most students choose their intended major or area of study based on a passion or inspiration that’s developed over time – what passion or inspiration led you to choose this area of study?", w(300), "why_major"],
     ["Why medicine?", w(250), "why_major"],
+    ["Briefly discuss your reasons for pursuing the major you have selected.", w(250), "why_major"],
+    ["Discuss a major difficulty, your response and the effect it had on your studies.", w(350), "challenge"],
     ["What is your impression of Duke as a university and community, and why do you believe it is a good match for your goals, values, and interests?", w(250), "why_school"],
     ["Tell us about a challenge or adversity you’ve experienced and how that has impacted you as an individual.", { limit: null, unit: null }, "challenge"],
     ["Please briefly elaborate on an extracurricular activity or work experience of particular significance to you.", w(175), "activity"],

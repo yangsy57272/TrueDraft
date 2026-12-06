@@ -101,8 +101,8 @@ export function RecommendersPlanner({ initial, schools, profile, today }: { init
 
       <ul className="grid gap-4 lg:grid-cols-2">
         {list.map((r) => {
-          const { linked, due } = linkedSchools(r, schools);
-          const sheet = bragSheet(fullProfile, r, schools);
+          const { linked, due } = linkedSchools(r, schools, today);
+          const sheet = bragSheet(fullProfile, r, schools, today);
           return (
             <li key={r.id} className="card min-w-0 p-5">
               <div className="flex flex-wrap items-start justify-between gap-2">

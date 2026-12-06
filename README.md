@@ -12,12 +12,12 @@ Whether you are choosing a major or polishing a final draft, TrueDraft helps you
 
 ## What you can do
 
-- **Start from what you've done.** Build a profile of courses, activities and interests (or paste a CV and review what is extracted), then shortlist possible majors.
+- **Start from what you've done.** Build a profile of courses, activities and interests (or paste a CV and review what is extracted), then shortlist possible majors. Export your activities and honors in Common App, UC or UCAS layout, with character limits checked, ready to paste.
 - **Find colleges for your majors.** Search 1,573 U.S. colleges plus programmes in the U.K., Hong Kong, Canada, Australia and Singapore. Reach / Target / Safety suggestions show the evidence behind them — admit rate, where your score sits, graduation rate — and you choose the label.
 - **Check the numbers yourself.** School pages show the college's own Common Data Set and U.S. Department of Education data, each value marked with its source and year.
 - **Plan your applications.** Keep your list, application rounds, checklists and deadlines together. Dates are filled automatically only when two official publications agree, with links. See costs per school (unknown fees stay visibly unknown) and the work that remains.
-- **Know what to do today.** The action centre picks up to three ready tasks that fit the time you have set aside, and says why each comes first.
-- **Write and revise your essays.** Use a personal statement guide and 2026–27 supplemental prompts for 134 colleges; start a draft from any prompt. Drafts save automatically; compare versions word by word and export your writing.
+- **Know what to do today.** The action centre picks up to three ready tasks that fit the time you have set aside, and says why each comes first. A recommender tracker reminds you when to ask each teacher, follow up, confirm the letter and say thank you, and builds a brag sheet for them.
+- **Write and revise your essays.** Use a personal statement guide and 2026–27 supplemental prompts for 134 colleges; start a draft from any prompt. The essay reuse planner groups your schools' prompts by what they ask, so one strong core draft can be adapted instead of writing every essay from zero. Drafts save automatically; compare versions word by word and export your writing.
 - **Get optional AI coaching.** Unpack a prompt, brainstorm, request feedback that quotes your own sentences, and turn it into a revision plan — in English, Chinese or both. AI never writes the essay for you.
 
 TrueDraft is designed to support your writing and decisions. AI can make mistakes; review its suggestions and confirm current requirements with each college. School groupings are planning aids, and a “Safety” label guarantees neither admission nor affordability.

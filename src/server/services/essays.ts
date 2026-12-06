@@ -97,6 +97,15 @@ export async function listEssays(userId: string) {
   return rows;
 }
 
+/** Each essay's prompt and size (no drafts), for planning which drafts can be adapted. */
+export async function listEssayPrompts(userId: string) {
+  return db
+    .select({ id: essay.id, title: essay.title, promptText: essay.promptText, wordLimit: essay.wordLimit, draftWordCount: essay.draftWordCount, applicationType: essay.applicationType, listEntryId: essay.listEntryId })
+    .from(essay)
+    .where(eq(essay.userId, userId))
+    .orderBy(desc(essay.updatedAt));
+}
+
 export async function getEssay(userId: string, essayId: string) {
   const row = await assertOwnedEssay(userId, essayId);
   return {

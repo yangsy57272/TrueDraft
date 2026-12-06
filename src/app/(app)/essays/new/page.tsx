@@ -6,6 +6,7 @@ import { requirePageUser } from "@/server/session";
 import { EssayForm } from "@/components/editor/EssayForm";
 import { listEntries } from "@/server/services/college-list";
 import { getSupplementPrompt } from "@/server/services/supplements";
+import { getEssay } from "@/server/services/essays";
 import { wordLimitFor } from "@/lib/supplements";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("essayForm.newTitle") };
 }
 
-export default async function NewEssayPage({ searchParams }: { searchParams: Promise<{ research?: string; listEntry?: string; school?: string; supp?: string; n?: string; type?: string }> }) {
+export default async function NewEssayPage({ searchParams }: { searchParams: Promise<{ research?: string; listEntry?: string; school?: string; supp?: string; n?: string; type?: string; from?: string }> }) {
   const user = await requirePageUser();
   const { t, locale } = await getT();
   const sp = await searchParams;
@@ -37,6 +38,11 @@ export default async function NewEssayPage({ searchParams }: { searchParams: Pro
       wordLimit: limit ? String(limit) : "",
       context: [supp.prompt.requirement, supp.prompt.limitText, supp.prompt.notes].filter(Boolean).join(" · "),
     };
+    // "Adapt an existing draft": start from the student's own earlier essay (never from anyone else's).
+    const source = sp.from && /^[0-9a-f-]{36}$/.test(sp.from) ? await getEssay(user.id, sp.from).catch(() => null) : null;
+    if (source) {
+      initial = { ...initial, draft: source.draft, context: [initial.context, `Adapted from your essay “${source.title}”. Rework it for this school’s exact prompt and limit.`].filter(Boolean).join("\n").slice(0, 2000) };
+    }
   } else if (sp.type === "ucas") {
     initial = { applicationType: "personal_statement", title: "UCAS subject preparation", wordLimit: "", context: "Shared UCAS statement: focus on your subject across choices. Confirm the current three-question format, at least 350 characters per answer and 4,000 characters overall including spaces. Use the official form to check character limits; the workspace word count is not a character-limit check." };
   } else if (sp.type === "personal_statement") {

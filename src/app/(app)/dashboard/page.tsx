@@ -28,6 +28,7 @@ export default async function DashboardPage() {
         <div className="flex flex-wrap gap-2">
           <Link href="/my-list/plan" className="btn btn-primary">{locale === "zh-CN" ? "我的申请时间表" : "My application plan"}</Link>
           <Link href="/guides/personal-statement" className="btn btn-secondary">{t("guide.navLink")}</Link>
+          <Link href="/essays/reuse" className="btn btn-secondary">{locale === "zh-CN" ? "文书复用规划" : "Essay reuse planner"}</Link>
           {essays.length ? <Link href="/essays/new" className="btn btn-accent">+ {t("dashboard.newEssay")}</Link> : null}
         </div>
       </div>

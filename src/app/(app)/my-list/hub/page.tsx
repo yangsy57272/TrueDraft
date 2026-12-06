@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { requirePageUser } from "@/server/session";
 import { getApplicationSchedule } from "@/server/services/application-schedule";
+import { getProfile } from "@/server/services/profile";
 import { ApplicationHub } from "@/components/journey/ApplicationHub";
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await getT();
@@ -9,6 +10,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export default async function ApplicationHubPage() {
   const user = await requirePageUser();
-  const data = await getApplicationSchedule(user.id);
-  return <ApplicationHub initial={{ schools: data.schools, plan: data.plan }} generatedAt={new Date().toISOString()} />;
+  const [data, profile] = await Promise.all([getApplicationSchedule(user.id), getProfile(user.id)]);
+  return <ApplicationHub initial={{ schools: data.schools, plan: data.plan }} generatedAt={new Date().toISOString()} recommenders={profile.recommenders} />;
 }

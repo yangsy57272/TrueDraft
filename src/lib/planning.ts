@@ -78,6 +78,27 @@ export const intendedMajorSchema = z.object({
   cipFamily: z.string().regex(/^\d{2}$/).nullable().optional(),
 });
 
+export const RECOMMENDER_ROLES = ["teacher", "counselor", "other"] as const;
+export const RECOMMENDER_STATUSES = ["not_asked", "asked", "agreed", "submitted", "declined"] as const;
+export const MAX_RECOMMENDERS = 10;
+const recDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional();
+
+/** Someone writing a recommendation letter. Stored in the (encrypted) profile; only the student sees it. */
+export const recommenderSchema = z.object({
+  id,
+  name: short(80).min(1),
+  role: z.enum(RECOMMENDER_ROLES).default("teacher"),
+  /** Subject taught, or the counselor's office — used to pick related courses for the brag sheet. */
+  subject: short(80).default(""),
+  /** College list entries this letter is for. */
+  entryIds: z.array(z.string().min(1).max(40)).max(40).default([]),
+  status: z.enum(RECOMMENDER_STATUSES).default("not_asked"),
+  askedOn: recDate,
+  materialsSentOn: recDate,
+  thankedOn: recDate,
+  notes: short(1000).default(""),
+});
+
 export const profileSchema = z.object({
   graduationYear: optInt(2024, 2035),
   curriculum: z.enum(CURRICULA).default("unset"),
@@ -108,6 +129,7 @@ export const profileSchema = z.object({
     })
     .default({ sizes: [], regions: [], testPlan: "undecided", needAid: "unsure" }),
   intendedMajors: z.array(intendedMajorSchema).max(8).default([]),
+  recommenders: z.array(recommenderSchema).max(MAX_RECOMMENDERS).default([]),
   /** Journey steps the student chose to come back to later. */
   deferredSteps: z.array(z.enum(DEFERRABLE_STEPS)).max(DEFERRABLE_STEPS.length).default([]),
 });
@@ -116,6 +138,7 @@ export type StudentProfile = z.infer<typeof profileSchema>;
 export type Course = z.infer<typeof courseSchema>;
 export type Activity = z.infer<typeof activitySchema>;
 export type Honor = z.infer<typeof honorSchema>;
+export type Recommender = z.infer<typeof recommenderSchema>;
 
 export const EMPTY_PROFILE: StudentProfile = profileSchema.parse({});
 

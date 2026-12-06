@@ -25,6 +25,7 @@ export default async function MyListPage() {
         <Link href="/my-list/plan" className="btn btn-primary">{locale === "zh-CN" ? "我的申请时间表" : "My application plan"}</Link>
         <Link href="/my-list/resources" className="btn btn-secondary">{locale === "zh-CN" ? "预算与录取分组" : "Budget & admission groups"}</Link>
         <Link href="/my-list/deadlines" className="btn btn-secondary">{t("journey.actions.track")}</Link>
+        <Link href="/my-list/recommenders" className="btn btn-secondary">{locale === "zh-CN" ? "推荐信" : "Recommendation letters"}</Link>
       </div>
       <div className="mt-8">
         <CollegeList entries={entries.map(({ createdAt: _c, updatedAt: _u, ...rest }) => rest)} />

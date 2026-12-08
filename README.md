@@ -26,7 +26,7 @@ TrueDraft is designed to support your writing and decisions. AI can make mistake
 
 **[Open the interactive demo](https://yangsy57272.github.io/TrueDraft/demo.html)** — no account or AI key needed. Explore a fictional college list, today’s work, a quoted essay comment, and a revision comparison. English and Chinese are available. Changes reset on reload.
 
-[See the seven-step walkthrough](https://yangsy57272.github.io/TrueDraft/walkthrough-full.jpg) · [Watch the short demo tour](https://yangsy57272.github.io/TrueDraft/demo-tour.webm) · [Quality methods and limits](docs/QUALITY.md) · [What’s new in 0.2.0](RELEASE_NOTES.md)
+[See the seven-step walkthrough](https://yangsy57272.github.io/TrueDraft/walkthrough-full.jpg) · [Watch the short demo tour](https://yangsy57272.github.io/TrueDraft/demo-tour.webm) · [Quality methods and limits](docs/QUALITY.md) · [What’s new in 0.2.1](RELEASE_NOTES.md)
 
 ## Screenshots
 

@@ -1,3 +1,22 @@
+# TrueDraft 0.2.1 — Practical tools for application season
+
+- **Recommendation letters.** Record who is writing for you and which schools need each letter. TrueDraft suggests when to ask (about six weeks before the earliest upcoming deadline), follow up, send your materials, confirm the letter and say thank you. These steps also appear in the application action centre. Each recommender gets a brag sheet built from your profile, ready to edit and send yourself. Recommender details are stored encrypted in your profile and are never included in AI requests.
+- **Essay reuse planner.** The supplemental prompts on your list are grouped by what they ask: why this major, why this school, community, challenge, an activity, curiosity, identity, quick takes and additional information. See how many prompts can start from a shared core draft, how long to write it, and which of your existing drafts could be adapted. "Start from" opens a new supplement prefilled with your own earlier draft. "Why this school?" answers are never counted as reusable. Grouping uses keyword rules and is a planning hint; always answer each school's exact prompt.
+- **Activities list export.** Your profile's activities and honors, laid out for Common App (10 activities, 5 honors, with character counts for each field), the UC application (up to 20 activities and awards) and UCAS (sorted into material for personal statement questions 2 and 3). Copy field by field, with checks for missing grades, hours, organisation or recognition level. It reformats what you entered; nothing is generated.
+- The product overview now shows a seven-step walkthrough captured from the desktop app, in English and Chinese, and the READMEs have new screenshots.
+
+## Installing and updating
+
+Choose the package for your system: Windows x64, macOS arm64/x64, or Linux arm64/x64. See `docs/DESKTOP.md` for platform requirements, unsigned-package information and optional AI configuration.
+
+Before updating, stop TrueDraft and back up its complete data directory, including `truedraft.sqlite`, `settings.json` and any encrypted AI settings. Replace the application and keep the existing data directory. This release adds no database schema migration. Recommenders are saved inside your profile: if you add recommenders and later go back to 0.2.0, saving your profile in 0.2.0 removes them, so restore your backup instead of downgrading.
+
+## Evidence and limits
+
+Release binaries are built and smoke-tested on each supported platform by the Desktop packages workflow, including a restart that keeps existing data. The new tools have unit, integration and browser tests, including accessibility and phone-width checks. Recommendation timing and prompt grouping are planning aids, not institutional requirements; confirm each school's rules in its portal.
+
+---
+
 # TrueDraft 0.2.0 — A clearer next step
 
 - Try a bilingual, no-account interactive demo with a complete fictional application case. Add/remove colleges, inspect grouping reasons, handle sample tasks, trace an essay quote and compare an illustrative revision.

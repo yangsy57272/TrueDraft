@@ -42,37 +42,42 @@ const grades = (g: number[]) => [...g].sort((a, b) => a - b);
 
 export function commonAppActivity(a: Activity) {
   const type = COMMON_APP_TYPES[a.type];
+  const position = a.role.trim();
+  const organization = a.organization.trim();
+  const description = a.description.trim();
+  const counts = { position: position.length, organization: organization.length, description: description.length };
   const issues: Issue[] = [];
-  if (!a.role.trim()) issues.push("missing_role");
-  if (!a.organization.trim()) issues.push("missing_organization");
-  if (!a.description.trim()) issues.push("missing_description");
+  if (!position) issues.push("missing_role");
+  if (!organization) issues.push("missing_organization");
+  if (!description) issues.push("missing_description");
   if (!a.grades.length) issues.push("missing_grades");
   if (a.hoursPerWeek == null) issues.push("missing_hours");
   if (a.weeksPerYear == null) issues.push("missing_weeks");
   if (type.choose) issues.push("choose_subtype");
-  if (a.role.length > COMMON_APP.position || a.organization.length > COMMON_APP.organization || a.description.length > COMMON_APP.description) issues.push("too_long");
+  if (counts.position > COMMON_APP.position || counts.organization > COMMON_APP.organization || counts.description > COMMON_APP.description) issues.push("too_long");
   return {
     id: a.id,
     type: type.label,
     chooseType: type.choose ?? null,
-    position: a.role.trim(),
-    organization: a.organization.trim(),
-    description: a.description.trim(),
+    position,
+    organization,
+    description,
     grades: grades(a.grades),
     hoursPerWeek: a.hoursPerWeek ?? null,
     weeksPerYear: a.weeksPerYear ?? null,
-    counts: { position: a.role.trim().length, organization: a.organization.trim().length, description: a.description.trim().length },
+    counts,
     issues,
   };
 }
 
 export function commonAppHonor(h: Honor) {
   const level = HONOR_LEVEL_LABEL[h.level];
+  const title = h.title.trim();
   const issues: Issue[] = [];
   if (!h.grades.length) issues.push("missing_grades");
   if (!level) issues.push("missing_level");
-  if (h.title.length > COMMON_APP.honorTitle) issues.push("too_long");
-  return { id: h.id, title: h.title.trim(), grades: grades(h.grades), level, count: h.title.trim().length, issues };
+  if (title.length > COMMON_APP.honorTitle) issues.push("too_long");
+  return { id: h.id, title, grades: grades(h.grades), level, count: title.length, issues };
 }
 
 /** Common App: the first 10 activities and 5 honors in the student's own order (most important first). */

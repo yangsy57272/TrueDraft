@@ -17,6 +17,20 @@ describe("Common App export", () => {
     expect(a.issues).toEqual(expect.arrayContaining(["missing_organization", "missing_hours", "missing_grades", "choose_subtype"]));
   });
 
+  it("checks character limits against the trimmed text students copy", () => {
+    const { activities, honors } = commonAppExport({
+      activities: [
+        act({ role: ` ${"x".repeat(50)} `, organization: ` ${"x".repeat(100)} `, description: ` ${"x".repeat(150)} ` }),
+        act({ description: ` ${"x".repeat(151)} ` }),
+      ],
+      honors: [hon({ title: ` ${"x".repeat(100)} ` }), hon({ title: ` ${"x".repeat(101)} ` })],
+    });
+    expect(activities[0]).toMatchObject({ counts: { position: 50, organization: 100, description: 150 }, issues: [] });
+    expect(activities[1].issues).toContain("too_long");
+    expect(honors[0]).toMatchObject({ count: 100, issues: [] });
+    expect(honors[1].issues).toContain("too_long");
+  });
+
   it("keeps the first 10 activities and 5 honors in the student's order and lists the rest", () => {
     const ex = commonAppExport({ activities: Array.from({ length: 12 }, (_, i) => act({ role: `Role ${i + 1}` })), honors: Array.from({ length: 6 }, (_, i) => hon({ title: `Honor ${i + 1}` })) });
     expect(ex.activities).toHaveLength(10);

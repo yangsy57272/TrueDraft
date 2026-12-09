@@ -10,6 +10,8 @@ describe("classifyPrompt", () => {
     ["Why are you interested in attending Columbia University? We encourage you to consider the aspect(s) that you find unique and compelling about Columbia.", w(150), "why_school"],
     ["Most students choose their intended major or area of study based on a passion or inspiration that’s developed over time – what passion or inspiration led you to choose this area of study?", w(300), "why_major"],
     ["Why medicine?", w(250), "why_major"],
+    ["Why us?", w(250), "why_school"],
+    ["Why here?", w(50), "why_school"],
     ["Briefly discuss your reasons for pursuing the major you have selected.", w(250), "why_major"],
     ["Discuss a major difficulty, your response and the effect it had on your studies.", w(350), "challenge"],
     ["What is your impression of Duke as a university and community, and why do you believe it is a good match for your goals, values, and interests?", w(250), "why_school"],
@@ -40,7 +42,7 @@ describe("planReuse", () => {
     p("b", "Beta", 1, "Describe the extracurricular activity you are most proud of.", 250),
     p("c", "Gamma", 1, "Tell us about one activity that has been meaningful to you.", 100),
     p("a", "Alpha", 2, "Why are you interested in attending Alpha?", 200),
-    p("b", "Beta", 2, "What draws you to Beta?", 150),
+    p("b", "Beta", 2, "Why us?", 150),
   ];
   const essays = [
     { id: "e1", title: "Personal statement", promptText: "Share an essay on any topic of your choice.", wordLimit: 650, draftWordCount: 600, applicationType: "personal_statement", listEntryId: null },

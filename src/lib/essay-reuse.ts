@@ -17,6 +17,7 @@ const has = (text: string, re: RegExp) => re.test(text);
 export function classifyPrompt(prompt: string, l: Limit = { limit: null, unit: null }): PromptType {
   const p = prompt.toLowerCase().replace(/\s+/g, " ").trim();
   const long = l.unit === "words" && (l.limit ?? 0) > 100;
+  if (/^why (?:us|here)\??$/.test(p)) return "why_school";
   if (/^why [^?.]{1,30}\?$/.test(p) && long) return "why_major";
   if ((l.unit === "characters" && (l.limit ?? 0) <= 350) || (l.unit === "words" && (l.limit ?? 0) > 0 && (l.limit ?? 0) <= 35) || (p.length < 45 && !long)) return "quick_take";
   if (has(p, /\b(good match|best fit for you|your impression of|why (?:are you interested in attending|do you want to attend|have you decided to apply)|reasons for applying|new home|aspects of the college)/)) return "why_school";

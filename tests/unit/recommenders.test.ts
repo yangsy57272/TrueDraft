@@ -38,6 +38,20 @@ describe("recommender tasks", () => {
     expect(recommenderTasks([rec({ entryIds: ["e1"], status: "declined" })], SCHOOLS, today)[0].kind).toBe("replace");
   });
 
+  it("puts the most overdue recommendation tasks first", () => {
+    const today = "2026-11-20";
+    const tasks = recommenderTasks([
+      rec({ id: "a", name: "A. Li", entryIds: ["e1"], status: "asked", askedOn: "2026-11-10" }),
+      rec({ id: "z", name: "Z. Wu", entryIds: ["e1"], status: "asked", askedOn: "2026-11-01" }),
+      rec({ id: "b", name: "B. Tan", entryIds: ["e1"], status: "agreed", materialsSentOn: today }),
+    ], SCHOOLS, today);
+    expect(tasks.map((t) => [t.recommenderId, t.targetDate, t.late])).toEqual([
+      ["z", today, true],
+      ["a", today, true],
+      ["b", "2026-12-29", false],
+    ]);
+  });
+
   it("ignores recommenders not linked to an active school", () => {
     expect(recommenderTasks([rec({ entryIds: ["e3"] }), rec({ id: "r2", name: "Mr. Wu" })], SCHOOLS, "2026-10-01")).toEqual([]);
   });

@@ -38,7 +38,7 @@ export function recommenderTasks(recommenders: Recommender[], schools: RecSchool
     const { linked, due } = linkedSchools(r, schools, today);
     if (!linked.length) continue;
     const base = { recommenderId: r.id, name: r.name, schools: linked.map((s) => s.name), dueDate: due };
-    const add = (kind: RecTaskKind, target: string) => tasks.push({ ...base, id: `${r.id}:${kind}`, kind, targetDate: target < today ? today : target, late: target < today });
+    const add = (kind: RecTaskKind, targetDate: string) => tasks.push({ ...base, id: `${r.id}:${kind}`, kind, targetDate, late: targetDate < today });
     switch (r.status) {
       case "not_asked":
         add("ask", due ? shiftDay(due, -ASK_LEAD_DAYS) : today);
@@ -58,8 +58,10 @@ export function recommenderTasks(recommenders: Recommender[], schools: RecSchool
         break;
     }
   }
-  // A late ask is the same urgency as today's: show the most overdue first, then by date and name.
-  return tasks.sort((a, b) => a.targetDate.localeCompare(b.targetDate) || Number(b.late) - Number(a.late) || a.name.localeCompare(b.name) || a.kind.localeCompare(b.kind));
+  // Order by the original target before displaying overdue tasks as due today.
+  return tasks
+    .sort((a, b) => a.targetDate.localeCompare(b.targetDate) || a.name.localeCompare(b.name) || a.kind.localeCompare(b.kind))
+    .map((task) => task.late ? { ...task, targetDate: today } : task);
 }
 
 const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);

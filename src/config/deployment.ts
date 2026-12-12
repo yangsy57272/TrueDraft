@@ -47,9 +47,8 @@ export function getPrivacyFacts() {
   };
 }
 
-export function getPolicyVersion(): string {
+export function getPolicyVersion(revision: string | null = getAiConnection().revision ?? null): string {
   const version = process.env.PRIVACY_POLICY_VERSION || "2026-10-27";
-  const revision = getAiConnection().revision;
   return revision ? `${version}:ai:${revision}` : version;
 }
 

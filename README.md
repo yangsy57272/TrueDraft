@@ -26,7 +26,7 @@ TrueDraft is designed to support your writing and decisions. AI can make mistake
 
 **[Open the interactive demo](https://yangsy57272.github.io/TrueDraft/demo.html)** — no account or AI key needed. Explore a fictional college list, today’s work, a quoted essay comment, and a revision comparison. English and Chinese are available. Changes reset on reload.
 
-[See the seven-step walkthrough](https://yangsy57272.github.io/TrueDraft/walkthrough-full.jpg) · [Watch the short demo tour](https://yangsy57272.github.io/TrueDraft/demo-tour.webm) · [Quality methods and limits](docs/QUALITY.md) · [What’s new in 0.2.1](RELEASE_NOTES.md)
+[See the seven-step walkthrough](https://yangsy57272.github.io/TrueDraft/walkthrough-full.jpg) · [Watch the short demo tour](https://yangsy57272.github.io/TrueDraft/demo-tour.webm) · [Quality methods and limits](docs/QUALITY.md) · [What’s new in 0.2.2](RELEASE_NOTES.md)
 
 ## Screenshots
 
@@ -52,7 +52,7 @@ Download the package for your system from **[GitHub Releases](https://github.com
 - **macOS:** extract the Apple Silicon or Intel ZIP and open `TrueDraft.app`.
 - **Linux:** extract the x64 or arm64 archive and run `./TrueDraft`.
 
-The desktop app opens in your browser and stores your work on your device. Writing and planning work offline. To enable AI, open **Settings → AI connection settings** and configure a compatible provider or local service. Cloud AI may incur provider charges.
+The desktop app opens in your browser and stores your work on your device. Writing and planning work offline. To enable AI, open **Settings → AI connection settings**, choose your service, and select **Test and save**. TrueDraft reuses the encrypted connection on this device after reopening. Cloud AI may incur provider charges.
 
 See the [desktop guide](docs/DESKTOP.md) for installation details, AI setup, and backups. Release downloads can lag behind features on the `main` branch.
 

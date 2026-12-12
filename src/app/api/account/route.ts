@@ -1,4 +1,4 @@
-import { aiSettingsEditable, connectionInput, saveConnection } from "@/server/ai/connection-settings";
+import { aiSettingsEditable, getAiConnection, resolveConnection, saveResolvedConnection } from "@/server/ai/connection-settings";
 import { cookies } from "next/headers";
 import { apiRoute, jsonResponse, parseJson, requireApiUser } from "@/server/http";
 import { deleteAccount } from "@/server/services/account";
@@ -9,7 +9,8 @@ export const DELETE = apiRoute("account.delete", async (request) => {
   const user = await requireApiUser(request);
   await parseJson(request, deleteAccountSchema);
   if (aiSettingsEditable() && user.email.toLowerCase() === process.env.TRUEDRAFT_DESKTOP_EMAIL?.toLowerCase()) {
-    saveConnection(connectionInput.parse({ provider: "none" }));
+    const previous = getAiConnection();
+    saveResolvedConnection(resolveConnection({ provider: "none", baseUrl: "", model: "", noKey: false }), previous.revision);
   }
   await deleteAccount(user.id);
   track("account_deleted");

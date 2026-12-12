@@ -1,3 +1,12 @@
+# TrueDraft 0.2.2
+
+- Connect to AI from the essay workspace. Paste a key from your provider and choose **Test and save**. TrueDraft can suggest available models for the official OpenAI and Claude APIs. You can also choose or enter a model yourself.
+- A failed test keeps the previous connection. Settings show the saved service, model, and whether a key is stored. Restarting on the same profile restores the connection.
+- Feedback errors distinguish rejected keys, missing models or endpoints, and temporary service problems. Reopening an essay shows unfinished requests and failure reasons alongside prior feedback.
+- Before upgrading from 0.2.1, stop TrueDraft and back up the full data directory. Replace the app and keep that directory. The update reads existing drafts and encrypted AI settings without a new database migration. **0.2.1** remains available from its [release page](https://github.com/yangsy57272/TrueDraft/releases/tag/desktop-v0.2.1).
+
+For the installation and backup steps, see the [desktop guide](docs/DESKTOP.md).
+
 # TrueDraft 0.2.1 — Practical tools for application season
 
 - **Recommendation letters.** Record who is writing for you and which schools need each letter. TrueDraft suggests when to ask (about six weeks before the earliest upcoming deadline), follow up, send your materials, confirm the letter and say thank you. These steps also appear in the application action centre. Each recommender gets a brag sheet built from your profile, ready to edit and send yourself. Recommender details are stored encrypted in your profile and are never included in AI requests.

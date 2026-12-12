@@ -69,6 +69,38 @@ jobs:
           "$RUNNER_TEMP/TrueDraft.app/Contents/MacOS/TrueDraft" --verify
           node scripts/desktop/clear-test-catalog.mjs
           "$RUNNER_TEMP/TrueDraft.app/Contents/MacOS/TrueDraft" --verify --expect-existing
+      - name: Upgrade a v0.2.1 Windows profile
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $install = Join-Path $env:RUNNER_TEMP 'TrueDraft Upgrade'
+          $previous = Join-Path $env:RUNNER_TEMP 'TrueDraft-Windows-x64.exe'
+          $env:TRUEDRAFT_DESKTOP_DATA_DIR = Join-Path $env:RUNNER_TEMP 'TrueDraft Upgrade Data'
+          gh release download desktop-v0.2.1 --repo "${{ github.repository }}" --pattern TrueDraft-Windows-x64.exe --dir "$env:RUNNER_TEMP"
+          if ($LASTEXITCODE -ne 0) { throw "v0.2.1 download failed" }
+          $old = Start-Process -FilePath $previous -ArgumentList "/S /D=$install" -Wait -PassThru
+          if ($old.ExitCode -ne 0) { throw "v0.2.1 installer failed" }
+          $seed = Start-Process -FilePath "$install/TrueDraft.exe" -ArgumentList '--verify' -Wait -PassThru
+          if ($seed.ExitCode -ne 0) { throw "v0.2.1 profile setup failed" }
+          $new = Start-Process -FilePath 'dist/TrueDraft-Windows-x64.exe' -ArgumentList "/S /D=$install" -Wait -PassThru
+          if ($new.ExitCode -ne 0) { throw "Upgrade install failed" }
+          $test = Start-Process -FilePath "$install/TrueDraft.exe" -ArgumentList '--verify --expect-existing' -Wait -PassThru
+          if ($test.ExitCode -ne 0) {
+            Get-Content "$env:TRUEDRAFT_DESKTOP_DATA_DIR/desktop.log" -ErrorAction SilentlyContinue
+            throw "v0.2.1 profile upgrade failed ($($test.ExitCode))"
+          }
+      - name: Upgrade a v0.2.1 Apple Silicon profile
+        if: runner.os == 'macOS' && runner.arch == 'ARM64'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download desktop-v0.2.1 --repo "${{ github.repository }}" --pattern TrueDraft-macOS-arm64.zip --dir "$RUNNER_TEMP"
+          ditto -x -k "$RUNNER_TEMP/TrueDraft-macOS-arm64.zip" "$RUNNER_TEMP/previous"
+          export TRUEDRAFT_DESKTOP_DATA_DIR="$RUNNER_TEMP/TrueDraft Upgrade Data"
+          "$RUNNER_TEMP/previous/TrueDraft.app/Contents/MacOS/TrueDraft" --verify
+          "$RUNNER_TEMP/TrueDraft.app/Contents/MacOS/TrueDraft" --verify --expect-existing
       - uses: actions/upload-artifact@v6
         with:
           name: ${{ matrix.artifact }}

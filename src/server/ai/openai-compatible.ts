@@ -45,7 +45,8 @@ export class OpenAiCompatibleProvider implements AiProvider {
       await response.body?.cancel();
       if (response.status === 401 || response.status === 403) throw new AiProviderError("auth");
       if (response.status === 429) throw new AiProviderError("rate_limited", true);
-      if (response.status === 400 || response.status === 404) throw new AiProviderError("bad_request");
+      if (response.status === 404) throw new AiProviderError("not_found");
+      if (response.status === 400 || response.status === 422) throw new AiProviderError("bad_request");
       throw new AiProviderError("unavailable", response.status >= 500);
     }
 

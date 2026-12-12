@@ -4,13 +4,18 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { isDesktopMode } from "@/config/production-guard";
-import type { AiConnectionSummary, ConnectionProvider } from "@/lib/ai-connection";
+import {
+  AI_PRESETS, AI_SERVICE_PRESETS, inferAiPreset, parseAiAddress,
+  type AiConnectionChange, type AiConnectionSummary, type AiServicePreset, type ConnectionProvider,
+} from "@/lib/ai-connection";
 import { decryptJson, encryptJson } from "../crypto";
 import { ApiError } from "../errors";
 
 export type AiConnection = {
   provider: ConnectionProvider | "mock"; baseUrl: string; model: string; apiKey: string;
   noKey: boolean; revision?: string; loadError?: boolean;
+  preset?: AiServicePreset; verified?: boolean;
+  change?: AiConnectionChange; previousRevision?: string;
 };
 export const connectionInput = z.object({
   provider: z.enum(["none", "openai-compatible", "anthropic"]),
@@ -18,9 +23,16 @@ export const connectionInput = z.object({
   model: z.string().trim().max(200).default(""),
   apiKey: z.string().trim().max(4096).optional(),
   noKey: z.boolean().default(false),
+  preset: z.enum(AI_SERVICE_PRESETS).optional(),
 });
 export type ConnectionInput = z.infer<typeof connectionInput>;
-const storedSchema = connectionInput.extend({ apiKey: z.string(), revision: z.string().uuid() });
+const storedSchema = connectionInput.extend({
+  apiKey: z.string(),
+  revision: z.string().uuid(),
+  verified: z.boolean().optional(),
+  change: z.enum(["service", "model", "credentials"]).optional(),
+  previousRevision: z.string().uuid().optional(),
+});
 
 export function aiSettingsEditable() {
   return isDesktopMode() && Boolean(process.env.TRUEDRAFT_AI_SETTINGS_PATH && process.env.TRUEDRAFT_DESKTOP_EMAIL);
@@ -55,45 +67,42 @@ export function connectionSummary(): AiConnectionSummary {
     publicUrl = url.toString().replace(/\/$/, "");
   } catch { /* A broken legacy URL can be replaced in settings. */ }
   return { editable: aiSettingsEditable(), provider: c.provider === "mock" ? "none" : c.provider,
-    baseUrl: publicUrl, model: c.model, hasKey: Boolean(c.apiKey), noKey: c.noKey,
+    preset: c.preset ?? inferAiPreset(c.provider === "mock" ? "none" : c.provider, publicUrl),
+    baseUrl: publicUrl, model: c.model, hasKey: Boolean(c.apiKey), noKey: c.noKey, verified: Boolean(c.verified),
     source: c.revision ? "saved" : "environment", loadError: Boolean(c.loadError) };
 }
 export function normalizeAiUrl(value: string, provider: ConnectionProvider) {
-  let url: URL;
-  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) {
-    const local = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(value) || /^[^/]+\.local(?::|\/|$)/i.test(value);
-    value = `${local ? "http" : "https"}://${value}`;
-  }
-  try { url = new URL(value); } catch { throw new ApiError(400, "ai_url_invalid"); }
-  if (!["https:", "http:"].includes(url.protocol) || url.username || url.password || url.search) throw new ApiError(400, "ai_url_invalid");
-  const local = /^(localhost|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|\[::1\])$/i.test(url.hostname) || url.hostname.endsWith(".local");
-  if (url.protocol === "http:" && !local) throw new ApiError(400, "ai_https_required");
-  url.hash = "";
-  let pathname = url.pathname.replace(/\/+$/, "");
-  if (provider === "openai-compatible") {
-    pathname = pathname.replace(/\/chat\/completions$/, "").replace(/\/models$/, "");
-    if (!pathname) pathname = "/v1";
-  } else pathname = pathname.replace(/\/v1(?:\/messages)?$/, "");
-  url.pathname = pathname;
-  return url.toString().replace(/\/$/, "");
+  const parsed = parseAiAddress(value, provider);
+  if (parsed.code) throw new ApiError(400, parsed.code);
+  return parsed.url;
 }
-export function resolveConnection(input: ConnectionInput, requireModel = true): AiConnection {
+
+export function resolveConnection(input: ConnectionInput, requireModel = true, previous = getAiConnection()): AiConnection {
   if (input.provider === "none") return { provider: "none", baseUrl: "", model: "", apiKey: "", noKey: false };
   const baseUrl = normalizeAiUrl(input.baseUrl, input.provider);
-  const previous = getAiConnection();
   const sameDestination = previous.provider === input.provider && previous.baseUrl === baseUrl;
   const apiKey = input.noKey && input.provider === "openai-compatible" ? "" : input.apiKey || (sameDestination ? previous.apiKey : "");
   if (/\s/.test(apiKey)) throw new ApiError(400, "ai_key_invalid");
   if (!apiKey && (input.provider === "anthropic" || !input.noKey)) throw new ApiError(400, "ai_key_required");
   if (requireModel && !input.model) throw new ApiError(400, "ai_model_required");
-  return { provider: input.provider, baseUrl, model: input.model, apiKey, noKey: !apiKey };
+  const preset = input.preset && AI_PRESETS[input.preset].provider === input.provider ? input.preset : undefined;
+  return { provider: input.provider, baseUrl, model: input.model, apiKey, noKey: !apiKey, preset };
 }
-export function saveConnection(input: ConnectionInput) {
+
+export function saveResolvedConnection(resolved: AiConnection, expectedRevision: string | undefined) {
   if (!aiSettingsEditable()) throw new ApiError(403, "forbidden");
-  const resolved = resolveConnection(input);
-  const previous = readSaved();
-  if (previous && !previous.loadError && previous.provider === resolved.provider && previous.baseUrl === resolved.baseUrl && previous.model === resolved.model && previous.apiKey === resolved.apiKey && previous.noKey === resolved.noKey) return connectionSummary();
-  const connection = { ...resolved, revision: randomUUID() };
+  const previous = getAiConnection();
+  if (previous.revision !== expectedRevision) throw new ApiError(409, "ai_settings_changed");
+  const sameService = previous.provider === resolved.provider && previous.baseUrl === resolved.baseUrl;
+  const sameModel = previous.model === resolved.model;
+  const sameKey = previous.apiKey === resolved.apiKey && previous.noKey === resolved.noKey;
+  const unchanged = sameService && sameModel && sameKey && previous.revision && !previous.loadError;
+  const connection: AiConnection = unchanged
+    ? { ...resolved, revision: previous.revision, change: previous.change, previousRevision: previous.previousRevision }
+    : { ...resolved, revision: randomUUID(),
+        change: !sameService ? "service" : !sameModel ? "model" : "credentials",
+        previousRevision: previous.loadError ? undefined : previous.revision };
+  if (unchanged && previous.preset === resolved.preset && previous.verified === resolved.verified) return connectionSummary();
   const file = process.env.TRUEDRAFT_AI_SETTINGS_PATH!;
   const staging = `${file}.${randomUUID()}.tmp`;
   try {

@@ -1,4 +1,5 @@
 import type { FeedbackLanguage } from "@/i18n/config";
+import type { AiConnectionChange } from "@/lib/ai-connection";
 import type { AiProgress } from "@/lib/ai-progress";
 
 export type ActiveAiRun = AiProgress & { kind: string };
@@ -40,6 +41,9 @@ export type WorkspaceAi = {
   providerName: string | null;
   noTrainingConfirmed: boolean;
   consentCurrent: boolean;
+  settingsEditable?: boolean;
+  modelName?: string;
+  consentChange?: AiConnectionChange | "connection";
 };
 
 export type BrainstormTurn = { role: "coach" | "student"; text: string };

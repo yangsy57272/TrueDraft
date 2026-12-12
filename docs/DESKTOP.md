@@ -18,15 +18,16 @@ TrueDraft opens in your default browser and signs you into a profile on this dev
 
 To back up a profile, stop TrueDraft and copy the data directory. Keep `truedraft.sqlite` and `settings.json` together. The latter contains the key needed to decrypt stored drafts. Stop from the Windows Start menu using **Stop TrueDraft**. On macOS, run `"/path/to/TrueDraft.app/Contents/MacOS/TrueDraft" --stop` in Terminal. Reinstalling uses the same data directory.
 
-## Set up AI without editing files
+## Set up AI
 
-1. Open **Settings → AI connection settings** (设置 → AI 连接设置).
-2. Choose **OpenAI API**, **Claude API**, **Local or LAN AI**, or **Other compatible service**. The first three prefill a typical address; replace it with the address your service provides when needed.
-3. Paste your **API key**. For a local service that needs no key, check **This service needs no key**. A previously saved key is never shown; leave the field blank to keep it for the same provider/address. Enter the key again after changing providers or addresses.
-4. Select **Load available models**, then pick a model from the Model field, or enter its exact name manually.
-5. Select **Test connection**, then **Save AI settings**. The test sends only a short synthetic message, not your profile or essays. A cloud provider may charge for this small request. A successful test verifies the structured response format used by TrueDraft, not just that the address responds.
+1. Open **Settings → AI connection settings** or follow **Open AI settings** from your essay.
+2. Choose **OpenAI API**, **Claude API**, **Local or LAN AI**, or **Other compatible service**. Use your provider's service address and API key. Select the no-key option if your local provider supports it.
+3. Choose **Test and save**. When the model field is blank, TrueDraft looks up the models available to your account. It can select a suggested model for an official service or use the only model returned. If several options are available, choose one from the list. You can also enter a model name manually.
+4. A successful test saves the connection. The test sends one example message and a cloud service may charge for it. Your draft or profile is only sent when you request analysis and consent.
 
-Saved settings take effect immediately and survive restarting. AI keys are encrypted in `ai-connection.enc` in the data directory, using the device encryption key in `settings.json`. Do not share either file. Choosing **AI off** clears the saved key and disables AI without deleting writing. Deleting the local account also clears the saved device key. Changing the connection asks for AI-processing consent again on the next analysis.
+The settings page shows the current service, model and saved-key status. The key is kept in the encrypted `ai-connection.enc` file, so the input stays blank after saving and the same device reuses the key after reopening. If you change only the model, leave the key field blank. If a new connection fails its test, the previous saved connection stays active.
+
+When you change the service, model, or credentials, TrueDraft explains the change before asking for AI-processing consent on the next analysis. Turning AI off removes the saved key after confirmation. Local writing and planning remain available.
 
 Existing `.env` settings still work until you save a connection in the UI. Saved UI settings take precedence, including AI off; no file editing or restart is needed. Hosted web deployments retain operator-managed AI settings; ordinary web users cannot replace the server’s provider or read its key.
 

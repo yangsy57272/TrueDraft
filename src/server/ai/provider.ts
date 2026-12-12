@@ -27,7 +27,8 @@ export type AiErrorCode =
   | "truncated"
   | "incomplete"
   | "malformed"
-  | "bad_request";
+  | "bad_request"
+  | "not_found";
 
 export class AiProviderError extends Error {
   constructor(

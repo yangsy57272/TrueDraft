@@ -70,7 +70,8 @@ function mapAnthropicError(error: unknown, signal: AbortSignal): AiProviderError
     return new AiProviderError("auth");
   }
   if (error instanceof Anthropic.RateLimitError) return new AiProviderError("rate_limited", true);
-  if (error instanceof Anthropic.BadRequestError || error instanceof Anthropic.NotFoundError) {
+  if (error instanceof Anthropic.NotFoundError) return new AiProviderError("not_found");
+  if (error instanceof Anthropic.BadRequestError || error instanceof Anthropic.UnprocessableEntityError) {
     return new AiProviderError("bad_request");
   }
   if (error instanceof Anthropic.APIConnectionTimeoutError) return new AiProviderError("timeout", true);

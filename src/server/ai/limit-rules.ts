@@ -22,6 +22,11 @@ export function aiLimitSettings(env: Env = process.env) {
 }
 export type AiLimitSettings = ReturnType<typeof aiLimitSettings>;
 
+export function hasStaleAiRun(runs: { status: string; createdAt: Date }[], settings: AiLimitSettings) {
+  const cutoff = Date.now() - settings.stuckAfterMs;
+  return runs.some(run => run.status === "pending" && run.createdAt.getTime() < cutoff);
+}
+
 /** Estimated cost in millionths of a dollar, or null when the operator hasn't set prices. Pure. */
 export function costMicroUsd(usage: TokenUsage | null | undefined, s: Pick<AiLimitSettings, "priceInputPerMTokUsd" | "priceOutputPerMTokUsd">) {
   if (!usage || s.priceInputPerMTokUsd == null || s.priceOutputPerMTokUsd == null) return null;

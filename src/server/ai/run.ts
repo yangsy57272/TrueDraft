@@ -195,6 +195,12 @@ const STAGE_MARKERS: Record<ToolKind, [string, AiStage][]> = {
 function errorCodeFor(error: unknown): string {
   if (error instanceof AiProviderError) {
     switch (error.code) {
+      case "auth":
+        return "ai_key_rejected";
+      case "not_found":
+        return "ai_model_or_endpoint_not_found";
+      case "bad_request":
+        return "ai_request_unsupported";
       case "timeout":
         return "ai_timeout";
       case "rate_limited":

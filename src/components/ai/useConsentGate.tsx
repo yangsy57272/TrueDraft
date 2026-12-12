@@ -15,7 +15,8 @@ export function useConsentGate(ai: WorkspaceAi) {
   const { t } = useI18n();
   const notify = useToast();
   const router = useRouter();
-  const [granted, setGranted] = useState(ai.consentCurrent);
+  const [localConsent, setLocalConsent] = useState<{ policy: string | undefined; granted: boolean }>();
+  const granted = localConsent && localConsent.policy === ai.policyVersion ? localConsent.granted : ai.consentCurrent;
   const [open, setOpen] = useState(false);
   const pending = useRef<((ok: boolean) => void) | null>(null);
 
@@ -34,6 +35,7 @@ export function useConsentGate(ai: WorkspaceAi) {
 
   const dialog = (
     <ConsentDialog
+      key={ai.policyVersion}
       open={open}
       onOpenChange={(o) => {
         setOpen(o);
@@ -48,7 +50,7 @@ export function useConsentGate(ai: WorkspaceAi) {
           router.refresh();
           return;
         }
-        setGranted(true);
+        setLocalConsent({ policy: ai.policyVersion, granted: true });
         setOpen(false);
         settle(true);
       }}
@@ -59,5 +61,5 @@ export function useConsentGate(ai: WorkspaceAi) {
     />
   );
 
-  return { ensure, dialog, revoke: () => { setGranted(false); router.refresh(); } };
+  return { ensure, dialog, revoke: () => { setLocalConsent({ policy: ai.policyVersion, granted: false }); router.refresh(); } };
 }

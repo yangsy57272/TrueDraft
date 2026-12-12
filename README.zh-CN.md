@@ -30,13 +30,13 @@ TrueDraft 是一个开源大学申请规划与文书修改工具，提供英文�
 
 打开[互动演示](https://yangsy57272.github.io/TrueDraft/demo.html)，跟随一个完整的虚构申请案例，体验选校、当天计划、反馈原句定位和修改对照。无需注册或 AI 密钥；刷新后重置。也可查看[完整七步导览图](https://yangsy57272.github.io/TrueDraft/walkthrough-full.zh-CN.jpg)或观看[简短操作录屏](https://yangsy57272.github.io/TrueDraft/demo-tour.webm)。
 
-[查看 0.2.1 更新说明（英文）](RELEASE_NOTES.md) · [质量评测方法与局限（英文）](docs/QUALITY.md) · [体验测试流程（英文）](docs/USER_TESTING.md)
+[查看 0.2.2 更新说明（英文）](RELEASE_NOTES.md) · [质量评测方法与局限（英文）](docs/QUALITY.md) · [体验测试流程（英文）](docs/USER_TESTING.md)
 
 ## 开始使用
 
 从 [GitHub Releases](https://github.com/yangsy57272/TrueDraft/releases) 下载对应系统的软件包：Windows x64、macOS Apple Silicon / Intel，或 Linux x64 / arm64。安装与备份方法见[桌面版指南（英文）](docs/DESKTOP.md)。
 
-桌面版在浏览器中打开，数据保存在本机。写作和规划可离线使用。AI 是可选功能，可在“设置 → AI 连接设置”中配置；云端服务可能收取费用，使用前需同意相关数据处理。
+桌面版在浏览器中打开，数据保存在本机。写作和规划可离线使用。AI 是可选功能。打开「设置 → AI 连接设置」，选择服务后点「测试并保存」。设置加密保存在本机，重开后可以继续使用。云端服务可能收费，分析文书前需要确认数据处理。
 
 AI 可能出错，选校分组也不保证录取或经济可负担性。请以学校官网和申请系统中的最新要求为准。
 

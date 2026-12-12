@@ -29,7 +29,7 @@ export function ConsentDialog({ open, onOpenChange, ai, onAgree, onSaveOnly, sav
       open={open}
       onOpenChange={(o) => {
         onOpenChange(o);
-        if (!o) setError(false);
+        if (!o) { setError(false); setChecked(false); }
       }}
       title={t("consent.title")}
       wide
@@ -69,7 +69,9 @@ export function ConsentDialog({ open, onOpenChange, ai, onAgree, onSaveOnly, sav
         </>
       }
     >
-      <p className="text-sm">
+      {ai.modelName ? <p className="text-sm">{t("consent.currentModel", { model: ai.modelName })}</p> : null}
+      {ai.consentChange ? <p className="mt-2 text-sm font-medium">{t(`consent.change.${ai.consentChange}`)}</p> : null}
+      <p className="mt-2 text-sm">
         {t("consent.providerTraining", {
           status: ai.noTrainingConfirmed ? t("privacy.status.trainingProviderConfirmed") : t("privacy.status.trainingProviderUnconfirmed"),
         })}

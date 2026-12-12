@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getPrivacyFacts } from "@/config/deployment";
 import type { FeedbackLanguage } from "@/i18n/config";
 import { getT } from "@/i18n/server";
 import { requirePageUser } from "@/server/session";
 import { getEssay, getVersionById, listVersions } from "@/server/services/essays";
 import { getRun, listRuns } from "@/server/services/feedback";
-import { hasCurrentConsent } from "@/server/services/consent";
+import { aiFactsFor } from "@/server/ai-facts";
+import { aiLimitSettings, hasStaleAiRun } from "@/server/ai/limit-rules";
+import { recoverStuckRuns } from "@/server/ai/limits";
 import { listBrainstormNotes } from "@/server/services/brainstorm";
 import { isUuid, orNotFound } from "@/server/page-data";
 import { Workspace } from "@/components/editor/Workspace";
@@ -23,13 +24,16 @@ export default async function EssayPage({ params }: { params: Promise<{ id: stri
   if (!isUuid(id)) notFound();
   const user = await requirePageUser();
   const essay = await orNotFound(getEssay(user.id, id));
-  const [versions, runs, consentCurrent, notes] = await Promise.all([
+  const [versions, initialRuns, ai, notes] = await Promise.all([
     listVersions(user.id, id),
     listRuns(user.id, id),
-    hasCurrentConsent(user.id, "ai_processing"),
+    aiFactsFor(user.id, user.email),
     listBrainstormNotes(user.id, id),
   ]);
-  const facts = getPrivacyFacts();
+  const limitSettings = aiLimitSettings();
+  const hasStaleRun = hasStaleAiRun(initialRuns, limitSettings);
+  if (hasStaleRun) await recoverStuckRuns(user.id, limitSettings);
+  const runs = hasStaleRun ? await listRuns(user.id, id) : initialRuns;
   const { locale } = await getT();
   const listOptionsFor = (await listEntries(user.id)).map((e) => ({ id: e.id, name: locale === "zh-CN" && e.schoolNameZh ? e.schoolNameZh : e.schoolName }));
 
@@ -97,14 +101,7 @@ export default async function EssayPage({ params }: { params: Promise<{ id: stri
         createdAt: r.createdAt.toISOString(),
       }))}
       latestFeedback={latestFeedback}
-      ai={{
-        policyVersion: facts.policyVersion,
-        configured: facts.aiConfigured,
-        isMock: facts.aiIsMock,
-        providerName: facts.providerDisplayName,
-        noTrainingConfirmed: facts.providerNoTrainingConfirmed,
-        consentCurrent,
-      }}
+      ai={ai}
       notes={notes.map((n) => ({ id: n.id, createdAt: n.createdAt.toISOString(), turns: n.turns }))}
     />
   );

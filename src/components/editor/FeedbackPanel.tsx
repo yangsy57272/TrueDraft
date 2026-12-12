@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/client";
 import { formatDate } from "@/i18n/translate";
+import { AI_SETTINGS_HREF } from "@/lib/ai-connection";
 import { apiFetch } from "@/lib/api-client";
 import { ConfirmDialog } from "@/components/ui/Dialog";
 import { useToast } from "@/components/ui/Toaster";
@@ -35,18 +36,32 @@ type Props = {
   error: string | null;
   onRetry: () => void;
   aiConfigured: boolean;
+  aiSettingsEditable: boolean;
   onDeletedAll: () => void;
   /** The live editor text, to tell whether the feedback still describes it. */
   draft: string;
 };
 
-export function FeedbackPanel({ essayId, feedback, runs, versions, activeRun, error, onRetry, aiConfigured, onDeletedAll, draft }: Props) {
+export function FeedbackPanel({ essayId, feedback, runs, versions, activeRun, error, onRetry, aiConfigured, aiSettingsEditable, onDeletedAll, draft }: Props) {
   const { t, locale } = useI18n();
   const router = useRouter();
   const notify = useToast();
   const [confirmAll, setConfirmAll] = useState(false);
   const [busy, setBusy] = useState(false);
   const versionById = new Map(versions.map((v) => [v.id, v.versionNumber]));
+  const latestRun = runs.find(run => run.kind === "full_feedback");
+  const pending = latestRun?.status === "pending" && !activeRun;
+  const failure = error ?? (latestRun?.status === "failed" ? latestRun.errorCode ?? "ai_unavailable" : null);
+  const configurationError = failure === "ai_key_rejected" || failure === "ai_model_or_endpoint_not_found" ||
+    failure === "ai_request_unsupported" || failure === "ai_not_configured";
+
+  useEffect(() => {
+    if (!pending) return;
+    const refresh = window.setInterval(() => {
+      if (document.visibilityState === "visible") router.refresh();
+    }, 5_000);
+    return () => window.clearInterval(refresh);
+  }, [pending, router]);
 
   async function deleteAll() {
     setBusy(true);
@@ -72,10 +87,15 @@ export function FeedbackPanel({ essayId, feedback, runs, versions, activeRun, er
   return (
     <div className="space-y-4">
       {activeRun?.kind === "full_feedback" ? <ProgressStages progress={activeRun} kind="full_feedback" /> : null}
-      {error ? (
+      {pending ? <p className="notice notice-info" role="status">{t("feedback.pendingResume")}</p> : null}
+      {failure && !activeRun && !pending ? (
         <div className="notice notice-error" role="alert">
-          <p>{error}</p>
-          {aiConfigured ? (
+          <p>{t(`errors.${failure}` as never)}</p>
+          {configurationError && aiSettingsEditable ? (
+            <Link href={AI_SETTINGS_HREF} className="btn btn-secondary btn-sm mt-2">{t("editor.openAiSettings")}</Link>
+          ) : configurationError ? (
+            <p className="mt-1 text-sm">{t("feedback.contactAiAdmin")}</p>
+          ) : aiConfigured && draft.trim() ? (
             <button type="button" className="btn btn-secondary btn-sm mt-2" onClick={onRetry}>{t("common.tryAgain")}</button>
           ) : null}
         </div>
@@ -114,7 +134,7 @@ export function FeedbackPanel({ essayId, feedback, runs, versions, activeRun, er
         </div>
       ) : null}
 
-      {!feedback && !activeRun && !error ? (
+      {!feedback && !activeRun && !failure && !pending ? (
         <div className="card p-5">
           <h2 className="text-lg font-semibold">{t("feedback.emptyTitle")}</h2>
           <p className="mt-2 text-sm text-ink-soft">{t("feedback.emptyBody")}</p>
@@ -141,6 +161,9 @@ export function FeedbackPanel({ essayId, feedback, runs, versions, activeRun, er
                       {r.status === "failed" ? ` · ${t("feedback.failed")}` : r.status === "pending" ? ` · ${t("feedback.pending")}` : ""}
                       {r.provider === "mock" ? " · mock" : ""}
                     </p>
+                    {r.status === "failed" && r.errorCode ? (
+                      <p className="mt-1 text-xs text-ink-soft">{t(`errors.${r.errorCode}` as never)}</p>
+                    ) : null}
                   </div>
                   <div className="flex gap-1">
                     {r.status === "completed" ? (

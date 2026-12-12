@@ -7,6 +7,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { useI18n } from "@/i18n/client";
 import { formatDate } from "@/i18n/translate";
 import { apiFetch, runAiTool } from "@/lib/api-client";
+import { AI_SETTINGS_HREF } from "@/lib/ai-connection";
 import { INITIAL_AI_PROGRESS } from "@/lib/ai-progress";
 import { ESSAY_STATUSES } from "@/lib/constants";
 import { countWords } from "@/lib/wordcount";
@@ -48,7 +49,8 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
   const [selection, setSelection] = useState("");
   const [showPrompt, setShowPrompt] = useState(true);
   const [tab, setTab] = useState("feedback");
-  const [consentCurrent, setConsentCurrent] = useState(ai.consentCurrent);
+  const [localConsent, setLocalConsent] = useState<{ policy: string | undefined; granted: boolean }>();
+  const consentCurrent = localConsent && localConsent.policy === ai.policyVersion ? localConsent.granted : ai.consentCurrent;
   const [consentOpen, setConsentOpen] = useState(false);
   const pendingRun = useRef<null | { run: () => void; cancel: () => void }>(null);
   const [versionDialog, setVersionDialog] = useState(false);
@@ -216,11 +218,11 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
       setActiveRun({ kind, ...INITIAL_AI_PROGRESS });
       const result = await runAiTool(essay.id, kind, body, (progress) => setActiveRun({ kind, ...progress }));
       setActiveRun(null);
-      if (!result.ok && result.code === "consent_required") setConsentCurrent(false);
+      if (!result.ok && result.code === "consent_required") setLocalConsent({ policy: ai.policyVersion, granted: false });
       router.refresh();
       return result.ok ? result : { ok: false, code: result.code };
     },
-    [essay.id, router, save],
+    [ai.policyVersion, essay.id, router, save],
   );
 
   /** Run an AI tool, first asking for consent if this account has not agreed to the current policy. */
@@ -262,7 +264,7 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
       }));
       if ((result as { reused?: boolean }).reused) notify(t("feedback.reused"), "info");
     } else if (result.code !== "cancelled") {
-      setFeedbackError(t(`errors.${result.code}` as never));
+      setFeedbackError(result.code);
     }
   }
 
@@ -273,7 +275,7 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
       router.refresh();
       return;
     }
-    setConsentCurrent(true);
+    setLocalConsent({ policy: ai.policyVersion, granted: true });
     const pending = pendingRun.current;
     pendingRun.current = null;
     setConsentOpen(false);
@@ -413,7 +415,10 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
         </div>
       </div>
 
-      {!ai.configured ? <p className="notice notice-warn mt-4 text-sm">{t("editor.aiDisabled")}</p> : null}
+      {!ai.configured ? <div className="notice notice-warn mt-4 flex flex-wrap items-center gap-3 text-sm">
+        <p>{t(ai.settingsEditable ? "editor.desktopAiDisabled" : "editor.aiDisabled")}</p>
+        {ai.settingsEditable ? <Link href={AI_SETTINGS_HREF} className="btn btn-secondary btn-sm">{t("editor.openAiSettings")}</Link> : null}
+      </div> : null}
       {ai.configured && ai.isMock ? <p className="notice notice-warn mt-4 text-sm">{t("editor.aiMock")}</p> : null}
 
       <ShowPassageContext.Provider value={showPassage}>
@@ -527,6 +532,7 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
                 error={feedbackError}
                 onRetry={getFeedback}
                 aiConfigured={ai.configured}
+                aiSettingsEditable={Boolean(ai.settingsEditable)}
                 onDeletedAll={() => setFeedback(null)}
                 draft={draft}
               />
@@ -569,6 +575,7 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
       </ShowPassageContext.Provider>
 
       <ConsentDialog
+        key={ai.policyVersion}
         open={consentOpen}
         onOpenChange={(o) => {
           setConsentOpen(o);

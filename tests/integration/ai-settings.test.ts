@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -13,7 +14,8 @@ import { POST as probe } from "@/app/api/settings/ai/test/route";
 import { getAiConnection, normalizeAiUrl } from "@/server/ai/connection-settings";
 import { getPolicyVersion, getPrivacyFacts } from "@/config/deployment";
 import { getProvider } from "@/server/ai/provider";
-import { decryptJson } from "@/server/crypto";
+import { decryptJson, encryptJson } from "@/server/crypto";
+import { aiFactsFor } from "@/server/ai-facts";
 import { json, signIn } from "../helpers/http";
 
 let directory: string;
@@ -25,12 +27,20 @@ const request = (method: string, body?: unknown, cookie = owner.cookie, site = o
   method, headers: { cookie, origin: site, "content-type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}),
 });
 const call = (method: string, body?: unknown, cookie?: string, site?: string) => (method === "GET" ? GET : PUT)(request(method, body, cookie, site), undefined as never);
+function successfulProbe() {
+  return new Response(`data: ${JSON.stringify({
+    model: "model-a",
+    choices: [{ delta: { content: '{"ok":true}' }, finish_reason: "stop" }],
+  })}\n\n`);
+}
+
 beforeEach(async () => {
   owner = await signIn("device-owner@example.test"); other = await signIn("other@example.test");
   directory = fs.mkdtempSync(path.join(os.tmpdir(), "td-ai-settings-"));
   for (const [key, value] of Object.entries({ TRUEDRAFT_DESKTOP: "1", HOSTNAME: "127.0.0.1", APP_URL: origin, BETTER_AUTH_URL: origin,
     EMAIL_TRANSPORT: "file", TRUEDRAFT_MAILBOX_DIR: directory, TRUEDRAFT_DESKTOP_TOKEN: "x".repeat(32), TRUEDRAFT_DESKTOP_EMAIL: "device-owner@example.test",
     TRUEDRAFT_AI_SETTINGS_PATH: path.join(directory, "ai-connection.enc") })) vi.stubEnv(key, value);
+  vi.stubGlobal("fetch", vi.fn(async () => successfulProbe()));
 });
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); fs.rmSync(directory, { recursive: true, force: true }); });
 
@@ -59,6 +69,69 @@ describe("desktop AI settings", () => {
     expect(getAiConnection().apiKey).toBe(input.apiKey);
     expect((await getProvider()).model).toBe("model-b");
   });
+  it("opens v0.2.1 encrypted LAN settings and tests them without entering the key again", async () => {
+    const revision = randomUUID();
+    const old = { ...input, baseUrl: "http://127.0.0.1:8088/v1", revision };
+    fs.writeFileSync(process.env.TRUEDRAFT_AI_SETTINGS_PATH!, encryptJson(old, "ai_configuration"));
+    expect((await json(await call("GET"))).connection).toMatchObject({
+      model: old.model, preset: "local", hasKey: true, verified: false,
+    });
+    const provider = vi.fn(async (_url: string, options: RequestInit) => {
+      expect(new Headers(options.headers).get("authorization")).toBe(`Bearer ${old.apiKey}`);
+      return successfulProbe();
+    });
+    vi.stubGlobal("fetch", provider);
+    const response = await call("PUT", { ...old, apiKey: "", preset: "local" });
+    expect(response.status).toBe(200);
+    expect(provider).toHaveBeenCalledOnce();
+    expect((await json(response)).connection).toMatchObject({ preset: "local", hasKey: true, verified: true });
+    expect(getAiConnection()).toMatchObject({ revision, apiKey: old.apiKey });
+  });
+
+  it("tests the submitted model and keeps the previous encrypted connection on any failure", async () => {
+    await call("PUT", input);
+    const file = process.env.TRUEDRAFT_AI_SETTINGS_PATH!;
+    const saved = fs.readFileSync(file, "utf8");
+    for (const [status, code] of [
+      [401, "ai_key_rejected"],
+      [404, "ai_model_or_endpoint_not_found"],
+      [400, "ai_request_unsupported"],
+      [429, "ai_test_rate_limited"],
+      [200, "ai_format_unsupported"],
+    ] as const) {
+      vi.stubGlobal("fetch", vi.fn(async (_url: string, options: RequestInit) => {
+        expect(JSON.parse(String(options.body)).model).toBe("candidate");
+        return new Response(status === 200
+          ? `data: ${JSON.stringify({ choices: [{ delta: { content: '{"ok":false}' }, finish_reason: "stop" }] })}\n\n`
+          : input.apiKey, { status });
+      }));
+      const response = await call("PUT", { ...input, model: "candidate", apiKey: "" });
+      const data = await json(response);
+      expect(data.error.code).toBe(code);
+      expect(JSON.stringify(data)).not.toContain(input.apiKey);
+      expect(fs.readFileSync(file, "utf8")).toBe(saved);
+    }
+  });
+
+  it("does not overwrite newer settings after a slow test completes", async () => {
+    await call("PUT", input);
+    let finishTest!: (response: Response) => void;
+    let startTest!: () => void;
+    const started = new Promise<void>(resolve => { startTest = resolve; });
+    vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>(resolve => {
+      finishTest = resolve;
+      startTest();
+    })));
+    const candidate = call("PUT", { ...input, apiKey: "", model: "slow-model" });
+    await started;
+    expect((await call("PUT", { provider: "none" })).status).toBe(200);
+    finishTest(successfulProbe());
+    const response = await candidate;
+    expect(response.status).toBe(409);
+    expect((await json(response)).error.code).toBe("ai_settings_changed");
+    expect(getAiConnection()).toMatchObject({ provider: "none", apiKey: "" });
+  });
+
   it("does not reuse a saved key for another destination; supports no-key LAN servers and explicit AI off", async () => {
     await call("PUT", input);
     const changed = await call("PUT", { ...input, baseUrl: "https://different.example/v1", apiKey: "" });
@@ -104,6 +177,9 @@ describe("desktop AI settings", () => {
     expect(getPolicyVersion()).toBe(oldPolicy);
     const prepared = await preparePlanningRun(user, "major_explorer", {});
     await call("PUT", { ...input, model: "another-model" });
+    expect(await aiFactsFor(user.id, user.email)).toMatchObject({
+      modelName: "another-model", consentCurrent: false, consentChange: "model", settingsEditable: true,
+    });
     const fetcher = vi.fn(); vi.stubGlobal("fetch", fetcher);
     await expect(executePlanningRun(prepared, () => {})).rejects.toMatchObject({ code: "consent_required" });
     expect(fetcher).not.toHaveBeenCalled();

@@ -162,32 +162,46 @@ async function verifyApp(app, url) {
   if (process.argv.includes('--expect-existing')) {
     assert.equal(savedBefore.connection.model, 'desktop-smoke-model');
     assert.equal(savedBefore.connection.hasKey, true);
+    assert.equal(savedBefore.connection.preset, 'local');
   }
   const syntheticKey = 'desktop-smoke-secret';
-  const synthetic = http.createServer((request, response) => {
+  const synthetic = http.createServer(async (request, response) => {
     if (request.headers.authorization !== `Bearer ${syntheticKey}`) { response.writeHead(401).end(); return; }
     if (request.url === '/v1/models') {
       response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ data: [{ id: 'desktop-smoke-model' }] }));
     } else if (request.url === '/v1/chat/completions') {
+      let body = '';
+      for await (const chunk of request) body += chunk;
+      const { model } = JSON.parse(body);
+      if (model !== 'desktop-smoke-model') { response.writeHead(404).end(); return; }
       response.writeHead(200, { 'content-type': 'text/event-stream' });
       response.end(`data: ${JSON.stringify({ model: 'desktop-smoke-model', choices: [{ delta: { content: '{"ok":true}' }, finish_reason: 'stop' }] })}\n\n`);
     } else response.writeHead(404).end();
   });
-  await listen(synthetic, 0, localHost);
+  const existingPort = savedBefore.connection.baseUrl && Number(new URL(savedBefore.connection.baseUrl).port);
+  await listen(synthetic, existingPort || 0, localHost);
   try {
-    const connection = { provider: 'openai-compatible', baseUrl: `http://${localHost}:${synthetic.address().port}`, apiKey: syntheticKey, model: 'desktop-smoke-model', noKey: false };
-    const send = async (path, method, body) => {
+    const connection = {
+      provider: 'openai-compatible', preset: 'local', baseUrl: `http://${localHost}:${synthetic.address().port}`,
+      ...(existingPort ? {} : { apiKey: syntheticKey }), model: 'desktop-smoke-model', noKey: false,
+    };
+    const send = async (path, method, body, expectedStatus = 200) => {
       const response = await fetch(`${origin}${path}`, { method, headers: { cookie, origin, 'content-type': 'application/json' }, body: JSON.stringify(body) });
-      assert.equal(response.status, 200);
+      assert.equal(response.status, expectedStatus);
       const text = await response.text();
       assert.ok(!text.includes(syntheticKey));
       return JSON.parse(text);
     };
     const models = await send('/api/settings/ai/test', 'POST', { ...connection, action: 'models' });
     assert.deepEqual(models.models, ['desktop-smoke-model']);
-    assert.equal((await send('/api/settings/ai/test', 'POST', { ...connection, action: 'test' })).connected, true);
-    await send('/api/settings/ai', 'PUT', connection);
-    assert.ok(!fs.readFileSync(path.join(dataDir, 'ai-connection.enc'), 'utf8').includes(syntheticKey));
+    const saved = await send('/api/settings/ai', 'PUT', connection);
+    assert.equal(saved.connection.verified, true);
+    const file = path.join(dataDir, 'ai-connection.enc');
+    const encrypted = fs.readFileSync(file, 'utf8');
+    assert.ok(!encrypted.includes(syntheticKey));
+    const failed = await send('/api/settings/ai', 'PUT', { ...connection, model: 'unknown' }, 400);
+    assert.equal(failed.error.code, 'ai_model_or_endpoint_not_found');
+    assert.equal(fs.readFileSync(file, 'utf8'), encrypted);
   } finally {
     synthetic.closeAllConnections();
     await new Promise(resolve => synthetic.close(resolve));

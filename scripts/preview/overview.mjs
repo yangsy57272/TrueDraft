@@ -6,10 +6,10 @@ const example = `${repo}/blob/main/docs/EXAMPLE_FEEDBACK.md`;
 const translations = {
   en: {
     title: "TrueDraft — College application planner and essay coach",
-    description: "Explore TrueDraft, a bilingual college application planner and essay feedback tool. See the full desktop app in a visual walkthrough and download v0.2.1.",
+    description: "Explore TrueDraft, a bilingual college application planner and essay feedback tool. See the full desktop app in a visual walkthrough and download the desktop app.",
     skip: "Skip to content",
     language: "简体中文",
-    release: "Latest release · v0.2.1",
+    release: "Latest desktop release",
     headline: "From “who am I?” to submitted applications",
     intro: "Follow a fictional student through the seven-step application journey in the full TrueDraft app.",
     download: "Download for desktop",
@@ -36,10 +36,10 @@ const translations = {
   },
   "zh-CN": {
     title: "TrueDraft — 大学申请规划与文书反馈",
-    description: "通过截图了解中英双语大学申请工具 TrueDraft 的完整流程，并下载 v0.2.1 桌面版。",
+    description: "通过截图了解中英双语大学申请工具 TrueDraft 的完整流程，并下载桌面版。",
     skip: "跳转到主要内容",
     language: "English",
-    release: "最新发布 · v0.2.1",
+    release: "最新桌面版",
     headline: "从「我是谁」到提交大学申请",
     intro: "跟随一位虚构学生，看看如何用完整版 TrueDraft 完成大学申请的七个步骤。",
     download: "下载桌面版",

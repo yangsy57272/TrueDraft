@@ -3,10 +3,9 @@ import { ApiError } from "../errors";
 import { OpenAiCompatibleProvider } from "./openai-compatible";
 import { AnthropicProvider } from "./anthropic";
 import { AiProviderError } from "./provider";
-import { resolveConnection, type ConnectionInput } from "./connection-settings";
+import { type AiConnection } from "./connection-settings";
 
-export async function testAiConnection(input: ConnectionInput, action: "models" | "test") {
-  const c = resolveConnection(input, action === "test");
+export async function testAiConnection(c: AiConnection, action: "models" | "test") {
   if (c.provider === "none") throw new ApiError(400, "ai_provider_required");
   try {
     if (action === "models") {
@@ -18,12 +17,15 @@ export async function testAiConnection(input: ConnectionInput, action: "models" 
       });
       if (!response.ok) {
         await response.body?.cancel();
-        throw new ApiError(400, response.status === 401 || response.status === 403 ? "ai_key_rejected" : "ai_models_unavailable");
+        if (response.status === 401 || response.status === 403) throw new ApiError(400, "ai_key_rejected");
+        if (response.status === 429) throw new ApiError(429, "ai_test_rate_limited");
+        throw new ApiError(400, "ai_models_unavailable");
       }
       const text = await response.text();
       if (text.length > 1_000_000) throw new ApiError(400, "ai_models_unavailable");
-      const data = JSON.parse(text) as { data?: { id?: unknown }[] };
-      const models = Array.isArray(data.data) ? [...new Set(data.data.flatMap(m => typeof m?.id === "string" && m.id.length <= 200 && (!c.apiKey || !m.id.includes(c.apiKey)) ? [m.id] : []))].slice(0, 300).sort() : [];
+      let data: { data?: { id?: unknown }[] } | null;
+      try { data = JSON.parse(text); } catch { throw new ApiError(400, "ai_models_unavailable"); }
+      const models = Array.isArray(data?.data) ? [...new Set(data.data.flatMap(m => typeof m?.id === "string" && m.id.length <= 200 && (!c.apiKey || !m.id.includes(c.apiKey)) ? [m.id] : []))].slice(0, 300).sort() : [];
       if (!models.length) throw new ApiError(400, "ai_models_unavailable");
       return { models };
     }
@@ -38,7 +40,7 @@ export async function testAiConnection(input: ConnectionInput, action: "models" 
   } catch (error) {
     if (error instanceof ApiError) throw error;
     if (error instanceof AiProviderError) {
-      const codes: Partial<Record<typeof error.code, string>> = { auth: "ai_key_rejected", bad_request: "ai_format_unsupported", malformed: "ai_format_unsupported", truncated: "ai_format_unsupported", timeout: "ai_test_timeout", rate_limited: "ai_test_rate_limited" };
+      const codes: Partial<Record<typeof error.code, string>> = { auth: "ai_key_rejected", bad_request: "ai_request_unsupported", not_found: "ai_model_or_endpoint_not_found", malformed: "ai_format_unsupported", truncated: "ai_format_unsupported", timeout: "ai_test_timeout", rate_limited: "ai_test_rate_limited" };
       throw new ApiError(400, codes[error.code] ?? "ai_connection_failed");
     }
     throw new ApiError(400, error instanceof Error && error.name === "TimeoutError" ? "ai_test_timeout" : "ai_connection_failed");

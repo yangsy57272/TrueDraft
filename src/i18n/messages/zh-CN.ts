@@ -759,7 +759,7 @@ const zhCN: Messages = {
     consentTitle: "同意记录",
     aiConsent: "用于反馈的 AI 处理",
     aiConsentGranted: "已于 {date} 同意（政策版本 {version}）",
-    aiConsentOutdated: "你同意的是旧版政策，下次获取反馈前会再次询问你。",
+    aiConsentOutdated: "下次请求反馈时，请确认当前的 AI 连接和隐私说明。",
     aiConsentNone: "尚未同意。第一次获取 AI 反馈前会询问你。",
     withdraw: "撤回同意",
     withdrawn: "已撤回同意。在你再次同意之前 AI 反馈不可用；你的草稿不受影响。",

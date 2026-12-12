@@ -775,7 +775,7 @@ const en = {
     consentTitle: "Consents",
     aiConsent: "AI processing for feedback",
     aiConsentGranted: "Granted on {date} (policy version {version})",
-    aiConsentOutdated: "Granted for an older policy version. You'll be asked again before your next feedback.",
+    aiConsentOutdated: "Review and confirm the current AI connection and privacy terms the next time you request feedback.",
     aiConsentNone: "Not granted. You'll be asked before your first AI feedback.",
     withdraw: "Withdraw consent",
     withdrawn: "Consent withdrawn. AI feedback is off until you agree again; your drafts are unaffected.",

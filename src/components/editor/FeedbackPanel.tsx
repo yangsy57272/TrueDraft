@@ -52,8 +52,9 @@ export function FeedbackPanel({ essayId, feedback, runs, versions, activeRun, er
   const latestRun = runs.find(run => run.kind === "full_feedback");
   const pending = latestRun?.status === "pending" && !activeRun;
   const failure = error ?? (latestRun?.status === "failed" ? latestRun.errorCode ?? "ai_unavailable" : null);
-  const configurationError = failure === "ai_key_rejected" || failure === "ai_model_or_endpoint_not_found" ||
-    failure === "ai_request_unsupported" || failure === "ai_not_configured";
+  const visibleFailure = !activeRun && !pending ? failure : null;
+  const configurationError = visibleFailure === "ai_key_rejected" || visibleFailure === "ai_model_or_endpoint_not_found" ||
+    visibleFailure === "ai_request_unsupported" || visibleFailure === "ai_not_configured";
 
   useEffect(() => {
     if (!pending) return;
@@ -88,9 +89,9 @@ export function FeedbackPanel({ essayId, feedback, runs, versions, activeRun, er
     <div className="space-y-4">
       {activeRun?.kind === "full_feedback" ? <ProgressStages progress={activeRun} kind="full_feedback" /> : null}
       {pending ? <p className="notice notice-info" role="status">{t("feedback.pendingResume")}</p> : null}
-      {failure && !activeRun && !pending ? (
+      {visibleFailure ? (
         <div className="notice notice-error" role="alert">
-          <p>{t(`errors.${failure}` as never)}</p>
+          <p>{t(`errors.${visibleFailure}` as never)}</p>
           {configurationError && aiSettingsEditable ? (
             <Link href={AI_SETTINGS_HREF} className="btn btn-secondary btn-sm mt-2">{t("editor.openAiSettings")}</Link>
           ) : configurationError ? (
@@ -161,7 +162,7 @@ export function FeedbackPanel({ essayId, feedback, runs, versions, activeRun, er
                       {r.status === "failed" ? ` · ${t("feedback.failed")}` : r.status === "pending" ? ` · ${t("feedback.pending")}` : ""}
                       {r.provider === "mock" ? " · mock" : ""}
                     </p>
-                    {r.status === "failed" && r.errorCode ? (
+                    {r.status === "failed" && r.errorCode && !(r.id === latestRun?.id && r.errorCode === visibleFailure) ? (
                       <p className="mt-1 text-xs text-ink-soft">{t(`errors.${r.errorCode}` as never)}</p>
                     ) : null}
                   </div>

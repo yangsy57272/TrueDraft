@@ -1,6 +1,6 @@
 # TrueDraft
 
-[Product overview](https://yangsy57272.github.io/TrueDraft/) · [Interactive demo](https://yangsy57272.github.io/TrueDraft/demo.html) · [Download](https://github.com/yangsy57272/TrueDraft/releases) · [简体中文](README.zh-CN.md) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/yangsy57272/TrueDraft/issues)
+[Product overview](https://yangsy57272.github.io/TrueDraft/) · [Interactive demo](https://yangsy57272.github.io/TrueDraft/demo.html) · [Watch the video](https://youtu.be/F54ArhEXGnc) · [Download v0.2.2](https://github.com/yangsy57272/TrueDraft/releases/latest) · [简体中文](README.zh-CN.md) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/yangsy57272/TrueDraft/issues)
 
 **Your story. Your voice. Clearer feedback.**
 
@@ -9,6 +9,10 @@
 TrueDraft is an open-source college application planner and AI essay coach that helps students explore colleges, organize applications, and revise their own essays. It brings college research, deadlines, budgets, and optional AI feedback into one workspace, with English and Simplified Chinese interfaces.
 
 Whether you are choosing a major or polishing a final draft, TrueDraft helps you work through the next step while keeping your experiences and voice at the center.
+
+[![Watch: I Built a Free College Application Tool Because Applying to College Is a Nightmare (YouTube)](https://img.youtube.com/vi/F54ArhEXGnc/maxresdefault.jpg)](https://youtu.be/F54ArhEXGnc)
+
+▶ **[Watch the 8-minute introduction on YouTube](https://youtu.be/F54ArhEXGnc)** — why TrueDraft exists and how a student uses it.
 
 ## What you can do
 
@@ -26,7 +30,7 @@ TrueDraft is designed to support your writing and decisions. AI can make mistake
 
 **[Open the interactive demo](https://yangsy57272.github.io/TrueDraft/demo.html)** — no account or AI key needed. Explore a fictional college list, today’s work, a quoted essay comment, and a revision comparison. English and Chinese are available. Changes reset on reload.
 
-[See the seven-step walkthrough](https://yangsy57272.github.io/TrueDraft/walkthrough-full.jpg) · [Watch the short demo tour](https://yangsy57272.github.io/TrueDraft/demo-tour.webm) · [Quality methods and limits](docs/QUALITY.md) · [What’s new in 0.2.2](RELEASE_NOTES.md)
+[See the seven-step walkthrough](https://yangsy57272.github.io/TrueDraft/walkthrough-full.jpg) · [Quality methods and limits](docs/QUALITY.md) · [What’s new in 0.2.2](RELEASE_NOTES.md)
 
 ## Screenshots
 
@@ -46,15 +50,25 @@ Feedback that quotes your draft, with one priority, revision tasks and optional 
 
 ## Try the desktop app
 
-Download the package for your system from **[GitHub Releases](https://github.com/yangsy57272/TrueDraft/releases)**:
+The latest version is **v0.2.2**. Download the file for your computer from the **[latest release](https://github.com/yangsy57272/TrueDraft/releases/latest)**:
 
-- **Windows:** run the x64 installer.
-- **macOS:** extract the Apple Silicon or Intel ZIP and open `TrueDraft.app`.
-- **Linux:** extract the x64 or arm64 archive and run `./TrueDraft`.
+| Your computer | Download | Then |
+| --- | --- | --- |
+| Windows (64-bit) | `TrueDraft-Windows-x64.exe` | Run the installer. Reopen later from the desktop or Start menu shortcut. |
+| Mac with Apple chip (M1 or later) | `TrueDraft-macOS-arm64.zip` | Unzip and open `TrueDraft.app`. |
+| Mac with Intel chip | `TrueDraft-macOS-x64.zip` | Unzip and open `TrueDraft.app`. |
+| Linux, 64-bit PC | `TrueDraft-Linux-x64.tar.gz` | Extract, run `sh install.sh` once to add TrueDraft to your applications menu, then open it from the menu. |
+| Linux, ARM | `TrueDraft-Linux-arm64.tar.gz` | Same as Linux x64. |
 
-The desktop app opens in your browser and stores your work on your device. Writing and planning work offline. To enable AI, open **Settings → AI connection settings**, choose your service, and select **Test and save**. TrueDraft reuses the encrypted connection on this device after reopening. Cloud AI may incur provider charges.
+Not sure which Mac you have? Open the Apple menu → **About This Mac** and look at **Chip** (Apple M…) or **Processor** (Intel). Each release includes `SHA256SUMS.txt` for checking your download.
 
-See the [desktop guide](docs/DESKTOP.md) for installation details, AI setup, and backups. Release downloads can lag behind features on the `main` branch.
+TrueDraft opens in your browser and stores your work on your device. Writing and planning work offline. If you close the browser tab, open TrueDraft again from its shortcut or menu entry; it returns to your work. The Windows Start menu has **Stop TrueDraft**; on macOS and Linux, see the [desktop guide](docs/DESKTOP.md) for how to stop it.
+
+**AI is optional.** From an essay, choose **Open AI settings** (or go to **Settings → AI connection settings**), pick a service, paste its API key and select **Test and save**. After saving, the API key field stays empty on purpose: the message under it says the key is saved and reused after reopening. To change only the model, leave the key blank. A failed test keeps your previous working connection. Cloud AI may incur provider charges.
+
+**Upgrading from v0.2.1?** Stop TrueDraft, back up its data folder (see the [desktop guide](docs/DESKTOP.md)), then replace the app and keep the data folder. Your drafts and saved AI connection carry over. Older versions remain on the [releases page](https://github.com/yangsy57272/TrueDraft/releases).
+
+See the [desktop guide](docs/DESKTOP.md) for data folder locations, backups and local AI. Release downloads can lag behind features on the `main` branch.
 
 ## Your writing and data
 

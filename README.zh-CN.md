@@ -2,9 +2,13 @@
 
 **你的故事，你的声音。更清晰、更透明的文书反馈。**
 
-[产品概览](https://yangsy57272.github.io/TrueDraft/overview.zh-CN.html) · [免注册互动演示](https://yangsy57272.github.io/TrueDraft/demo.html) · [English](README.md) · [下载桌面版](https://github.com/yangsy57272/TrueDraft/releases) · [反馈问题](https://github.com/yangsy57272/TrueDraft/issues) · [参与贡献](CONTRIBUTING.md)
+[产品概览](https://yangsy57272.github.io/TrueDraft/overview.zh-CN.html) · [免注册互动演示](https://yangsy57272.github.io/TrueDraft/demo.html) · [观看视频介绍](https://youtu.be/F54ArhEXGnc) · [English](README.md) · [下载 v0.2.2 桌面版](https://github.com/yangsy57272/TrueDraft/releases/latest) · [反馈问题](https://github.com/yangsy57272/TrueDraft/issues) · [参与贡献](CONTRIBUTING.md)
 
 TrueDraft 是一个开源大学申请规划与文书修改工具，提供英文和简体中文界面。你可以在同一个工作空间里研究大学、整理申请、管理截止日期和预算，并按需使用 AI 反馈修改自己的文书。
+
+[![观看视频：I Built a Free College Application Tool Because Applying to College Is a Nightmare（YouTube）](https://img.youtube.com/vi/F54ArhEXGnc/maxresdefault.jpg)](https://youtu.be/F54ArhEXGnc)
+
+▶ **[在 YouTube 观看 8 分钟视频介绍](https://youtu.be/F54ArhEXGnc)**（英文）：为什么做 TrueDraft，以及学生如何使用它。
 
 ## 可以做什么
 
@@ -28,15 +32,29 @@ TrueDraft 是一个开源大学申请规划与文书修改工具，提供英文�
 
 ## 先在线体验
 
-打开[互动演示](https://yangsy57272.github.io/TrueDraft/demo.html)，跟随一个完整的虚构申请案例，体验选校、当天计划、反馈原句定位和修改对照。无需注册或 AI 密钥；刷新后重置。也可查看[完整七步导览图](https://yangsy57272.github.io/TrueDraft/walkthrough-full.zh-CN.jpg)或观看[简短操作录屏](https://yangsy57272.github.io/TrueDraft/demo-tour.webm)。
+打开[互动演示](https://yangsy57272.github.io/TrueDraft/demo.html)，跟随一个完整的虚构申请案例，体验选校、当天计划、反馈原句定位和修改对照。无需注册或 AI 密钥；刷新后重置。也可查看[完整七步导览图](https://yangsy57272.github.io/TrueDraft/walkthrough-full.zh-CN.jpg)。
 
 [查看 0.2.2 更新说明（英文）](RELEASE_NOTES.md) · [质量评测方法与局限（英文）](docs/QUALITY.md) · [体验测试流程（英文）](docs/USER_TESTING.md)
 
 ## 开始使用
 
-从 [GitHub Releases](https://github.com/yangsy57272/TrueDraft/releases) 下载对应系统的软件包：Windows x64、macOS Apple Silicon / Intel，或 Linux x64 / arm64。安装与备份方法见[桌面版指南（英文）](docs/DESKTOP.md)。
+最新版本为 **v0.2.2**。请从[最新发布页面](https://github.com/yangsy57272/TrueDraft/releases/latest)下载适合你电脑的文件：
 
-桌面版在浏览器中打开，数据保存在本机。写作和规划可离线使用。AI 是可选功能。打开「设置 → AI 连接设置」，选择服务后点「测试并保存」。设置加密保存在本机，重开后可以继续使用。云端服务可能收费，分析文书前需要确认数据处理。
+| 你的电脑 | 下载文件 | 接下来 |
+| --- | --- | --- |
+| Windows（64 位） | `TrueDraft-Windows-x64.exe` | 运行安装程序。之后从桌面或开始菜单的快捷方式重新打开。 |
+| Apple 芯片 Mac（M1 及以后） | `TrueDraft-macOS-arm64.zip` | 解压后打开 `TrueDraft.app`。 |
+| Intel 芯片 Mac | `TrueDraft-macOS-x64.zip` | 解压后打开 `TrueDraft.app`。 |
+| Linux（64 位电脑） | `TrueDraft-Linux-x64.tar.gz` | 解压后运行一次 `sh install.sh`，把 TrueDraft 加入应用菜单，之后从菜单打开。 |
+| Linux（ARM） | `TrueDraft-Linux-arm64.tar.gz` | 与 Linux x64 相同。 |
+
+不确定自己的 Mac 是哪种？点屏幕左上角的苹果菜单 →「关于本机」，看「芯片」（Apple M…）或「处理器」（Intel）。每个版本都附有 `SHA256SUMS.txt`，可用来核对下载文件。
+
+桌面版在浏览器中打开，数据保存在本机，写作和规划可离线使用。关闭浏览器标签页后，从快捷方式或应用菜单再次打开 TrueDraft，就能回到之前的内容。Windows 开始菜单里有「Stop TrueDraft」可退出；macOS 和 Linux 的退出方法见[桌面版指南（英文）](docs/DESKTOP.md)。
+
+**AI 是可选功能。** 在文书页点「打开 AI 设置」（或进入「设置 → AI 连接设置」），选择服务，粘贴 API Key，然后点「测试并保存」。保存后，API Key 输入框会保持空白，这是正常的：输入框下方会提示密钥已保存，重开后继续使用。只换模型时，密钥留空即可。测试失败时，原来可用的连接不会被替换。云端服务可能收费，分析文书前需要确认数据处理。
+
+**从 v0.2.1 升级？** 先退出 TrueDraft，备份数据文件夹（位置见[桌面版指南（英文）](docs/DESKTOP.md)），再替换应用、保留数据文件夹即可。草稿和已保存的 AI 连接会继续沿用。旧版本仍可在[发布页面](https://github.com/yangsy57272/TrueDraft/releases)下载。
 
 AI 可能出错，选校分组也不保证录取或经济可负担性。请以学校官网和申请系统中的最新要求为准。
 

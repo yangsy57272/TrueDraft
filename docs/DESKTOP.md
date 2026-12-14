@@ -20,7 +20,7 @@ To back up a profile, stop TrueDraft and copy the data directory. Keep `truedraf
 
 ## Set up AI
 
-For provider addresses, model selection, API keys and billing, see the [API connection guide](AI_CONNECTION.md) or the [简体中文指南](AI_CONNECTION.zh-CN.md).
+For provider addresses, model selection, API keys and billing, see the [API connection guide](https://github.com/yangsy57272/TrueDraft/blob/main/docs/AI_CONNECTION.md) or the [简体中文指南](https://github.com/yangsy57272/TrueDraft/blob/main/docs/AI_CONNECTION.zh-CN.md).
 
 1. Open **Settings → AI connection settings** or follow **Open AI settings** from your essay.
 2. Choose **OpenAI API**, **Claude API**, **Local or LAN AI**, or **Other compatible service**. Use your provider's service address and API key. Select the no-key option if your local provider supports it.

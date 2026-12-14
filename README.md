@@ -64,7 +64,7 @@ Not sure which Mac you have? Open the Apple menu → **About This Mac** and look
 
 TrueDraft opens in your browser and stores your work on your device. Writing and planning work offline. If you close the browser tab, open TrueDraft again from its shortcut or menu entry; it returns to your work. The Windows Start menu has **Stop TrueDraft**; on macOS and Linux, see the [desktop guide](docs/DESKTOP.md) for how to stop it.
 
-**AI is optional.** From an essay, choose **Open AI settings** (or go to **Settings → AI connection settings**), pick a service, paste its API key and select **Test and save**. After saving, the API key field stays empty on purpose: the message under it says the key is saved and reused after reopening. To change only the model, leave the key blank. A failed test keeps your previous working connection. Cloud AI may incur provider charges.
+**AI is optional.** From an essay, choose **Open AI settings** (or go to **Settings → AI connection settings**), pick a service, paste its API key and select **Test and save**. After saving, the API key field stays empty on purpose: the message under it says the key is saved and reused after reopening. To change only the model, leave the key blank. A failed test keeps your previous working connection. Cloud AI may incur provider charges. [Match your GPT, Claude, or Gemini API key to TrueDraft](docs/AI_CONNECTION.md).
 
 **Upgrading from v0.2.1?** Stop TrueDraft, back up its data folder (see the [desktop guide](docs/DESKTOP.md)), then replace the app and keep the data folder. Your drafts and saved AI connection carry over. Older versions remain on the [releases page](https://github.com/yangsy57272/TrueDraft/releases).
 

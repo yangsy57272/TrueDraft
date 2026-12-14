@@ -7,10 +7,12 @@ import { useI18n } from "@/i18n/client";
 import { AI_PRESETS, parseAiAddress, type AiConnectionSummary, type AiPreset } from "@/lib/ai-connection";
 import { apiFetch } from "@/lib/api-client";
 
-const keyLinks = {
-  openai: "https://platform.openai.com/api-keys",
-  anthropic: "https://platform.claude.com/settings/keys",
-} as const;
+const apiPortals = [
+  { name: "OpenAI (GPT)", keys: "https://platform.openai.com/api-keys", billing: "https://platform.openai.com/account/billing/overview" },
+  { name: "Claude", keys: "https://platform.claude.com/keys/api-keys", billing: "https://platform.claude.com/spending/billing" },
+  { name: "Gemini", keys: "https://aistudio.google.com/api-keys", billing: "https://aistudio.google.com/projects" },
+] as const;
+const guideRoot = "https://github.com/yangsy57272/TrueDraft/blob/main/docs";
 
 const recommendedModels = {
   openai: ["gpt-4o-mini", "gpt-4o-mini-2024-07-18"],
@@ -140,6 +142,24 @@ export function AiConnectionSettings({ initial }: { initial?: AiConnectionSummar
       {!initial?.editable ? (
         <p className="mt-2 text-sm text-ink-soft">{zh ? "此网页的 AI 由管理员配置。下载桌面版后可连接自己的 AI 服务。" : "AI for this site is managed by its operator. Use the desktop app to connect your own AI service."}</p>
       ) : <>
+        <div className="mt-3 space-y-2 text-sm">
+          <a href={`${guideRoot}/AI_CONNECTION${zh ? ".zh-CN" : ""}.md`} target="_blank" rel="noreferrer">
+            {zh ? "AI API 配置指南" : "AI API setup guide"}
+          </a>
+          <ul className="space-y-1" aria-label={zh ? "服务商的 API 密钥与计费入口" : "Provider API keys and billing"}>
+            {apiPortals.map(({ name, keys, billing }) => (
+              <li key={name} className="flex flex-wrap gap-x-3 gap-y-1">
+                <span className="font-medium">{name}</span>
+                <a href={keys} target="_blank" rel="noreferrer" aria-label={`${name} ${zh ? "创建 API Key" : "API keys"}`}>
+                  {zh ? "创建 API Key" : "API keys"}
+                </a>
+                <a href={billing} target="_blank" rel="noreferrer" aria-label={`${name} ${zh ? "API 计费" : "API billing"}`}>
+                  {zh ? "API 计费" : "API billing"}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
         {saved?.loadError ? <p role="alert" className="notice notice-warn mt-3">{zh ? "之前保存的连接无法读取，请重新配置。" : "The saved connection could not be read. Set up your connection again."}</p> : null}
         {saved && saved.provider !== "none" ? (
           <div className="notice notice-info mt-3 break-words text-sm">
@@ -175,8 +195,7 @@ export function AiConnectionSettings({ initial }: { initial?: AiConnectionSummar
               <p id={`${uid}-key-help`} className="field-help">
                 {hasSavedKey && !input.noKey
                   ? (zh ? "密钥已保存。只换模型时可以留空。" : "API key saved. Leave this blank when changing only the model.")
-                  : (zh ? "请在服务商的开发者控制台获取 API Key。" : "Get an API key from your provider’s developer console.")}{" "}
-                {official ? <a href={keyLinks[official]} target="_blank" rel="noreferrer">{zh ? "打开密钥页面" : "Open API key dashboard"}</a> : null}
+                  : (zh ? "请填写所选服务商签发的 API Key。" : "Enter the API key issued by your selected provider.")}
               </p>
               {provider === "openai-compatible" ? <label className="mt-2 flex items-center gap-2 text-sm">
                 <input type="checkbox" checked={noKey} disabled={!!busy} onChange={event => { setNoKey(event.target.checked); setModels([]); setMessage(null); }} />

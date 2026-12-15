@@ -175,11 +175,12 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
   }
 
   // Grow the textarea with its content so the page scrolls naturally on every device.
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = textareaRef.current;
     if (!el) return;
     el.style.height = "auto";
-    el.style.height = `${Math.max(el.scrollHeight, 420)}px`;
+    const borderHeight = el.offsetHeight - el.clientHeight;
+    el.style.height = `${Math.max(el.scrollHeight + borderHeight, 420)}px`;
   }, [draft]);
 
   function captureSelection() {
@@ -461,7 +462,8 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
             <textarea
               id={`${uid}-editor`}
               ref={textareaRef}
-              className="paper-lines block w-full resize-none rounded-[var(--radius-card)] border border-line bg-card px-4 py-4 font-serif text-[1.075rem] leading-8 text-ink focus-visible:outline-3 focus-visible:outline-focus sm:px-6"
+              className="paper-lines block w-full resize-none rounded-[var(--radius-card)] border border-line bg-card px-4 py-4 font-serif text-[1.075rem] leading-8 wrap-break-word text-ink focus-visible:outline-3 focus-visible:outline-focus sm:px-6"
+              wrap="soft"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               onSelect={captureSelection}
@@ -473,7 +475,7 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
             />
           </div>
 
-          <div className="sticky bottom-0 z-10 -mx-1 mt-3 rounded-xl border border-line bg-paper/95 px-3 py-3 shadow-[0_-4px_12px_rgba(27,40,56,0.04)] backdrop-blur-sm">
+          <div className="mt-3 rounded-xl border border-line bg-paper px-3 py-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="text-sm">
                 <p id={`${uid}-wc`} aria-live="polite" className="font-medium">

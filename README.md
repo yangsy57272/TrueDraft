@@ -1,6 +1,6 @@
 # TrueDraft
 
-[Product overview](https://yangsy57272.github.io/TrueDraft/) · [Interactive demo](https://yangsy57272.github.io/TrueDraft/demo.html) · [Watch the video](https://youtu.be/F54ArhEXGnc) · [Download v0.2.2](https://github.com/yangsy57272/TrueDraft/releases/latest) · [简体中文](README.zh-CN.md) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/yangsy57272/TrueDraft/issues)
+[Product overview](https://yangsy57272.github.io/TrueDraft/) · [Interactive demo](https://yangsy57272.github.io/TrueDraft/demo.html) · [Watch the video](https://youtu.be/F54ArhEXGnc) · [Download v0.2.3](https://github.com/yangsy57272/TrueDraft/releases/latest) · [简体中文](README.zh-CN.md) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/yangsy57272/TrueDraft/issues)
 
 **Your story. Your voice. Clearer feedback.**
 
@@ -30,7 +30,7 @@ TrueDraft is designed to support your writing and decisions. AI can make mistake
 
 **[Open the interactive demo](https://yangsy57272.github.io/TrueDraft/demo.html)** — no account or AI key needed. Explore a fictional college list, today’s work, a quoted essay comment, and a revision comparison. English and Chinese are available. Changes reset on reload.
 
-[See the seven-step walkthrough](https://yangsy57272.github.io/TrueDraft/walkthrough-full.jpg) · [Quality methods and limits](docs/QUALITY.md) · [What’s new in 0.2.2](RELEASE_NOTES.md)
+[See the seven-step walkthrough](https://yangsy57272.github.io/TrueDraft/walkthrough-full.jpg) · [Quality methods and limits](docs/QUALITY.md) · [What’s new in 0.2.3](RELEASE_NOTES.md)
 
 ## Screenshots
 
@@ -50,7 +50,7 @@ Feedback that quotes your draft, with one priority, revision tasks and optional 
 
 ## Try the desktop app
 
-The latest version is **v0.2.2**. Download the file for your computer from the **[latest release](https://github.com/yangsy57272/TrueDraft/releases/latest)**:
+The latest version is **v0.2.3**. Download the file for your computer from the **[latest release](https://github.com/yangsy57272/TrueDraft/releases/latest)**:
 
 | Your computer | Download | Then |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 **你的故事，你的声音。更清晰、更透明的文书反馈。**
 
-[产品概览](https://yangsy57272.github.io/TrueDraft/overview.zh-CN.html) · [免注册互动演示](https://yangsy57272.github.io/TrueDraft/demo.html) · [观看视频介绍](https://youtu.be/F54ArhEXGnc) · [English](README.md) · [下载 v0.2.2 桌面版](https://github.com/yangsy57272/TrueDraft/releases/latest) · [反馈问题](https://github.com/yangsy57272/TrueDraft/issues) · [参与贡献](CONTRIBUTING.md)
+[产品概览](https://yangsy57272.github.io/TrueDraft/overview.zh-CN.html) · [免注册互动演示](https://yangsy57272.github.io/TrueDraft/demo.html) · [观看视频介绍](https://youtu.be/F54ArhEXGnc) · [English](README.md) · [下载 v0.2.3 桌面版](https://github.com/yangsy57272/TrueDraft/releases/latest) · [反馈问题](https://github.com/yangsy57272/TrueDraft/issues) · [参与贡献](CONTRIBUTING.md)
 
 TrueDraft 是一个开源大学申请规划与文书修改工具，提供英文和简体中文界面。你可以在同一个工作空间里研究大学、整理申请、管理截止日期和预算，并按需使用 AI 反馈修改自己的文书。
 
@@ -34,11 +34,11 @@ TrueDraft 是一个开源大学申请规划与文书修改工具，提供英文�
 
 打开[互动演示](https://yangsy57272.github.io/TrueDraft/demo.html)，跟随一个完整的虚构申请案例，体验选校、当天计划、反馈原句定位和修改对照。无需注册或 AI 密钥；刷新后重置。也可查看[完整七步导览图](https://yangsy57272.github.io/TrueDraft/walkthrough-full.zh-CN.jpg)。
 
-[查看 0.2.2 更新说明（英文）](RELEASE_NOTES.md) · [质量评测方法与局限（英文）](docs/QUALITY.md) · [体验测试流程（英文）](docs/USER_TESTING.md)
+[查看 0.2.3 更新说明（英文）](RELEASE_NOTES.md) · [质量评测方法与局限（英文）](docs/QUALITY.md) · [体验测试流程（英文）](docs/USER_TESTING.md)
 
 ## 开始使用
 
-最新版本为 **v0.2.2**。请从[最新发布页面](https://github.com/yangsy57272/TrueDraft/releases/latest)下载适合你电脑的文件：
+最新版本为 **v0.2.3**。请从[最新发布页面](https://github.com/yangsy57272/TrueDraft/releases/latest)下载适合你电脑的文件：
 
 | 你的电脑 | 下载文件 | 接下来 |
 | --- | --- | --- |

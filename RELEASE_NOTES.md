@@ -1,3 +1,12 @@
+# TrueDraft 0.2.3
+
+- Fixed the essay editor so long words wrap within the text area and the toolbar sits below the last line. The line you are typing stays visible as the draft grows.
+- To upgrade, stop TrueDraft, back up the complete data directory, and replace the application. Reopen TrueDraft with the same data directory to keep your drafts. See the [desktop guide](docs/DESKTOP.md) for the directory on each platform.
+
+修复文书编辑器中的长单词换行问题，当前输入行保持可见，操作栏位于草稿下方。升级前请退出 TrueDraft 并备份完整数据目录，再替换应用。重新打开时沿用原数据目录即可继续编辑草稿。各平台的数据位置见[桌面版指南](docs/DESKTOP.md)。
+
+---
+
 # TrueDraft 0.2.2
 
 - Connect to AI from the essay workspace. Paste a key from your provider and choose **Test and save**. TrueDraft can suggest available models for the official OpenAI and Claude APIs. You can also choose or enter a model yourself.

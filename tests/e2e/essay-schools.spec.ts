@@ -1,0 +1,50 @@
+import { expect, test } from "@playwright/test";
+import { noHorizontalOverflow, signIn } from "./helpers";
+
+test("select a college, start its supplement, get prompt coaching and resume the saved essay", async ({ page }) => {
+  await signIn(page, undefined, { to: process.env.TRUEDRAFT_EDITION === "essays" ? "/dashboard" : "/journey" });
+  await page.goto("/dashboard");
+  await page.locator("main").getByRole("link", { name: "Schools & supplements", exact: true }).click();
+  await page.getByRole("searchbox", { name: "School name" }).fill("Harvard");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  const row = page.getByRole("listitem").filter({ hasText: "Harvard University" }).filter({ has: page.getByRole("button", { name: "Add school" }) });
+  await row.getByRole("button", { name: "Add school" }).click();
+  const school = page.getByRole("region", { name: "School writing plan" });
+  await expect(school.getByRole("heading", { name: "Harvard University" })).toBeVisible();
+  const prompt = school.locator("article").filter({ hasText: "Harvard has long recognized" });
+  await expect(prompt.getByText("10-150 words")).toBeVisible();
+  await expect(prompt.getByText("Coaching starting point")).toBeVisible();
+  await prompt.getByRole("link", { name: "Start essay & coaching" }).click();
+  await expect(page.getByLabel(/Exact essay prompt/)).toHaveValue(/Harvard has long recognized/);
+  await expect(page.getByLabel(/Word limit/)).toHaveValue("150");
+  await page.getByLabel(/Current draft/).fill("I volunteer at a fictional community garden.");
+  await page.getByRole("button", { name: "Create workspace" }).click();
+  await expect(page).toHaveURL(/\/essays\/[0-9a-f-]+\?coach=1$/);
+  await expect(page.getByRole("tab", { name: "Tools" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("button", { name: "Start brainstorming" })).toBeVisible();
+  await page.getByRole("button", { name: "Decode this prompt" }).click();
+  await page.getByLabel(/I understand that AI processing/).check();
+  await page.getByRole("button", { name: "Agree and get feedback" }).click();
+  await expect(page.getByText("What it's asking")).toBeVisible({ timeout: 20_000 });
+  await page.goto("/essays/schools");
+  await expect(school.getByRole("link", { name: "Harvard University supplement #1" })).toBeVisible();
+  await prompt.getByRole("link", { name: "Open coaching" }).click();
+  await expect(page.getByLabel("Essay draft")).toHaveValue("I volunteer at a fictional community garden.");
+});
+
+test("missing school can be added manually and its writing requirements remain unknown @mobile", async ({ page }) => {
+  await signIn(page, undefined, { to: process.env.TRUEDRAFT_EDITION === "essays" ? "/dashboard" : "/journey" });
+  await page.goto("/essays/schools");
+  await page.getByRole("searchbox", { name: "School name" }).fill("Fictional Willow College");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.getByText(/No matching directory school/)).toBeVisible();
+  await page.getByLabel("Add a school manually").fill("Fictional Willow College");
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Fictional Willow College" })).toBeVisible();
+  await expect(page.getByText(/haven't imported this school's supplemental prompts/)).toBeVisible();
+  expect(await noHorizontalOverflow(page)).toBe(true);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Fictional Willow College" })).toBeVisible();
+  await page.getByRole("link", { name: "+ Add my own prompt" }).click();
+  await expect(page.getByLabel(/Target college or program/)).toHaveValue("Fictional Willow College");
+});

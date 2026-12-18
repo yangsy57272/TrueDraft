@@ -30,11 +30,13 @@ export function EssayForm({
   mode,
   defaultLanguage,
   listOptions = [],
+  coachOnCreate = false,
 }: {
   initial?: Partial<EssayFormValues>;
   mode: Mode;
   defaultLanguage: FeedbackLanguage;
   listOptions?: { id: string; name: string }[];
+  coachOnCreate?: boolean;
 }) {
   const { t } = useI18n();
   const router = useRouter();
@@ -99,7 +101,7 @@ export function EssayForm({
     if (mode.kind === "create") {
       const res = await apiFetch<{ id: string }>("/api/essays", { method: "POST", body: { ...payload, draft: values.draft } });
       setBusy(false);
-      if (res.ok) router.push(`/essays/${res.data.id}`);
+      if (res.ok) router.push(`/essays/${res.data.id}${coachOnCreate ? "?coach=1" : ""}`);
       else setFormError(t(`errors.${res.code}` as never));
     } else {
       const res = await apiFetch(`/api/essays/${mode.essayId}`, { method: "PATCH", body: payload });

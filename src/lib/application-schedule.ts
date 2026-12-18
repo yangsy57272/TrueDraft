@@ -1,6 +1,7 @@
 import {resourcesSchema,defaultResources} from "./student-resources";
 import type { AdmissionSchool } from "./admission-deadlines";
 import { z } from "zod";
+import { matchesSupplementPrompt } from "./supplements";
 import { deadlineInstant, isValidTimeZone, type Deadline } from "./deadlines";
 
 export const schedulePreferencesSchema = z.object({
@@ -25,7 +26,6 @@ export type PlanWarning={entryId:string;kind:"missing_deadline"|"past_deadline"|
 const DAY=86400000;
 export function dayInZone(now:Date,zone:string) {const p=new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);const v=(t:string)=>p.find(x=>x.type===t)!.value;return `${v("year")}-${v("month")}-${v("day")}`;}
 export const shiftDay=(date:string,n:number)=>new Date(Date.parse(date+"T12:00:00Z")+n*DAY).toISOString().slice(0,10);
-const normal=(s:string)=>s.replace(/\s+/g," ").trim().toLowerCase();
 export function promptKey(entryId:string,p:Pick<SchedulePrompt,"order"|"prompt">) {let h=2166136261;for(const c of p.prompt)h=Math.imul(h^c.charCodeAt(0),16777619);return `${entryId}:prompt:${p.order}:${(h>>>0).toString(36)}`;}
 export function materialPrompt(p:SchedulePrompt) {return p.unit===null&&/\b(submit|upload|provide|record)\b.{0,90}\b(graded.{0,15}paper|portfolio|video|résumé|resume|transcript)\b/i.test(p.prompt);}
 export function requiredPrompt(p:SchedulePrompt) {return /^required[.!]?$/i.test(p.requirement?.trim()??"");}
@@ -79,7 +79,7 @@ export function buildApplicationSchedule(schools:ScheduleSchool[],essays:Schedul
     add(s,`${promptKey(s.id,p)}:material`,"materials",`Prepare · Supplement #${p.order}`,p.prompt,60,d,s.slug?`/schools/${s.slug}#supplements`:`/my-list#${s.id}`,essaysDone);
     continue;
    }
-   const match=essays.find(e=>e.listEntryId===s.id&&(normal(e.promptText)===normal(p.prompt)||normal(e.promptText).startsWith(normal(p.prompt)+" (")));
+   const match=essays.find(e=>e.listEntryId===s.id&&matchesSupplementPrompt(e.promptText,p.prompt));
    if(match)handledEssays.add(match.id);
    const start=s.slug?`/essays/new?supp=${encodeURIComponent(s.slug)}&n=${p.order}`:`/essays/new?listEntry=${s.id}`;
    const before=tasks.length;writing(s,promptKey(s.id,p),`Supplement #${p.order}`,p.prompt,p.unit==="words"?p.limit:null,d,start,match);

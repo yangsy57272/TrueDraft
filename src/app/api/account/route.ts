@@ -1,5 +1,6 @@
 import { aiSettingsEditable, getAiConnection, resolveConnection, saveResolvedConnection } from "@/server/ai/connection-settings";
 import { cookies } from "next/headers";
+import { sessionCookiePrefix } from "@/config/edition";
 import { apiRoute, jsonResponse, parseJson, requireApiUser } from "@/server/http";
 import { deleteAccount } from "@/server/services/account";
 import { deleteAccountSchema } from "@/server/validation";
@@ -16,6 +17,6 @@ export const DELETE = apiRoute("account.delete", async (request) => {
   track("account_deleted");
   // Sessions were removed by cascade; also clear the browser cookies.
   const jar = await cookies();
-  for (const c of jar.getAll()) if (c.name.includes("td.session") || c.name.includes("td-session")) jar.delete(c.name);
+  for (const c of jar.getAll()) if (c.name.includes(`${sessionCookiePrefix()}.session`) || c.name.includes(`${sessionCookiePrefix()}-session`)) jar.delete(c.name);
   return jsonResponse({ ok: true });
 });

@@ -1,3 +1,4 @@
+import { isEssayEdition } from "@/config/edition";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SignInPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const essayIntent = params.intent === "essay";
-  const destination = essayIntent ? "/essays/new" : "/journey";
+  const destination = essayIntent ? "/essays/new" : isEssayEdition() ? "/dashboard" : "/journey";
   if (await getCurrentUser()) redirect(destination);
   const { t } = await getT();
   const desktop = isDesktopMode();

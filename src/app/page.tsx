@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { isEssayEdition } from "@/config/edition";
 import { getT } from "@/i18n/server";
 import { getCurrentUser } from "@/server/session";
 import { listPublishedResources } from "@/server/services/resources";
@@ -8,6 +10,7 @@ import { JOURNEY_STEPS } from "@/lib/journey-steps";
 export default async function HomePage() {
   const { t, messages, locale } = await getT();
   const user = await getCurrentUser();
+  if (isEssayEdition()) redirect(user ? "/dashboard" : "/sign-in");
   const resources = (await listPublishedResources(null, locale).catch(() => [])).slice(0, 3);
   const startHref = user ? "/essays/new" : "/sign-in?intent=essay";
   const sample = (locale === "zh-CN" ? SAMPLE_FEEDBACK_ZH : SAMPLE_FEEDBACK).passage_comments[0];

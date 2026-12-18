@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/source-serif-4";
 import "./globals.css";
 import { brand } from "@/config/brand";
+import { isEssayEdition } from "@/config/edition";
 import { getPrivacyFacts } from "@/config/deployment";
 import { isDemoMode } from "@/config/production-guard";
 import { htmlLang } from "@/i18n/config";
@@ -14,8 +15,9 @@ import { ToastProvider } from "@/components/ui/Toaster";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
+  const name = isEssayEdition() ? "TrueDraft Essays" : brand.name;
   return {
-    title: { default: `${brand.name} — ${brand.tagline.en}`, template: `%s · ${brand.name}` },
+    title: { default: `${name} — ${brand.tagline.en}`, template: `%s · ${name}` },
     description: t("meta.description"),
     referrer: "no-referrer",
   };

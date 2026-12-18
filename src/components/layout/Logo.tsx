@@ -1,7 +1,7 @@
 import { brand } from "@/config/brand";
 
 /** Brand mark + wordmark. Configure in src/config/brand.ts. */
-export function Logo({ className = "" }: { className?: string }) {
+export function Logo({ className = "", name = brand.name }: { className?: string; name?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       {brand.logoSrc ? (
@@ -15,7 +15,7 @@ export function Logo({ className = "" }: { className?: string }) {
           <path d="M20.5 25.5l7-7 2 2-7 7-2.8.8z" fill="#e11d48" />
         </svg>
       )}
-      <span className="font-serif text-xl font-semibold tracking-tight text-ink">{brand.name}</span>
+      <span className="font-serif text-xl font-semibold tracking-tight text-ink">{name}</span>
     </span>
   );
 }

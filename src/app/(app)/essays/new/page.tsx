@@ -7,14 +7,14 @@ import { EssayForm } from "@/components/editor/EssayForm";
 import { listEntries } from "@/server/services/college-list";
 import { getSupplementPrompt } from "@/server/services/supplements";
 import { getEssay } from "@/server/services/essays";
-import { wordLimitFor } from "@/lib/supplements";
+import { supplementPromptText, wordLimitFor } from "@/lib/supplements";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
   return { title: t("essayForm.newTitle") };
 }
 
-export default async function NewEssayPage({ searchParams }: { searchParams: Promise<{ research?: string; listEntry?: string; school?: string; supp?: string; n?: string; type?: string; from?: string }> }) {
+export default async function NewEssayPage({ searchParams }: { searchParams: Promise<{ research?: string; listEntry?: string; school?: string; supp?: string; n?: string; type?: string; from?: string; coach?: string }> }) {
   const user = await requirePageUser();
   const { t, locale } = await getT();
   const sp = await searchParams;
@@ -22,19 +22,20 @@ export default async function NewEssayPage({ searchParams }: { searchParams: Pro
   const listOptions = entries.map((e) => ({ id: e.id, name: locale === "zh-CN" && e.schoolNameZh ? e.schoolNameZh : e.schoolName }));
   const supp = sp.supp && sp.n ? await getSupplementPrompt(sp.supp, Number(sp.n)) : null;
   // A supplement prompt links to the school's list entry automatically when the school is on the list.
-  const linked = entries.find((e) => e.id === sp.listEntry) ?? (supp ? entries.find((e) => e.schoolId === supp.schoolId) : undefined);
+  const linked = supp
+    ? entries.find((e) => e.schoolId === supp.schoolId)
+    : entries.find((e) => e.id === sp.listEntry);
   let initial: Parameters<typeof EssayForm>[0]["initial"] = linked
     ? { listEntryId: linked.id, applicationType: "supplemental" as const, targetSchool: linked.schoolName.slice(0, 160), title: `${linked.schoolName} supplement`.slice(0, 160) }
     : undefined;
   if (supp) {
     const limit = wordLimitFor(supp.prompt);
-    const promptText = supp.prompt.unit === "characters" && supp.prompt.limitText ? `${supp.prompt.prompt}\n\n(${supp.prompt.limitText})` : supp.prompt.prompt;
     initial = {
       ...initial,
       applicationType: "supplemental",
       targetSchool: supp.schoolName.slice(0, 160),
       title: `${supp.schoolName} supplement #${supp.prompt.order}`.slice(0, 160),
-      promptText: promptText.slice(0, 4000),
+      promptText: supplementPromptText(supp.prompt),
       wordLimit: limit ? String(limit) : "",
       context: [supp.prompt.requirement, supp.prompt.limitText, supp.prompt.notes].filter(Boolean).join(" · "),
     };
@@ -68,7 +69,7 @@ export default async function NewEssayPage({ searchParams }: { searchParams: Pro
         </div>
       ) : null}
       <div className="card mt-8 p-5 sm:p-8">
-        <EssayForm mode={{ kind: "create" }} defaultLanguage={user.feedbackLanguage} listOptions={listOptions} initial={initial} />
+        <EssayForm mode={{ kind: "create" }} defaultLanguage={user.feedbackLanguage} listOptions={listOptions} initial={initial} coachOnCreate={Boolean(supp) || sp.coach === "1"} />
       </div>
     </div>
   );

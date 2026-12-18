@@ -35,9 +35,10 @@ type Props = {
   ai: WorkspaceAi;
   notes: SavedNote[];
   listOptions?: { id: string; name: string }[];
+  startCoaching?: boolean;
 };
 
-export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, listOptions = [] }: Props) {
+export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, listOptions = [], startCoaching = false }: Props) {
   const { t, locale } = useI18n();
   const router = useRouter();
   const notify = useToast();
@@ -48,7 +49,7 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
   const [loadingServerCopy, setLoadingServerCopy] = useState(false);
   const [selection, setSelection] = useState("");
   const [showPrompt, setShowPrompt] = useState(true);
-  const [tab, setTab] = useState("feedback");
+  const [tab, setTab] = useState(startCoaching ? "tools" : "feedback");
   const [localConsent, setLocalConsent] = useState<{ policy: string | undefined; granted: boolean }>();
   const consentCurrent = localConsent && localConsent.policy === ai.policyVersion ? localConsent.granted : ai.consentCurrent;
   const [consentOpen, setConsentOpen] = useState(false);
@@ -550,6 +551,7 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
                 wordLimit={limit}
                 aiConfigured={ai.configured}
                 notes={notes}
+                initialCoaching={startCoaching}
                 getDraft={() => draftRef.current}
               />
             </Tabs.Content>

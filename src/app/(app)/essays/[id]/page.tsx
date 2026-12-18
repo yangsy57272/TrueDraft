@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("editor.editorLabel"), robots: { index: false } };
 }
 
-export default async function EssayPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function EssayPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ coach?: string }> }) {
   const { id } = await params;
   if (!isUuid(id)) notFound();
   const user = await requirePageUser();
@@ -72,6 +72,7 @@ export default async function EssayPage({ params }: { params: Promise<{ id: stri
 
   return (
     <Workspace
+      startCoaching={(await searchParams).coach === "1"}
       essay={{
         id: essay.id,
         title: essay.title,

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import Database from 'better-sqlite3';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import fs from 'node:fs';
@@ -8,10 +9,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
+const essayEdition = fs.existsSync(path.join(import.meta.dirname, 'essay-edition'));
+const productName = essayEdition ? 'TrueDraft Essays' : 'TrueDraft';
 const dataDir = path.resolve(process.env.TRUEDRAFT_DESKTOP_DATA_DIR || (
-  process.platform === 'win32' ? path.join(process.env.LOCALAPPDATA, 'TrueDraft')
-    : process.platform === 'darwin' ? path.join(os.homedir(), 'Library', 'Application Support', 'TrueDraft')
-      : path.join(process.env.XDG_DATA_HOME && path.isAbsolute(process.env.XDG_DATA_HOME) ? process.env.XDG_DATA_HOME : path.join(os.homedir(), '.local', 'share'), 'TrueDraft')
+  process.platform === 'win32' ? path.join(process.env.LOCALAPPDATA, productName)
+    : process.platform === 'darwin' ? path.join(os.homedir(), 'Library', 'Application Support', productName)
+      : path.join(process.env.XDG_DATA_HOME && path.isAbsolute(process.env.XDG_DATA_HOME) ? process.env.XDG_DATA_HOME : path.join(os.homedir(), '.local', 'share'), productName)
 ));
 const settingsFile = path.join(dataDir, 'settings.json');
 const instanceId = createHash('sha256').update(dataDir).digest('hex').slice(0, 24);
@@ -90,7 +93,7 @@ async function startWebApp(settings) {
     PORT: String(port), HOSTNAME: localHost, APP_URL: origin, BETTER_AUTH_URL: origin,
     DATABASE_PATH: database, BETTER_AUTH_SECRET: settings.authSecret, ENCRYPTION_KEYS: settings.encryptionKeys,
     TRUEDRAFT_AI_SETTINGS_PATH: path.join(dataDir, 'ai-connection.enc'), TRUEDRAFT_DESKTOP_EMAIL: settings.email,
-    TRUEDRAFT_DESKTOP: '1', TRUEDRAFT_DESKTOP_TOKEN: randomBytes(32).toString('hex'), TRUEDRAFT_MAILBOX_DIR: mailbox,
+    TRUEDRAFT_DESKTOP: '1', TRUEDRAFT_EDITION: essayEdition ? 'essays' : '', TRUEDRAFT_DESKTOP_TOKEN: randomBytes(32).toString('hex'), TRUEDRAFT_MAILBOX_DIR: mailbox,
     EMAIL_TRANSPORT: 'file', AUTH_RATE_LIMIT: 'on', TRUEDRAFT_DEMO_MODE: '', NEXT_TELEMETRY_DISABLED: '1',
   });
   const migration = spawnSync(process.execPath, [path.join(import.meta.dirname, 'migrate.cjs')], { cwd: import.meta.dirname, windowsHide: true });
@@ -116,7 +119,7 @@ async function signInLink({ origin, mailbox }, email) {
   const response = await fetch(`${origin}/api/auth/sign-in/magic-link`, {
     method: 'POST',
     headers: { origin, 'content-type': 'application/json', 'x-truedraft-desktop-token': process.env.TRUEDRAFT_DESKTOP_TOKEN },
-    body: JSON.stringify({ email, callbackURL: '/journey', errorCallbackURL: '/sign-in?error=link' }),
+    body: JSON.stringify({ email, callbackURL: essayEdition ? '/dashboard' : '/journey', errorCallbackURL: '/sign-in?error=link' }),
     signal: AbortSignal.timeout(5000),
   });
   if (!response.ok) throw new Error(`Local sign-in failed (${response.status}).`);
@@ -146,9 +149,14 @@ async function verifyApp(app, url) {
   assert.equal(blocked.status, 403);
   const login = await fetch(url, { redirect: 'manual' });
   const cookie = login.headers.getSetCookie().map(value => value.split(';', 1)[0]).join('; ');
-  assert.match(cookie, /td\.session_token=/);
-  const journey = await fetch(`${origin}/journey`, { headers: { cookie }, redirect: 'manual' });
-  assert.equal(journey.status, 200);
+  assert.match(cookie, essayEdition ? /td-essays\.session_token=/ : /td\.session_token=/);
+  const home = await fetch(`${origin}${essayEdition ? '/dashboard' : '/journey'}`, { headers: { cookie }, redirect: 'manual' });
+  assert.equal(home.status, 200);
+  if (essayEdition) {
+    const html = await home.text();
+    assert.match(html, /TrueDraft Essays/);
+    assert.match(html, /Schools &amp; supplements/);
+  }
   for (const [route, expected] of [["/demo", "A little less overwhelm"], ["/quality", "Fixture checks passed"]]) {
     const response = await fetch(`${origin}${route}`);
     assert.equal(response.status, 200);
@@ -223,6 +231,46 @@ async function verifyApp(app, url) {
     assert.equal(response.status, 200);
     return (await response.json()).essays;
   };
+  if (essayEdition) {
+    const database = new Database(path.join(dataDir, 'truedraft.sqlite'), { readonly: true });
+    const institution = database.prepare("SELECT id, slug FROM school WHERE slug = 'harvard-university'").get();
+    const record = database.prepare("SELECT prompts FROM school_supplements WHERE school_id = ? AND cycle = '2026-2027'").get(institution.id);
+    database.close();
+    const prompt = JSON.parse(record.prompts)[0];
+    const search = await fetch(`${origin}/essays/schools?q=Harvard`, { headers: { cookie } });
+    assert.match(await search.text(), /Harvard University/);
+    const list = await (await fetch(`${origin}/api/list`, { headers: { cookie } })).json();
+    let entry = list.entries.find(e => e.schoolId === institution.id);
+    const headers = { cookie, origin, 'content-type': 'application/json' };
+    if (!entry) {
+      assert.equal(process.argv.includes('--expect-existing'), false);
+      const added = await fetch(`${origin}/api/list`, { method: 'POST', headers, body: JSON.stringify({ schoolId: institution.id }) });
+      assert.equal(added.status, 201);
+      entry = (await added.json()).entry;
+    }
+    const schoolPage = await fetch(`${origin}/essays/schools?school=${entry.id}`, { headers: { cookie } });
+    assert.match(await schoolPage.text(), /Coaching starting point/);
+    const create = await fetch(`${origin}/essays/new?supp=${institution.slug}&n=${prompt.order}&coach=1`, { headers: { cookie } });
+    assert.equal(create.status, 200);
+    assert.match(await create.text(), /Harvard University supplement #1/);
+    const title = 'Essay edition smoke draft';
+    if (!process.argv.includes('--expect-existing')) {
+      const response = await fetch(`${origin}/api/essays`, { method: 'POST', headers, body: JSON.stringify({ title, applicationType: 'supplemental', promptText: prompt.prompt, targetSchool: 'Harvard University', listEntryId: entry.id, draft: 'A fictional draft.', feedbackLanguage: 'en' }) });
+      assert.equal(response.status, 201);
+    }
+    const essay = (await essays()).find(e => e.title === title);
+    assert.ok(essay);
+    const detail = await (await fetch(`${origin}/api/essays/${essay.id}`, { headers: { cookie } })).json();
+    assert.equal(detail.essay.draft, 'A fictional draft.');
+    assert.equal(detail.essay.listEntryId, entry.id);
+    const resumed = await fetch(`${origin}/essays/schools?school=${entry.id}`, { headers: { cookie } });
+    assert.match(await resumed.text(), /Essay edition smoke draft/);
+    const coaching = await fetch(`${origin}/essays/${essay.id}?coach=1`, { headers: { cookie } });
+    assert.equal(coaching.status, 200);
+    assert.match(await coaching.text(), /Prompt decoder/i);
+    console.log('Essay edition smoke passed: local sign-in, selected school, supplemental draft and coaching.');
+    return;
+  }
   const listResponse = await fetch(`${origin}/api/list`, { headers: { cookie } });
   const entries = (await listResponse.json()).entries;
   const scheduleSchool = 'Fictional schedule school';
@@ -310,7 +358,7 @@ async function main() {
 }
 
 main().catch(error => {
-  const message = `TrueDraft could not start: ${error.message}`;
+  const message = `${productName} could not start: ${error.message}`;
   console.error(message);
   if (process.platform === 'win32') {
     try { fs.appendFileSync(path.join(dataDir, 'desktop.log'), `${message}\n`, { mode: 0o600 }); } catch { /* Directory is unavailable. */ }

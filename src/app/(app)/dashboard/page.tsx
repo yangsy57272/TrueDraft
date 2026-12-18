@@ -5,6 +5,7 @@ import { formatDate } from "@/i18n/translate";
 import { requirePageUser } from "@/server/session";
 import { listEssays } from "@/server/services/essays";
 import { purgeExpiredEssays } from "@/server/services/account";
+import { isEssayEdition } from "@/config/edition";
 import { EssayActions } from "./EssayActions";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -17,6 +18,7 @@ export default async function DashboardPage() {
   const { t, messages, locale } = await getT();
   await purgeExpiredEssays({ userId: user.id });
   const essays = await listEssays(user.id);
+  const essayEdition = isEssayEdition();
 
   return (
     <div className="container-page py-10">
@@ -26,10 +28,11 @@ export default async function DashboardPage() {
           <h1 className="text-3xl font-semibold">{t("dashboard.title")}</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link href="/my-list/plan" className="btn btn-primary">{locale === "zh-CN" ? "我的申请时间表" : "My application plan"}</Link>
+          <Link href="/essays/schools" className="btn btn-primary">{locale === "zh-CN" ? "选校与补充文书" : "Schools & supplements"}</Link>
+          {!essayEdition ? <Link href="/my-list/plan" className="btn btn-secondary">{locale === "zh-CN" ? "我的申请时间表" : "My application plan"}</Link> : null}
           <Link href="/guides/personal-statement" className="btn btn-secondary">{t("guide.navLink")}</Link>
           <Link href="/essays/reuse" className="btn btn-secondary">{locale === "zh-CN" ? "文书复用规划" : "Essay reuse planner"}</Link>
-          {essays.length ? <Link href="/essays/new" className="btn btn-accent">+ {t("dashboard.newEssay")}</Link> : null}
+          {essays.length || essayEdition ? <Link href="/essays/new" className="btn btn-accent">+ {t("dashboard.newEssay")}</Link> : null}
         </div>
       </div>
 

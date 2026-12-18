@@ -35,7 +35,7 @@ export default async function EssayReusePage() {
         <section className="card mt-6 p-6">
           <h2 className="text-xl font-semibold">{say("No supplement prompts yet", "还没有补充文书题目")}</h2>
           <p className="mt-2">{say("Add schools to your list. Prompts appear for colleges whose 2026–27 supplements TrueDraft has recorded.", "先把学校加入选校清单。TrueDraft 已收录 2026–27 补充文书的学校会显示题目。")}</p>
-          <div className="mt-4 flex flex-wrap gap-2"><Link className="btn btn-primary" href="/schools/recommended">{say("Find schools", "查找学校")}</Link><Link className="btn btn-secondary" href="/my-list">{say("My college list", "我的选校清单")}</Link></div>
+          <div className="mt-4 flex flex-wrap gap-2"><Link className="btn btn-primary" href="/essays/schools">{say("Find schools", "查找学校")}</Link></div>
         </section>
       ) : (
         <>
@@ -71,7 +71,7 @@ export default async function EssayReusePage() {
                     {g.prompts.map((p) => (
                       <li key={`${p.entryId}:${p.order}`} className="py-3">
                         <p className="text-sm font-semibold">
-                          {p.slug ? <Link href={`/schools/${p.slug}#supplements`}>{p.school}</Link> : p.school} · #{p.order}
+                          {p.slug ? <Link href={`/essays/schools?school=${p.entryId}#school-work`}>{p.school}</Link> : p.school} · #{p.order}
                           {p.limitText ? <span className="badge badge-strong ml-2">{p.limitText}</span> : null}
                           {p.requirement ? <span className="badge badge-neutral ml-2">{p.requirement}</span> : null}
                         </p>

@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { sessionCookiePrefix } from "@/config/edition";
 
 /**
  * Optimistic redirect for private pages when no session cookie exists. This is only a UX
@@ -11,7 +12,7 @@ export function proxy(request: NextRequest) {
   if (!PRIVATE_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     return NextResponse.next();
   }
-  const hasSession = request.cookies.getAll().some((c) => c.name.endsWith("td.session_token"));
+  const hasSession = request.cookies.getAll().some((c) => c.name.endsWith(`${sessionCookiePrefix()}.session_token`));
   if (!hasSession) {
     return NextResponse.redirect(new URL("/sign-in", request.url));
   }

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { isEssayEdition } from "@/config/edition";
 import { getT } from "@/i18n/server";
 import { getCurrentUser } from "@/server/session";
 import { listPublishedResources } from "@/server/services/resources";
@@ -8,6 +10,11 @@ import { JOURNEY_STEPS } from "@/lib/journey-steps";
 export default async function HomePage() {
   const { t, messages, locale } = await getT();
   const user = await getCurrentUser();
+  if (isEssayEdition()) {
+    if (user) redirect("/dashboard");
+    const zh = locale === "zh-CN";
+    return <div className="container-page py-12"><section className="card paper-lines p-8 sm:p-12"><h1 className="max-w-3xl text-4xl font-semibold sm:text-5xl">{zh ? "你的故事，从真实素材开始。" : "Your story starts with your own experiences."}</h1><p className="mt-4 text-lg text-ink-soft">{zh ? "免费使用主文书和补充文书写作练习，阅读示例，学习逐步修改自己的文书。" : "Free personal statement and supplemental essay exercises, annotated examples, and step-by-step revision support."}</p><div className="mt-6 flex flex-wrap gap-3"><Link href="/writing-lab" className="btn btn-primary">{zh ? "开始写作练习" : "Try the writing lab"}</Link><Link href="/model-essays" className="btn btn-secondary">{zh ? "阅读示例文书" : "Read model essays"}</Link><Link href="/sign-in?intent=essay" className="btn btn-secondary">{zh ? "我的文书" : "My essays"}</Link></div></section></div>;
+  }
   const resources = (await listPublishedResources(null, locale).catch(() => [])).slice(0, 3);
   const startHref = user ? "/essays/new" : "/sign-in?intent=essay";
   const sample = (locale === "zh-CN" ? SAMPLE_FEEDBACK_ZH : SAMPLE_FEEDBACK).passage_comments[0];

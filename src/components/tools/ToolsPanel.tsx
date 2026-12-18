@@ -21,6 +21,7 @@ type Props = {
   aiConfigured: boolean;
   notes: SavedNote[];
   getDraft: () => string;
+  initialCoaching?: boolean;
 };
 
 const MAX_SELECTION = 1200;
@@ -58,7 +59,7 @@ function useToolRun<T>(runTool: RunToolFn, kind: string) {
   return { result, error, isMock, run };
 }
 
-export function ToolsPanel({ essayId, runTool, activeRun, selection, onUseSelection, words, wordLimit, aiConfigured, notes, getDraft }: Props) {
+export function ToolsPanel({ essayId, runTool, activeRun, selection, onUseSelection, words, wordLimit, aiConfigured, notes, getDraft, initialCoaching = false }: Props) {
   const { t } = useI18n();
   const uid = useId();
   const decoder = useToolRun<PromptDecoder>(runTool, "prompt_decoder");
@@ -76,7 +77,7 @@ export function ToolsPanel({ essayId, runTool, activeRun, selection, onUseSelect
   return (
     <div>
       <p className="text-sm text-ink-soft">{t("tools.intro")}</p>
-      <Accordion.Root type="multiple" className="mt-3 space-y-3">
+      <Accordion.Root type="multiple" defaultValue={initialCoaching ? ["decoder", "brainstorm"] : []} className="mt-3 space-y-3">
         <ToolShell value="decoder" title={t("tools.promptDecoder.title")} desc={t("tools.promptDecoder.desc")}>
           {progress("prompt_decoder")}
           <button type="button" className="btn btn-primary btn-sm" disabled={!aiConfigured || busy} onClick={() => decoder.run({})}>

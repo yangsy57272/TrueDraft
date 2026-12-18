@@ -25,11 +25,11 @@ export function interpolate(template: string, vars: TranslateVars = {}) {
   });
 }
 
-export function createTranslator(locale: Locale) {
+export function createTranslator(locale: Locale, product: string = brand.name) {
   const messages = MESSAGES[locale];
   const t = (key: MessageKey, vars?: TranslateVars): string => {
     const value = lookup(messages, key) ?? lookup(MESSAGES.en, key);
-    return typeof value === "string" ? interpolate(value, vars) : key;
+    return typeof value === "string" ? interpolate(value.replaceAll("TrueDraft", product), { brand: product, ...vars }) : key;
   };
   return { t, messages, locale };
 }

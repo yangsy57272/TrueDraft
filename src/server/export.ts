@@ -1,5 +1,5 @@
 import "server-only";
-import { brand } from "@/config/brand";
+import { productName } from "@/config/edition";
 import type { Locale } from "@/i18n/config";
 import { createTranslator, formatDate } from "@/i18n/translate";
 import { countWords } from "@/lib/wordcount";
@@ -10,7 +10,7 @@ type Run = { createdAt: Date; modelName: string; result: unknown } | null;
 
 /** Render the current draft plus its latest full feedback as Markdown or plain text. */
 export function renderEssayExport(essay: EssayDetail, run: Run, format: "md" | "txt", locale: Locale) {
-  const { t } = createTranslator(locale);
+  const { t } = createTranslator(locale, productName());
   const h = (level: number, text: string) => (format === "md" ? `${"#".repeat(level)} ${text}` : `${text}\n${"=".repeat(Math.min(60, text.length))}`);
   const bullet = (text: string) => `- ${text}`;
   const lines: string[] = [];
@@ -49,6 +49,6 @@ export function renderEssayExport(essay: EssayDetail, run: Run, format: "md" | "
     lines.push(h(3, t("feedback.limitations")), "", fb.limitations, "");
     }
   }
-  lines.push("---", t("disclaimer.main"), `${brand.name} · ${formatDate(new Date(), locale)}`);
+  lines.push("---", t("disclaimer.main"), `${productName()} · ${formatDate(new Date(), locale)}`);
   return lines.join("\n");
 }

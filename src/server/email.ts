@@ -2,7 +2,7 @@ import "server-only";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import nodemailer from "nodemailer";
-import { brand } from "@/config/brand";
+import { productName } from "@/config/edition";
 import { logger } from "./logger";
 import { isDemoMode, isDesktopMode } from "@/config/production-guard";
 
@@ -29,10 +29,10 @@ export function mailboxFileFor(email: string) {
 
 function renderMagicLink(url: string, locale: string) {
   const zh = locale === "zh-CN";
-  const subject = zh ? `登录 ${brand.name}` : `Sign in to ${brand.name}`;
+  const subject = zh ? `登录 ${productName()}` : `Sign in to ${productName()}`;
   const intro = zh
-    ? `点击下面的链接登录 ${brand.name}。链接 15 分钟内有效，且只能使用一次。`
-    : `Use the link below to sign in to ${brand.name}. It expires in 15 minutes and can be used once.`;
+    ? `点击下面的链接登录 ${productName()}。链接 15 分钟内有效，且只能使用一次。`
+    : `Use the link below to sign in to ${productName()}. It expires in 15 minutes and can be used once.`;
   const ignore = zh
     ? "如果这不是你本人的操作，可以忽略这封邮件。"
     : "If you did not request this, you can ignore this email.";

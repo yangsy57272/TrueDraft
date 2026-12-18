@@ -5,6 +5,7 @@ import { formatDate } from "@/i18n/translate";
 import { requirePageUser } from "@/server/session";
 import { listEssays } from "@/server/services/essays";
 import { purgeExpiredEssays } from "@/server/services/account";
+import { isEssayEdition } from "@/config/edition";
 import { EssayActions } from "./EssayActions";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,11 +13,16 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("dashboard.title") };
 }
 
-export default async function DashboardPage() {
+export default async function DashboardPage({searchParams}: {searchParams: Promise<{track?:string;q?:string}>}) {
   const user = await requirePageUser();
   const { t, messages, locale } = await getT();
   await purgeExpiredEssays({ userId: user.id });
   const essays = await listEssays(user.id);
+  const essayEdition = isEssayEdition();
+  const params=await searchParams;
+  const track=params.track==="personal"||params.track==="supplements"?params.track:"";
+  const q=typeof params.q==="string"?params.q.trim().slice(0,120):"";
+  const visible=essays.filter(e=>(!track||(track==="personal"?e.applicationType==="personal_statement":e.applicationType!=="personal_statement"))&&(!q||`${e.title} ${e.targetSchool??""}`.toLowerCase().includes(q.toLowerCase())));
 
   return (
     <div className="container-page py-10">
@@ -26,13 +32,18 @@ export default async function DashboardPage() {
           <h1 className="text-3xl font-semibold">{t("dashboard.title")}</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link href="/my-list/plan" className="btn btn-primary">{locale === "zh-CN" ? "我的申请时间表" : "My application plan"}</Link>
+          <Link href="/essays/schools" className="btn btn-primary">{locale === "zh-CN" ? "选校与补充文书" : "Schools & supplements"}</Link>
+          {!essayEdition ? <Link href="/my-list/plan" className="btn btn-secondary">{locale === "zh-CN" ? "我的申请时间表" : "My application plan"}</Link> : null}
           <Link href="/guides/personal-statement" className="btn btn-secondary">{t("guide.navLink")}</Link>
           <Link href="/essays/reuse" className="btn btn-secondary">{locale === "zh-CN" ? "文书复用规划" : "Essay reuse planner"}</Link>
-          {essays.length ? <Link href="/essays/new" className="btn btn-accent">+ {t("dashboard.newEssay")}</Link> : null}
+          {essays.length || essayEdition ? <Link href="/essays/new" className="btn btn-accent">+ {t("dashboard.newEssay")}</Link> : null}
         </div>
       </div>
 
+      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        {[["/writing-lab", "Writing lab", "写作实验室", "Hands-on exercises from topic to final review", "从选题到最终校对的实操练习"], ["/essays/materials", "My material & references", "我的素材与私人资料", "Save real stories, practice notes and private references", "保存真实故事、练习笔记和私人资料"], ["/model-essays", "Model essays", "示例文书", "Read annotated examples and practice their techniques", "阅读逐段讲解的示例并练习写法"]].map(([href,en,cn,detail,detailZh])=><Link key={href} href={href} className="card p-4 no-underline text-ink hover:border-teal"><h2 className="text-lg font-semibold">{locale==="zh-CN"?cn:en} →</h2><p className="mt-1 text-sm text-ink-soft">{locale==="zh-CN"?detailZh:detail}</p></Link>)}
+      </div>
+      {essays.length ? <div className="mt-6 flex flex-wrap items-center justify-between gap-3"><nav className="flex flex-wrap gap-2" aria-label={locale==="zh-CN"?"文书类别":"Essay types"}>{[["","All essays","全部文书"],["personal","Personal statements","主文书"],["supplements","Supplements & other","补充文书及其他"]].map(([v,en,cn])=><Link key={v} href={`/dashboard?${new URLSearchParams({...(v?{track:v}:{}),...(q?{q}:{})})}`} className={`btn btn-sm ${track===v?"btn-primary":"btn-secondary"}`}>{locale==="zh-CN"?cn:en}</Link>)}</nav><form action="/dashboard" className="flex gap-2">{track?<input type="hidden" name="track" value={track}/>:null}<input type="search" name="q" defaultValue={q} className="input min-w-0" maxLength={120} aria-label={locale==="zh-CN"?"搜索文书":"Search essays"} placeholder={locale==="zh-CN"?"标题或学校":"Title or school"}/><button className="btn btn-secondary">{locale==="zh-CN"?"搜索":"Search"}</button></form></div>:null}
       {essays.length === 0 ? (
         <div className="mt-8 grid gap-6 md:grid-cols-[1.4fr_1fr]">
           <div className="card paper-lines p-8">
@@ -49,7 +60,7 @@ export default async function DashboardPage() {
         </div>
       ) : (
         <ul className="mt-8 grid gap-4 md:grid-cols-2">
-          {essays.map((e) => {
+          {visible.map((e) => {
             const pct = e.wordLimit ? Math.min(100, Math.round((e.draftWordCount / e.wordLimit) * 100)) : null;
             const over = e.wordLimit ? e.draftWordCount > e.wordLimit : false;
             return (
@@ -99,6 +110,7 @@ export default async function DashboardPage() {
           })}
         </ul>
       )}
+      {essays.length && !visible.length ? <p className="notice mt-6">{locale==="zh-CN"?"没有匹配的文书。":"No matching essays."}</p>:null}
       <p className="mt-10 text-sm text-ink-soft">{t("disclaimer.policies")}</p>
     </div>
   );

@@ -3,6 +3,7 @@ import { cookies, headers } from "next/headers";
 import { cache } from "react";
 import { getCurrentUser } from "@/server/session";
 import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, type Locale } from "./config";
+import { productName } from "@/config/edition";
 import { createTranslator } from "./translate";
 
 function fromAcceptLanguage(value: string | null): Locale | null {
@@ -23,5 +24,5 @@ export const getLocale = cache(async (): Promise<Locale> => {
 });
 
 export async function getT() {
-  return createTranslator(await getLocale());
+  return createTranslator(await getLocale(), productName());
 }

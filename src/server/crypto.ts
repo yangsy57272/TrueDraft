@@ -53,7 +53,8 @@ export type EncryptionPurpose =
   | "student_profile"
   | "planning_result" | "application_schedule"
   | "list_notes"
-  | "version_note";
+  | "version_note"
+  | "writing_material";
 
 export function encryptText(plaintext: string, purpose: EncryptionPurpose): string {
   const { primaryId, keys } = loadKeyring();

@@ -1,20 +1,27 @@
 # TrueDraft
 
-[Product overview](https://yangsy57272.github.io/TrueDraft/) · [Interactive demo](https://yangsy57272.github.io/TrueDraft/demo.html) · [Watch the video](https://youtu.be/F54ArhEXGnc) · [Download v0.2.3](https://github.com/yangsy57272/TrueDraft/releases/latest) · [简体中文](README.zh-CN.md) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/yangsy57272/TrueDraft/issues)
+[Product overview](https://yangsy57272.github.io/TrueDraft/) · [Interactive demo](https://yangsy57272.github.io/TrueDraft/demo.html) · [Watch the video](https://youtu.be/F54ArhEXGnc) · [Download TrueDraft](https://github.com/yangsy57272/TrueDraft/releases/tag/essays-v0.2.0) · [Download CollegeAtlas](https://github.com/yangsy57272/TrueDraft/releases/tag/collegeatlas-v0.3.0) · [简体中文](README.zh-CN.md) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/yangsy57272/TrueDraft/issues)
 
 **Your story. Your voice. Clearer feedback.**
 
 你的故事，你的声音。更清晰、更透明的文书反馈。
 
-TrueDraft is an open-source college application planner and AI essay coach that helps students explore colleges, organize applications, and revise their own essays. It brings college research, deadlines, budgets, and optional AI feedback into one workspace, with English and Simplified Chinese interfaces.
+Two independent, open-source desktop apps share this repository and its bilingual writing tools.
 
-Whether you are choosing a major or polishing a final draft, TrueDraft helps you work through the next step while keeping your experiences and voice at the center.
+| App | Use it for | Download |
+| --- | --- | --- |
+| **TrueDraft v0.2.0** | Personal statements and supplements, school prompt library, guided exercises, annotated model essays, private material bank and optional AI coaching | [TrueDraft release](https://github.com/yangsy57272/TrueDraft/releases/tag/essays-v0.2.0) |
+| **CollegeAtlas v0.3.0** | Major and college research, school lists, budgets, application deadlines and action planning | [CollegeAtlas release](https://github.com/yangsy57272/TrueDraft/releases/tag/collegeatlas-v0.3.0) |
+
+TrueDraft is the writing edition previously called TrueDraft Essays. CollegeAtlas is the comprehensive application planner previously called TrueDraft. Each retains its existing local profile. Both apps support English and Simplified Chinese.
 
 [![Watch: I Built a Free College Application Tool Because Applying to College Is a Nightmare (YouTube)](https://img.youtube.com/vi/F54ArhEXGnc/maxresdefault.jpg)](https://youtu.be/F54ArhEXGnc)
 
 ▶ **[Watch the 8-minute introduction on YouTube](https://youtu.be/F54ArhEXGnc)** — why TrueDraft exists and how a student uses it.
 
 ## What you can do
+
+TrueDraft includes the free [writing lab](docs/ESSAYS_DESKTOP.md), 17 interactive worksheets, eleven original annotated teaching examples, word and character counts, search, and private reusable notes. The following planning functions are also available in CollegeAtlas.
 
 - **Start from what you've done.** Build a profile of courses, activities and interests (or paste a CV and review what is extracted), then shortlist possible majors. Export your activities and honors in Common App, UC or UCAS layout, with character limits checked, ready to paste.
 - **Find colleges for your majors.** Search 1,573 U.S. colleges plus programmes in the U.K., Hong Kong, Canada, Australia and Singapore. Reach / Target / Safety suggestions show the evidence behind them — admit rate, where your score sits, graduation rate — and you choose the label.
@@ -27,6 +34,8 @@ Whether you are choosing a major or polishing a final draft, TrueDraft helps you
 TrueDraft is designed to support your writing and decisions. AI can make mistakes; review its suggestions and confirm current requirements with each college. School groupings are planning aids, and a “Safety” label guarantees neither admission nor affordability.
 
 ## Try it in your browser
+
+[Open the free TrueDraft writing lab](https://yangsy57272.github.io/TrueDraft/writing.html) to read model essays and download practice worksheets without signing in.
 
 **[Open the interactive demo](https://yangsy57272.github.io/TrueDraft/demo.html)** — no account or AI key needed. Explore a fictional college list, today’s work, a quoted essay comment, and a revision comparison. English and Chinese are available. Changes reset on reload.
 
@@ -50,7 +59,7 @@ Feedback that quotes your draft, with one priority, revision tasks and optional 
 
 ## Try the desktop app
 
-The latest version is **v0.2.3**. Download the file for your computer from the **[latest release](https://github.com/yangsy57272/TrueDraft/releases/latest)**:
+Download **[TrueDraft v0.2.0](https://github.com/yangsy57272/TrueDraft/releases/tag/essays-v0.2.0)** or **[CollegeAtlas v0.3.0](https://github.com/yangsy57272/TrueDraft/releases/tag/collegeatlas-v0.3.0)** for your computer. The table uses the writing-edition filenames; the planning app uses the `CollegeAtlas-` prefix.
 
 | Your computer | Download | Then |
 | --- | --- | --- |
@@ -66,7 +75,7 @@ TrueDraft opens in your browser and stores your work on your device. Writing and
 
 **AI is optional.** From an essay, choose **Open AI settings** (or go to **Settings → AI connection settings**), pick a service, paste its API key and select **Test and save**. After saving, the API key field stays empty on purpose: the message under it says the key is saved and reused after reopening. To change only the model, leave the key blank. A failed test keeps your previous working connection. Cloud AI may incur provider charges. [Match your GPT, Claude, or Gemini API key to TrueDraft](docs/AI_CONNECTION.md).
 
-**Upgrading from v0.2.1?** Stop TrueDraft, back up its data folder (see the [desktop guide](docs/DESKTOP.md)), then replace the app and keep the data folder. Your drafts and saved AI connection carry over. Older versions remain on the [releases page](https://github.com/yangsy57272/TrueDraft/releases).
+**Upgrading?** Follow the [TrueDraft writing edition guide](docs/ESSAYS_DESKTOP.md) or [CollegeAtlas guide](docs/COLLEGEATLAS_DESKTOP.md) to preserve your previous profiles.
 
 See the [desktop guide](docs/DESKTOP.md) for data folder locations, backups and local AI. Release downloads can lag behind features on the `main` branch.
 

@@ -6,10 +6,18 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MobileNav } from "./MobileNav";
 import { SignOutButton } from "./SignOutButton";
 import { StepBar } from "./StepBar";
+import { isEssayEdition, productName } from "@/config/edition";
 
 export async function SiteHeader() {
   const { t, locale } = await getT();
   const user = await getCurrentUser();
+  const essayEdition = isEssayEdition();
+  const essayLinks = [
+    { href: "/dashboard", label: t("nav.essays") },
+    { href: "/essays/schools", label: locale === "zh-CN" ? "选校与补充文书" : "Schools & supplements" },
+    { href: "/writing-lab", label: locale === "zh-CN" ? "写作实验室" : "Writing lab" },
+    { href: "/model-essays", label: locale === "zh-CN" ? "示例文书" : "Model essays" },
+  ];
   const publicLinks = [
     { href: "/demo", label: locale === "zh-CN" ? "互动演示" : "Try the demo" },
     { href: "/quality", label: locale === "zh-CN" ? "质量与依据" : "Quality & evidence" },
@@ -21,9 +29,11 @@ export async function SiteHeader() {
     { href: "/resources", label: t("nav.resources") },
     { href: "/privacy", label: t("nav.privacy") },
     { href: "/responsible-ai", label: t("nav.integrity") },
+    { href: "/writing-lab", label: locale === "zh-CN" ? "写作实验室" : "Writing lab" },
+    { href: "/model-essays", label: locale === "zh-CN" ? "示例文书" : "Model essays" },
   ];
   const accountLinks = user
-    ? [
+    ? essayEdition ? [...essayLinks, { href: "/essays/materials", label: locale === "zh-CN" ? "我的素材与资料" : "My material & references" }, { href: "/essays/reuse", label: locale === "zh-CN" ? "文书复用" : "Essay reuse" }, { href: "/settings", label: t("nav.settings") }] : [
         { href: "/journey", label: t("nav.journey") },
         { href: "/profile", label: t("nav.profile") },
         { href: "/majors", label: t("nav.majors") },
@@ -39,25 +49,25 @@ export async function SiteHeader() {
       ]
     : [];
   const desktopLinks = user
-    ? [
+    ? essayEdition ? essayLinks : [
         { href: "/journey", label: t("nav.journey") },
         { href: "/dashboard", label: t("nav.essays") },
         { href: "/schools/recommended", label: t("recommend.title") },
         { href: "/my-list", label: t("nav.myList") },
       ]
-    : publicLinks.slice(0, 5);
-  const mobileExtra = user ? publicLinks.filter((l) => l.href !== "/schools") : publicLinks;
+    : essayEdition ? publicLinks.filter(l => ["/writing-lab", "/model-essays", "/how-it-works"].includes(l.href)) : publicLinks.slice(0, 5);
+  const mobileExtra = essayEdition ? publicLinks.filter(l => (user ? ["/how-it-works", "/sample-feedback", "/privacy", "/responsible-ai"] : ["/writing-lab", "/model-essays", "/how-it-works", "/sample-feedback", "/privacy", "/responsible-ai"]).includes(l.href)) : user ? publicLinks.filter((l) => l.href !== "/schools") : publicLinks;
 
   return (
     <header className="border-b border-line bg-card">
       {/* One colour per journey step, as a thin stripe across the top. */}
-      <div aria-hidden="true" className="h-1 w-full" style={{ background: "linear-gradient(90deg,#4338ca 0%,#6d28d9 16%,#0369a1 33%,#0f766e 50%,#c2410c 66%,#be185d 83%,#15803d 100%)" }} />
+      <div aria-hidden="true" className="h-1 w-full" style={{ background: essayEdition ? "#0f766e" : "linear-gradient(90deg,#4338ca 0%,#6d28d9 16%,#0369a1 33%,#0f766e 50%,#c2410c 66%,#be185d 83%,#15803d 100%)" }} />
       <a href="#main" className="sr-only-focusable btn btn-primary absolute left-3 top-3 z-50">
         {t("nav.skipToContent")}
       </a>
       <div className="container-page flex h-16 items-center justify-between gap-3">
-        <Link href={user ? "/journey" : "/"} className="no-underline" aria-label={`${t("nav.home")}`}>
-          <Logo />
+        <Link href={user ? essayEdition ? "/dashboard" : "/journey" : "/"} className="no-underline" aria-label={`${t("nav.home")}`}>
+          <Logo name={productName()} />
         </Link>
         <nav aria-label={t("nav.primary")} className="hidden lg:block">
           <ul className="flex items-center gap-1 text-sm">
@@ -92,7 +102,7 @@ export async function SiteHeader() {
         </div>
         <MobileNav links={mobileExtra} accountLinks={accountLinks} signedIn={Boolean(user)} />
       </div>
-      {user ? <StepBar /> : null}
+      {user && !essayEdition ? <StepBar /> : null}
     </header>
   );
 }

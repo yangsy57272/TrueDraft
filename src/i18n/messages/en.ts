@@ -222,12 +222,12 @@ const en = {
     summary: [
       {
         q: "What do you collect?",
-        a: "Your email address (to sign you in), your language preferences, and what you choose to enter: essay titles, prompts, drafts, versions, optional notes, the feedback you request, and — if you use the planning tools — your profile (courses, activities, honors, optional scores, preferences), Major Explorer results, and your college list. We also keep records of your privacy choices and a short security log of account events (without essay or profile text).",
+        a: "Your email address (to sign you in), your language preferences, and what you choose to enter: essay titles, prompts, drafts, versions, optional notes, your encrypted writing materials and references, the feedback you request, and — if you use the planning tools — your profile (courses, activities, honors, optional scores, preferences), Major Explorer results, and your college list. We also keep records of your privacy choices and a short security log of account events (without essay or profile text).",
       },
       { q: "Why?", a: "To let you sign in, save and revise your work, and generate the feedback you ask for. Nothing else." },
       {
         q: "What is sent to the AI provider?",
-        a: "Only when you request it: for essay feedback, the essay prompt, the draft (or selected passage), your optional notes, the application type, word limit, focus areas, and feedback language; for Major Explorer, your courses, activities, honors, interests, and values; for CV import, the CV text you paste. Obvious emails, phone numbers, and ID numbers in that text are replaced before sending, but automated redaction can miss things, so leave out details you don’t want shared. Your account email and other account details, test scores, GPA, and course results are never sent.",
+        a: "Only when you request it: for essay feedback, the essay prompt, the draft (or selected passage), your optional notes, the application type, word limit, focus areas, and feedback language, plus short relevant excerpts from private references you explicitly enable for AI use; for Major Explorer, your courses, activities, honors, interests, and values; for CV import, the CV text you paste. Obvious emails, phone numbers, and ID numbers in that text are replaced before sending, but automated redaction can miss things, so leave out details you don’t want shared. Your account email and other account details, test scores, GPA, and course results are never sent.",
       },
       { q: "Are essays stored?", a: "Yes, encrypted in our database, so you can keep revising. You can choose an automatic deletion period in Settings." },
       { q: "How long is information kept?", a: "Until you delete it, unless you choose an automatic deletion period (90, 180, or 365 days after the last edit)." },
@@ -245,7 +245,7 @@ const en = {
       },
       {
         q: "What happens when I delete my account?",
-        a: "Your account, sessions, essays, versions, feedback, notes, consent records, and settings are deleted. A security log entry that an account was deleted is kept, without your email or any essay content.",
+        a: "Your account, sessions, essays, versions, feedback, notes, consent records, and settings are deleted, including your writing materials. A security log entry that an account was deleted is kept, without your email or any essay content.",
       },
     ],
     statusTitle: "Privacy status for this deployment",
@@ -539,6 +539,7 @@ const en = {
       "The essay prompt and application type",
       "Your draft, or only the passage you selected",
       "Your optional notes for the reviewer",
+      "Short relevant excerpts only from private references you explicitly enable for AI use",
       "Word limit, focus areas, and feedback language",
       "Major Explorer: your courses, activities, honors, interests, and values (never test scores, GPA, or course results)",
       "CV import: the CV text you paste, with contact details removed",
@@ -882,6 +883,7 @@ const en = {
     slug_taken: "That slug is already used.",
     permission_notes_required: "Licensed material needs permission notes.",
     licensed_must_use_separate_collection: "Licensed material must go in the “licensed” collection.",
+    writing_library_full: "Your writing library has reached its limit. Remove unused entries before adding more.",
     retrieval_not_permitted_for_links: "External links can't be used as AI reference material.",
     forbidden: "You don't have permission to do that.",
     profile_empty: "Add some courses, activities, or interests to your profile first.",

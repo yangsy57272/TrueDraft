@@ -67,3 +67,14 @@ export type SupplementFile = z.infer<typeof supplementFileSchema>;
 export function wordLimitFor(p: { limit: number | null; unit: "words" | "characters" | null }) {
   return p.unit === "words" && p.limit != null && p.limit <= 5000 ? p.limit : null;
 }
+
+/** Text used when prefilling a workspace; character limits are retained in the prompt. */
+export function supplementPromptText(p: { prompt: string; unit: "words" | "characters" | null; limitText: string | null }) {
+  return (p.unit === "characters" && p.limitText ? `${p.prompt}\n\n(${p.limitText})` : p.prompt).slice(0, 4000).trim();
+}
+
+/** Match older saved workspaces by their linked school and prompt, including character-limit text. */
+export function matchesSupplementPrompt(text: string, prompt: string) {
+  const normal = (value: string) => value.replace(/\s+/g, " ").trim().toLowerCase();
+  return normal(text) === normal(prompt) || normal(text).startsWith(`${normal(prompt)} (`);
+}

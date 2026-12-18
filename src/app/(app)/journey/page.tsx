@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { isEssayEdition } from "@/config/edition";
 import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { requirePageUser } from "@/server/session";
@@ -26,6 +28,7 @@ const SUBMITTED = ["submitted", "admitted", "waitlisted", "deferred", "denied", 
 
 export default async function JourneyPage() {
   const user = await requirePageUser();
+  if (isEssayEdition()) redirect("/dashboard");
   const { t, locale } = await getT();
   const [profile, list, essays] = await Promise.all([getProfile(user.id), listEntries(user.id), listEssays(user.id)]);
 

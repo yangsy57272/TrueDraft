@@ -1,0 +1,38 @@
+# TrueDraft v0.2.0 — Writing studio / 独立文书系统
+
+TrueDraft is the free, bilingual writing studio for personal statements and supplemental essays. It includes a shared writing workspace, school prompt catalog, 17 original guided exercises, eleven original fictional model essays with paragraph annotations, student-owned material and private references, and optional AI coaching informed by the relevant practice guides. Exercises and example reading work without an AI connection. The separate CollegeAtlas app covers university research and application planning.
+
+TrueDraft 是主文书与补充文书共用的免费双语写作工作台，提供选校题库、17 项原创实操练习、11 篇原创虚构示例及逐段解析、个人素材库与私人参考资料库，以及结合题目相关练习的可选 AI 辅导。练习和示例阅读无需 AI 服务。综合选校及申请规划系统已更名为 CollegeAtlas。
+
+## Install / 安装
+
+- macOS: unzip and open **TrueDraft.app**. The bundle uses ad-hoc signing; macOS may ask you to confirm the download in Privacy & Security.
+- Windows: run **TrueDraft-Windows-x64.exe**. The separate TrueDraft Writing shortcut opens the writing edition.
+- Linux: extract the archive, run `./TrueDraft` or `./install.sh` to add a TrueDraft Writing menu entry.
+- macOS：解压后打开 **TrueDraft.app**。此版本使用临时签名，系统可能要求在隐私与安全性设置中确认打开。
+- Windows：运行 **TrueDraft-Windows-x64.exe**，通过 TrueDraft Writing 快捷方式打开文书版。
+- Linux：解压后运行 `./TrueDraft`，或通过 `./install.sh` 添加应用菜单入口。
+
+## Upgrade and data / 升级与数据
+
+TrueDraft is the renamed TrueDraft Essays writing edition. It retains the earlier writing profile at the following locations. CollegeAtlas retains the earlier comprehensive app's profile. Back up both directories before replacing an app. If you have an older comprehensive TrueDraft.app, install CollegeAtlas first and use it to verify your data before replacing that older app with the writing edition.
+
+TrueDraft 为原 TrueDraft Essays 文书版的新名称，继续使用下列文书版数据目录。CollegeAtlas 继续使用原综合版数据目录。升级前建议备份两个目录。如仍安装旧综合版 TrueDraft.app，先安装 CollegeAtlas 确认原有数据，再替换旧应用。
+
+| Platform | TrueDraft writing profile | CollegeAtlas planning profile |
+| --- | --- | --- |
+| macOS | `~/Library/Application Support/TrueDraft Essays` | `~/Library/Application Support/TrueDraft` |
+| Windows | `%LOCALAPPDATA%\TrueDraft Essays` | `%LOCALAPPDATA%\TrueDraft` |
+| Linux | `~/.local/share/TrueDraft Essays` | `~/.local/share/TrueDraft` |
+
+## Learning library / 学习与私人资料库
+
+The public content is original teaching material. The model essays use fictional experiences and, in a school-fit example, a fictional institution. The reference catalog covers the 2026–2027 cycle for 134 schools; 98 have recorded prompts. Check your actual application before writing.
+
+Private references can be pasted or imported as TXT, Markdown or a local JSON bundle. The optional open-source script `scripts/prepare-private-library.py` prepares a bundle from a folder of DOCX, XLSX, PDF and text files using local extraction. Install `openpyxl` and `pypdf` in a local Python environment for spreadsheet and PDF extraction. The script reports scan-only documents for OCR. Run it with a folder and an output JSON path outside the repository, and import from **My material & private references**. Imported content is encrypted in your account. If you specifically enable a reference for AI use, relevant short excerpts can be sent to your configured provider when requested. No model fine-tuning is performed by the app.
+
+公开内容为原创教学资料，示例使用虚构经历。2026–2027 题库收录 134 所学校的覆盖状态，其中 98 所有题目。请核实正式申请系统。私人参考资料可粘贴或导入 TXT、Markdown、JSON；可选脚本在本地将 DOCX、XLSX、PDF 等提取为资料库 JSON。资料归个人账户并加密保存。只有明确允许 AI 使用的参考资料才会在请求辅导时选取简短相关片段发送至配置的服务商。系统使用知识检索来辅助教学，不执行模型微调。
+
+## Downloads / 下载
+
+[Windows x64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.2.0/TrueDraft-Windows-x64.exe) · [Apple Silicon](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.2.0/TrueDraft-macOS-arm64.zip) · [Intel Mac](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.2.0/TrueDraft-macOS-x64.zip) · [Linux x64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.2.0/TrueDraft-Linux-x64.tar.gz) · [Linux ARM64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.2.0/TrueDraft-Linux-arm64.tar.gz)

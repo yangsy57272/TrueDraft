@@ -10,6 +10,7 @@ import { aiLimitSettings, hasStaleAiRun } from "@/server/ai/limit-rules";
 import { recoverStuckRuns } from "@/server/ai/limits";
 import { listBrainstormNotes } from "@/server/services/brainstorm";
 import { isUuid, orNotFound } from "@/server/page-data";
+import { moduleForEssay } from "@/content/writing-lab";
 import { Workspace } from "@/components/editor/Workspace";
 import { listEntries } from "@/server/services/college-list";
 import type { LatestFeedback } from "@/components/editor/FeedbackPanel";
@@ -19,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("editor.editorLabel"), robots: { index: false } };
 }
 
-export default async function EssayPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function EssayPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ coach?: string }> }) {
   const { id } = await params;
   if (!isUuid(id)) notFound();
   const user = await requirePageUser();
@@ -72,6 +73,8 @@ export default async function EssayPage({ params }: { params: Promise<{ id: stri
 
   return (
     <Workspace
+      practiceModule={moduleForEssay({applicationType:essay.applicationType,prompt:essay.promptText,wordLimit:essay.wordLimit,targetSchool:essay.targetSchool})}
+      startCoaching={(await searchParams).coach === "1"}
       essay={{
         id: essay.id,
         title: essay.title,

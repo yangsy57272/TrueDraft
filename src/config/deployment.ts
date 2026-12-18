@@ -40,7 +40,7 @@ export function getPrivacyFacts() {
     /** Free-text, operator-supplied description of provider-side retention, e.g. "up to 30 days for abuse monitoring". */
     providerRetentionNote: !connection.revision ? process.env.AI_PROVIDER_RETENTION_NOTE || null : null,
     storageRegion: process.env.STORAGE_REGION || null,
-    privacyLastUpdated: process.env.PRIVACY_LAST_UPDATED || "2026-10-27",
+    privacyLastUpdated: process.env.PRIVACY_LAST_UPDATED || "2026-12-19",
     policyVersion: getPolicyVersion(),
     draftStorageEnabled: true,
     encryptionAtRestNote: process.env.DATABASE_ENCRYPTION_AT_REST_NOTE || null,
@@ -48,7 +48,7 @@ export function getPrivacyFacts() {
 }
 
 export function getPolicyVersion(revision: string | null = getAiConnection().revision ?? null): string {
-  const version = process.env.PRIVACY_POLICY_VERSION || "2026-10-27";
+  const version = process.env.PRIVACY_POLICY_VERSION || "2026-12-19";
   return revision ? `${version}:ai:${revision}` : version;
 }
 

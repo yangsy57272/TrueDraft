@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "@/config/brand";
+import { productName } from "@/config/edition";
 import { getPrivacyFacts } from "@/config/deployment";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/translate";
@@ -70,7 +71,7 @@ export default async function PrivacyPage() {
           {m.summary.map((item, i) => (
             <div key={i} className="card p-5">
               <h3 className="text-lg font-semibold">{item.q}</h3>
-              <p className="mt-2 text-ink-soft">{item.a.replace("{brand}", brand.name)}</p>
+              <p className="mt-2 text-ink-soft">{item.a.replace("{brand}", productName())}</p>
             </div>
           ))}
         </div>
@@ -86,7 +87,7 @@ export default async function PrivacyPage() {
       <section className="mt-12" aria-labelledby="human">
         <h2 id="human" className="text-2xl font-semibold">{t("privacy.humanTitle")}</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5">
-          {m.human.map((c, i) => <li key={i}>{c.replace("{brand}", brand.name)}</li>)}
+          {m.human.map((c, i) => <li key={i}>{c.replace("{brand}", productName())}</li>)}
         </ul>
       </section>
 

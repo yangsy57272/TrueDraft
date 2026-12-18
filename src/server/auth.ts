@@ -5,7 +5,7 @@ import { nextCookies } from "better-auth/next-js";
 import { magicLink } from "better-auth/plugins/magic-link";
 import { db } from "@/db";
 import { account, privacySettings, session, user, verification } from "@/db/schema";
-import { brand } from "@/config/brand";
+import { productName, sessionCookiePrefix } from "@/config/edition";
 import { getAppUrl } from "@/config/deployment";
 import { isLocale, LOCALE_COOKIE } from "@/i18n/config";
 import { sendMagicLinkEmail } from "./email";
@@ -20,7 +20,7 @@ function localeFromCookieHeader(cookieHeader: string | null | undefined): string
 const isProduction = process.env.NODE_ENV === "production";
 
 export const auth = betterAuth({
-  appName: brand.name,
+  appName: productName(),
   baseURL: getAppUrl(),
   secret: process.env.BETTER_AUTH_SECRET,
   trustedOrigins: [getAppUrl()],
@@ -48,7 +48,7 @@ export const auth = betterAuth({
     },
   },
   advanced: {
-    cookiePrefix: "td",
+    cookiePrefix: sessionCookiePrefix(),
     useSecureCookies: isProduction && getAppUrl().startsWith("https://"),
     // We do not need IP addresses for sessions; don't store them.
     ipAddress: { disableIpTracking: true },

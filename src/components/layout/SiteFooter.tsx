@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { Logo } from "./Logo";
-import { isEssayEdition } from "@/config/edition";
+import { isEssayEdition, productName } from "@/config/edition";
 
 export async function SiteFooter() {
   const { t, locale } = await getT();
@@ -10,7 +10,7 @@ export async function SiteFooter() {
     <footer className="mt-16 border-t border-line bg-paper-2">
       <div className="container-page grid gap-8 py-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Logo name={essayEdition ? "TrueDraft Essays" : undefined} />
+          <Logo name={productName()} />
           <p className="mt-3 max-w-sm text-sm text-ink-soft">{t("footer.tagline")}</p>
           <p className="mt-4 text-sm text-ink-soft">{t("disclaimer.main")}</p>
         </div>
@@ -23,6 +23,8 @@ export async function SiteFooter() {
               <li><Link href="/schools">{t("nav.schools")}</Link></li>
               <li><Link href="/cds">{t("nav.cdsGuide")}</Link></li>
             </>}
+            <li><Link href="/writing-lab">{locale === "zh-CN" ? "写作实验室" : "Writing lab"}</Link></li>
+            <li><Link href="/model-essays">{locale === "zh-CN" ? "示例文书" : "Model essays"}</Link></li>
             <li><Link href="/resources">{t("nav.resources")}</Link></li>
           </ul>
         </nav>

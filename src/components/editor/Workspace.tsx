@@ -36,9 +36,10 @@ type Props = {
   notes: SavedNote[];
   listOptions?: { id: string; name: string }[];
   startCoaching?: boolean;
+  practiceModule?: string;
 };
 
-export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, listOptions = [], startCoaching = false }: Props) {
+export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, listOptions = [], startCoaching = false, practiceModule }: Props) {
   const { t, locale } = useI18n();
   const router = useRouter();
   const notify = useToast();
@@ -417,6 +418,12 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
         </div>
       </div>
 
+      <div className="mt-4 flex flex-wrap gap-2">
+        {practiceModule ? <Link href={`/writing-lab/${practiceModule}?essay=${essay.id}`} className="btn btn-secondary btn-sm">{locale === "zh-CN" ? "针对本题的写作练习" : "Practice for this prompt"}</Link> : null}
+        <Link href={`/writing-lab/outline?essay=${essay.id}`} className="btn btn-secondary btn-sm">{locale === "zh-CN" ? "段落提纲" : "Build an outline"}</Link>
+        <Link href={`/writing-lab/revision?essay=${essay.id}`} className="btn btn-secondary btn-sm">{locale === "zh-CN" ? "提交前自查" : "Final self-check"}</Link>
+        <Link href="/essays/materials" className="btn btn-secondary btn-sm">{locale === "zh-CN" ? "我的素材库" : "My material"}</Link>
+      </div>
       {!ai.configured ? <div className="notice notice-warn mt-4 flex flex-wrap items-center gap-3 text-sm">
         <p>{t(ai.settingsEditable ? "editor.desktopAiDisabled" : "editor.aiDisabled")}</p>
         {ai.settingsEditable ? <Link href={AI_SETTINGS_HREF} className="btn btn-secondary btn-sm">{t("editor.openAiSettings")}</Link> : null}
@@ -487,6 +494,7 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
                     </span>
                   ) : null}
                 </p>
+                <p className="text-xs text-ink-soft">{locale==="zh-CN"?"字符数（含空格）":"Characters (with spaces)"} {Array.from(draft).length} · {locale==="zh-CN"?"不含空白":"without whitespace"} {Array.from(draft.replace(/\s/gu, "")).length}</p>
                 <p id={`${uid}-save`} className={`text-xs ${saveProblem ? "text-coral-dark" : "text-ink-soft"}`} role="status">
                   {saveLabel}
                 </p>

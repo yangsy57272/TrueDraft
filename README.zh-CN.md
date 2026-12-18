@@ -2,15 +2,24 @@
 
 **你的故事，你的声音。更清晰、更透明的文书反馈。**
 
-[产品概览](https://yangsy57272.github.io/TrueDraft/overview.zh-CN.html) · [免注册互动演示](https://yangsy57272.github.io/TrueDraft/demo.html) · [观看视频介绍](https://youtu.be/F54ArhEXGnc) · [English](README.md) · [下载 v0.2.3 桌面版](https://github.com/yangsy57272/TrueDraft/releases/latest) · [反馈问题](https://github.com/yangsy57272/TrueDraft/issues) · [参与贡献](CONTRIBUTING.md)
+[产品概览](https://yangsy57272.github.io/TrueDraft/overview.zh-CN.html) · [免注册互动演示](https://yangsy57272.github.io/TrueDraft/demo.html) · [观看视频介绍](https://youtu.be/F54ArhEXGnc) · [English](README.md) · [下载 TrueDraft](https://github.com/yangsy57272/TrueDraft/releases/tag/essays-v0.2.0) · [下载 CollegeAtlas](https://github.com/yangsy57272/TrueDraft/releases/tag/collegeatlas-v0.3.0) · [反馈问题](https://github.com/yangsy57272/TrueDraft/issues) · [参与贡献](CONTRIBUTING.md)
 
-TrueDraft 是一个开源大学申请规划与文书修改工具，提供英文和简体中文界面。你可以在同一个工作空间里研究大学、整理申请、管理截止日期和预算，并按需使用 AI 反馈修改自己的文书。
+这个开源项目提供两个独立的双语桌面应用。
+
+| 应用 | 主要用途 | 下载 |
+| --- | --- | --- |
+| **TrueDraft v0.2.0** | 主文书、补充文书、选校题库、实操练习、示例文书解析、私人素材库及可选 AI 辅导 | [文书版](https://github.com/yangsy57272/TrueDraft/releases/tag/essays-v0.2.0) |
+| **CollegeAtlas v0.3.0** | 专业探索、院校研究、选校清单、申请截止日期、预算及行动计划 | [综合规划版](https://github.com/yangsy57272/TrueDraft/releases/tag/collegeatlas-v0.3.0) |
+
+TrueDraft 是原 TrueDraft Essays 独立文书系统的新名称，原综合申请规划系统改名为 CollegeAtlas。两个应用分别保留各自的本地数据，均支持简体中文与英文。
 
 [![观看视频：I Built a Free College Application Tool Because Applying to College Is a Nightmare（YouTube）](https://img.youtube.com/vi/F54ArhEXGnc/maxresdefault.jpg)](https://youtu.be/F54ArhEXGnc)
 
 ▶ **[在 YouTube 观看 8 分钟视频介绍](https://youtu.be/F54ArhEXGnc)**（英文）：为什么做 TrueDraft，以及学生如何使用它。
 
 ## 可以做什么
+
+TrueDraft 提供 17 项可直接填写的原创写作练习、11 篇原创示例及逐段解析、私人素材库、字数和字符统计、文书筛选以及按题型调取知识的 AI 辅导。下列综合申请规划功能在 CollegeAtlas 中可用。
 
 - **从你做过的事出发：** 整理课程、活动和兴趣（也可粘贴简历并逐条确认），再列出想考虑的专业。可按 Common App、UC 或 UCAS 的格式导出活动和荣誉，自动检查字数，直接复制粘贴。
 - **为你的专业找大学：** 查询 1,573 所美国大学，以及英国、香港、加拿大、澳大利亚和新加坡的专业项目。冲刺 / 匹配 / 保底建议会写明依据——录取率、你的成绩位置、毕业率——分组由你决定。
@@ -32,13 +41,15 @@ TrueDraft 是一个开源大学申请规划与文书修改工具，提供英文�
 
 ## 先在线体验
 
+打开[免费 TrueDraft 写作实验室](https://yangsy57272.github.io/TrueDraft/writing.html)，无需登录即可阅读示例文书和下载实操练习。
+
 打开[互动演示](https://yangsy57272.github.io/TrueDraft/demo.html)，跟随一个完整的虚构申请案例，体验选校、当天计划、反馈原句定位和修改对照。无需注册或 AI 密钥；刷新后重置。也可查看[完整七步导览图](https://yangsy57272.github.io/TrueDraft/walkthrough-full.zh-CN.jpg)。
 
 [查看 0.2.3 更新说明（英文）](RELEASE_NOTES.md) · [质量评测方法与局限（英文）](docs/QUALITY.md) · [体验测试流程（英文）](docs/USER_TESTING.md)
 
 ## 开始使用
 
-最新版本为 **v0.2.3**。请从[最新发布页面](https://github.com/yangsy57272/TrueDraft/releases/latest)下载适合你电脑的文件：
+请从 [TrueDraft v0.2.0](https://github.com/yangsy57272/TrueDraft/releases/tag/essays-v0.2.0) 或 [CollegeAtlas v0.3.0](https://github.com/yangsy57272/TrueDraft/releases/tag/collegeatlas-v0.3.0) 下载适合电脑的版本。下表使用文书版文件名，综合规划版文件名以 `CollegeAtlas-` 开头。
 
 | 你的电脑 | 下载文件 | 接下来 |
 | --- | --- | --- |
@@ -54,7 +65,7 @@ TrueDraft 是一个开源大学申请规划与文书修改工具，提供英文�
 
 **AI 是可选功能。** 在文书页点「打开 AI 设置」（或进入「设置 → AI 连接设置」），选择服务，粘贴 API Key，然后点「测试并保存」。保存后，API Key 输入框会保持空白，这是正常的：输入框下方会提示密钥已保存，重开后继续使用。只换模型时，密钥留空即可。测试失败时，原来可用的连接不会被替换。云端服务可能收费，分析文书前需要确认数据处理。 [GPT、Claude 和 Gemini 配置与开通指南](docs/AI_CONNECTION.zh-CN.md)。
 
-**从 v0.2.1 升级？** 先退出 TrueDraft，备份数据文件夹（位置见[桌面版指南（英文）](docs/DESKTOP.md)），再替换应用、保留数据文件夹即可。草稿和已保存的 AI 连接会继续沿用。旧版本仍可在[发布页面](https://github.com/yangsy57272/TrueDraft/releases)下载。
+**升级？** 查看 [TrueDraft 文书版安装指南](docs/ESSAYS_DESKTOP.md) 或 [CollegeAtlas 安装指南](docs/COLLEGEATLAS_DESKTOP.md)，保留两套应用原有的数据。
 
 AI 可能出错，选校分组也不保证录取或经济可负担性。请以学校官网和申请系统中的最新要求为准。
 

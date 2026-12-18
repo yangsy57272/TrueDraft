@@ -19,9 +19,11 @@ This document describes exactly what happens when a student asks TrueDraft for A
 | Optional context notes the student wrote | Consent records, settings, IP addresses |
 | Word limit, server-computed word count, focus areas, feedback language | Anything from the browser (cookies, device data) |
 | For Brainstorming Coach: the current, unsaved conversation | |
-| Operator-approved reference guidance (only if an admin enabled retrieval for a resource — none by default) | |
+| Original prompt-matched writing lab guidance, and operator-approved resource guidance if enabled | |
 
 ### Redaction
+
+Private material is stored encrypted in the learner-owned writing library. Import enables local search. The learner can explicitly enable individual reference items for AI retrieval; after AI consent, the coach selects up to three relevant short excerpts locally, redacts them and sends them in an untrusted private-reference block. Saved stories and practice notes are available for the learner to copy into an essay, and are not automatically sent. Public model essays are original fictional teaching examples.
 
 Before sending, `src/server/redact.ts` replaces obvious direct identifiers in **the copy that is sent**: email addresses, URLs, Chinese resident ID numbers, US SSNs, passport-style numbers, Chinese mobile numbers, international phone numbers, and long account-like digit runs. The saved original is never altered. The number of replacements is stored with the feedback run and shown to the student. Automated redaction is imperfect, and the UI says so.
 

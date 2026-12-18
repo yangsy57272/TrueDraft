@@ -1,17 +1,18 @@
 const site = "https://yangsy57272.github.io/TrueDraft/";
 const repo = "https://github.com/yangsy57272/TrueDraft";
-const release = `${repo}/releases/latest`;
+const release = `${repo}/releases/tag/collegeatlas-v0.3.0`;
+const writingRelease = `${repo}/releases/tag/essays-v0.2.0`;
 const example = `${repo}/blob/main/docs/EXAMPLE_FEEDBACK.md`;
 
 const translations = {
   en: {
-    title: "TrueDraft — College application planner and essay coach",
+    title: "TrueDraft and CollegeAtlas — Writing and application planning",
     description: "Explore TrueDraft, a bilingual college application planner and essay feedback tool. See the full desktop app in a visual walkthrough and download the desktop app.",
     skip: "Skip to content",
     language: "简体中文",
     release: "Latest desktop release",
     headline: "From “who am I?” to submitted applications",
-    intro: "Follow a fictional student through the seven-step application journey in the full TrueDraft app.",
+    intro: "Follow a fictional student through the seven-step application journey in CollegeAtlas, formerly the comprehensive TrueDraft app.",
     download: "Download for desktop",
     platforms: "macOS, Windows, and Linux · AI feedback is optional",
     walkthroughAlt: "Three screens from the TrueDraft desktop app: Reach, Target and Safety college suggestions with the admit rate and score range behind each; today’s focus with up to three timed tasks; and essay feedback that quotes the student’s draft, with notes in Chinese.",
@@ -35,13 +36,13 @@ const translations = {
     source: "Source on GitHub",
   },
   "zh-CN": {
-    title: "TrueDraft — 大学申请规划与文书反馈",
+    title: "TrueDraft 与 CollegeAtlas — 文书与大学申请规划",
     description: "通过截图了解中英双语大学申请工具 TrueDraft 的完整流程，并下载桌面版。",
     skip: "跳转到主要内容",
     language: "English",
     release: "最新桌面版",
     headline: "从「我是谁」到提交大学申请",
-    intro: "跟随一位虚构学生，看看如何用完整版 TrueDraft 完成大学申请的七个步骤。",
+    intro: "跟随一位虚构学生，看看如何用CollegeAtlas（原完整版 TrueDraft） 完成大学申请的七个步骤。",
     download: "下载桌面版",
     platforms: "支持 macOS、Windows 和 Linux · 可选用 AI 反馈",
     walkthroughAlt: "TrueDraft 桌面版的三张截图：附录取率和成绩区间依据的冲刺、匹配、保底院校建议；最多三项限时任务的今日安排；以及引用学生原文、附中文说明的文书反馈。",
@@ -104,7 +105,7 @@ export function renderOverview(language) {
 <body>
   <a class="skip" href="#main">${copy.skip}</a>
   <header class="shell header">
-    <a class="brand" href="./${page.filename === "index.html" ? "" : page.filename}"><img src="./icon.svg" width="32" height="32" alt="">TrueDraft</a>
+    <a class="brand" href="./${page.filename === "index.html" ? "" : page.filename}"><img src="./icon.svg" width="32" height="32" alt="">TrueDraft / CollegeAtlas</a>
     <a href="./${alternate.filename === "index.html" ? "" : alternate.filename}" lang="${alternate.language}" hreflang="${alternate.language}">${copy.language}</a>
   </header>
   <main id="main" tabindex="-1">
@@ -118,7 +119,9 @@ export function renderOverview(language) {
       </a>
       <p class="walkthrough-note">${copy.walkthroughNote}</p>
       <div class="actions">
-        <a class="button primary" href="${release}">${copy.download}</a>
+        <a class="button primary" href="./writing.html">${language==="en"?"Free TrueDraft writing lab":"免费 TrueDraft 写作实验室"}</a>
+        <a class="button" href="${writingRelease}">${language==="en"?"Download TrueDraft":"下载 TrueDraft"}</a>
+        <a class="button" href="${release}">${language==="en"?"Download CollegeAtlas":"下载 CollegeAtlas"}</a>
       </div>
       <p class="platforms">${copy.platforms}</p>
     </section>
@@ -148,7 +151,7 @@ export function renderOverview(language) {
     </section>
   </main>
   <footer class="shell footer">
-    <a href="${repo}/blob/main/docs/DESKTOP.md">${copy.guide}</a>
+    <a href="${repo}/blob/main/docs/COLLEGEATLAS_DESKTOP.md">${copy.guide}</a>
     <a href="${release}">${copy.notes}</a>
     <a href="${repo}">${copy.source}</a>
   </footer>

@@ -14,6 +14,8 @@ import { redactIdentifiers } from "../redact";
 import { hasCurrentConsent } from "../services/consent";
 import { assertOwnedEssay, getEssay, latestVersionMatching, saveVersion } from "../services/essays";
 import { completeRun, createPendingRun, failRun } from "../services/feedback";
+import { privateReferencePassages } from "../services/writing-material";
+import { labGuidance } from "@/content/writing-lab";
 import { getRetrievalGuidance } from "../services/resources";
 import { buildSystemPrompt, buildUserMessage, PROMPT_VERSION, type PromptInput } from "./prompts";
 import { AiProviderError, aiSettings, getProvider, type AiProvider, type TokenUsage } from "./provider";
@@ -146,7 +148,8 @@ export async function prepareAiRun(user: AppUser, essayId: string, kind: EssayTo
     final_read: ["craft", "language"],
     brainstorm: ["process", "reflection"],
   };
-  promptInput.guidance = await getRetrievalGuidance({ email: user.email }, guidanceCategories[kind]);
+  promptInput.guidance = [...labGuidance({ applicationType: essay.applicationType, prompt: essay.promptText, wordLimit: essay.wordLimit, kind }), ...await getRetrievalGuidance({ email: user.email }, guidanceCategories[kind], 3000)];
+  promptInput.privateReferences = (await privateReferencePassages(user.id, `${essay.promptText} ${essay.applicationType} ${kind}`)).map(redact);
   const researchId = essay.context?.match(/\[TrueDraft research:([a-zA-Z0-9-]{1,100})\]/)?.[1];
   if (researchId) {
     const research = await getResearchRun(user.id, researchId);

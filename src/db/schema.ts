@@ -217,6 +217,18 @@ export const brainstormNote = sqliteTable(
   (t) => [index("brainstorm_essay_idx").on(t.essayId)],
 );
 
+/** Each learner owns an encrypted writing notebook and private reference library. */
+export const writingMaterial = sqliteTable("writing_material", {
+  id: id(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  kind: text("kind").notNull(),
+  encryptedContent: text("encrypted_content").notNull(),
+  retrievalAllowed: boolean("retrieval_allowed").notNull().default(false),
+  fingerprint: text("fingerprint"),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+}, (t) => [index("writing_material_user_idx").on(t.userId, t.kind), uniqueIndex("writing_material_fingerprint_uq").on(t.userId, t.fingerprint)]);
+
 export const resource = sqliteTable(
   "resource",
   {

@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { COMMON_APP_PROMPTS } from "@/content/guides/personal-statement";
 import { getResearchRun } from "@/server/services/profile";
 import type { ResearchResult } from "@/components/schools/SchoolResearchWorkspace";
 import type { Metadata } from "next";
@@ -14,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("essayForm.newTitle") };
 }
 
-export default async function NewEssayPage({ searchParams }: { searchParams: Promise<{ research?: string; listEntry?: string; school?: string; supp?: string; n?: string; type?: string; from?: string; coach?: string }> }) {
+export default async function NewEssayPage({ searchParams }: { searchParams: Promise<{ research?: string; listEntry?: string; school?: string; supp?: string; n?: string; type?: string; from?: string; coach?: string; prompt?: string }> }) {
   const user = await requirePageUser();
   const { t, locale } = await getT();
   const sp = await searchParams;
@@ -45,9 +47,9 @@ export default async function NewEssayPage({ searchParams }: { searchParams: Pro
       initial = { ...initial, draft: source.draft, context: [initial.context, `Adapted from your essay “${source.title}”. Rework it for this school’s exact prompt and limit.`].filter(Boolean).join("\n").slice(0, 2000) };
     }
   } else if (sp.type === "ucas") {
-    initial = { applicationType: "personal_statement", title: "UCAS subject preparation", wordLimit: "", context: "Shared UCAS statement: focus on your subject across choices. Confirm the current three-question format, at least 350 characters per answer and 4,000 characters overall including spaces. Use the official form to check character limits; the workspace word count is not a character-limit check." };
+    initial = { applicationType: "personal_statement", title: "UCAS subject preparation", wordLimit: "", promptText: "UCAS subject preparation: verify the current questions on the official application form and draft each response from your own evidence.", context: "Shared UCAS statement: focus on your subject across choices. Confirm the current three-question format, at least 350 characters per answer and 4,000 characters overall including spaces. Use the official form to check character limits; the workspace word count is not a character-limit check." };
   } else if (sp.type === "personal_statement") {
-    initial = { ...initial, applicationType: "personal_statement", title: t("guide.essayTitle"), wordLimit: "650" };
+    initial = { ...initial, applicationType: "personal_statement", title: t("guide.essayTitle"), wordLimit: "650", promptText: COMMON_APP_PROMPTS[Number(sp.prompt)-1] ?? "" };
   }
   if (sp.research) {
     const run = await getResearchRun(user.id, sp.research);
@@ -68,8 +70,9 @@ export default async function NewEssayPage({ searchParams }: { searchParams: Pro
           {supp.sourceUrl ? <a href={supp.sourceUrl} target="_blank" rel="noopener noreferrer">{t("supplements.officialPage")} ↗</a> : null}
         </div>
       ) : null}
+      {!supp&&!linked&&!sp.research ? <details className="card mt-5 p-4" open={sp.type==="personal_statement"&&!sp.prompt}><summary className="cursor-pointer font-semibold">{locale==="zh-CN"?"选择主文书题目或国际申请格式":"Choose a personal statement prompt or application format"}</summary><p className="mt-2 text-sm text-ink-soft">{locale==="zh-CN"?"使用已有 Common App 参考题目或手动填写实际申请系统的题目。写作前核对官方要求。":"Use a recorded Common App prompt or enter the exact prompt from your current application. Confirm official requirements before writing."}</p><ol className="mt-3 space-y-2 text-sm">{COMMON_APP_PROMPTS.map((prompt,i)=><li key={i}><Link href={`/essays/new?type=personal_statement&prompt=${i+1}`} className="block rounded-lg border border-line p-3 hover:bg-paper-2">{i+1}. {prompt}</Link></li>)}</ol><div className="mt-3 flex flex-wrap gap-2"><Link href="/essays/new?type=ucas" className="btn btn-secondary btn-sm">{locale==="zh-CN"?"UCAS / 学科陈述":"UCAS / subject statement"}</Link><Link href="/essays/schools" className="btn btn-secondary btn-sm">{locale==="zh-CN"?"选校补充文书":"School supplements"}</Link><Link href="/writing-lab/subject-statement" className="btn btn-secondary btn-sm">{locale==="zh-CN"?"学科陈述练习":"Subject statement exercise"}</Link></div></details>:null}
       <div className="card mt-8 p-5 sm:p-8">
-        <EssayForm mode={{ kind: "create" }} defaultLanguage={user.feedbackLanguage} listOptions={listOptions} initial={initial} coachOnCreate={Boolean(supp) || sp.coach === "1"} />
+        <EssayForm key={`${sp.type??""}:${sp.prompt??""}:${sp.supp??""}:${sp.n??""}`} mode={{ kind: "create" }} defaultLanguage={user.feedbackLanguage} listOptions={listOptions} initial={initial} coachOnCreate={Boolean(supp) || sp.coach === "1"} />
       </div>
     </div>
   );

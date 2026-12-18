@@ -15,6 +15,9 @@ await build({
   define: { "process.env.NODE_ENV": '"production"' },
   legalComments: "linked",
 });
+await build({ entryPoints: ["scripts/preview/writing-entry.ts"], bundle: true, minify: true, outfile: `${out}/writing.js`, platform: "browser", format: "esm", legalComments: "none" });
+await cp("scripts/preview/writing.css", `${out}/writing.css`);
+await writeFile(`${out}/writing.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free original essay exercises and annotated model essays for personal statements and supplements."><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';base-uri 'none';form-action 'none';connect-src 'none'"><title>TrueDraft — Writing lab</title><link rel="stylesheet" href="./writing.css"></head><body><main id="writing"></main><noscript>Enable JavaScript to use the offline worksheets.</noscript><script type="module" src="./writing.js"></script></body></html>`);
 for (const { language, filename } of overviewPages) {
   await writeFile(`${out}/${filename}`, renderOverview(language));
 }
@@ -41,7 +44,7 @@ await writeFile(
 );
 await writeFile(
   `${out}/sitemap.xml`,
-  '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://yangsy57272.github.io/TrueDraft/</loc></url><url><loc>https://yangsy57272.github.io/TrueDraft/overview.zh-CN.html</loc></url><url><loc>https://yangsy57272.github.io/TrueDraft/demo.html</loc></url></urlset>',
+  '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://yangsy57272.github.io/TrueDraft/</loc></url><url><loc>https://yangsy57272.github.io/TrueDraft/overview.zh-CN.html</loc></url><url><loc>https://yangsy57272.github.io/TrueDraft/demo.html</loc></url><url><loc>https://yangsy57272.github.io/TrueDraft/writing.html</loc></url></urlset>',
 );
 for (const name of ["social-preview.png", "demo-tour.webm"]) {
   try {

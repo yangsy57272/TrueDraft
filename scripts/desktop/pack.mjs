@@ -11,8 +11,10 @@ const dist = path.join(root, 'dist');
 const payload = path.join(dist, 'desktop-payload');
 const windows = process.platform === 'win32';
 const essayEdition = process.argv.includes('--essays');
-const productName = essayEdition ? 'TrueDraft Essays' : 'TrueDraft';
-const packageName = essayEdition ? 'TrueDraft-Essays' : 'TrueDraft';
+const productName = essayEdition ? 'TrueDraft' : 'CollegeAtlas';
+const packageName = productName;
+const version = essayEdition ? '0.2.0' : '0.3.0';
+const iconName = essayEdition ? 'essay-icon' : 'atlas-icon';
 const nodeName = windows ? 'node.exe' : 'node';
 
 function run(command, args, env = process.env) {
@@ -52,10 +54,10 @@ function buildPayload() {
   fs.copyFileSync(path.join(import.meta.dirname, 'launch.mjs'), path.join(payload, 'launch.mjs'));
   if (essayEdition) {
     fs.writeFileSync(path.join(payload, 'essay-edition'), 'essays\n');
-    fs.copyFileSync(path.join(import.meta.dirname, 'essay-icon.png'), path.join(payload, 'essay-icon.png'));
   }
+  fs.copyFileSync(path.join(import.meta.dirname, `${iconName}.png`), path.join(payload, 'product-icon.png'));
   fs.copyFileSync(path.join(root, 'LICENSE'), path.join(payload, 'LICENSE'));
-  fs.copyFileSync(path.join(root, essayEdition ? 'docs/ESSAYS_DESKTOP.md' : 'RELEASE_NOTES.md'), path.join(payload, 'RELEASE_NOTES.md'));
+  fs.copyFileSync(path.join(root, essayEdition ? 'docs/ESSAYS_DESKTOP.md' : 'docs/COLLEGEATLAS_DESKTOP.md'), path.join(payload, 'RELEASE_NOTES.md'));
   fs.mkdirSync(path.join(payload, 'data'), { recursive: true });
   fs.copyFileSync(path.join(root, 'data', 'global-schools.json'), path.join(payload, 'data', 'global-schools.json'));
   fs.cpSync(path.join(root, 'data', 'cds'), path.join(payload, 'data', 'cds'), { recursive: true, filter: file => !file.includes(`${path.sep}research`) });
@@ -99,16 +101,14 @@ function packMac() {
   fs.cpSync(payload, path.join(contents, 'Resources'), { recursive: true });
   fs.mkdirSync(path.join(contents, 'MacOS'));
   const launcher = fs.readFileSync(path.join(import.meta.dirname, 'mac-launch.sh'), 'utf8');
-  fs.writeFileSync(path.join(contents, 'MacOS', packageName), launcher.replaceAll('TrueDraft', productName), { mode: 0o755 });
+  fs.writeFileSync(path.join(contents, 'MacOS', packageName), launcher, { mode: 0o755 });
   let plist = fs.readFileSync(path.join(import.meta.dirname, 'Info.plist'), 'utf8');
-  if (essayEdition) {
-    plist = plist.replace('<key>CFBundleExecutable</key><string>TrueDraft</string>', `<key>CFBundleExecutable</key><string>${packageName}</string>`)
-      .replace('com.truedraft.desktop', 'com.truedraft.essays')
-      .replace('<key>CFBundleName</key><string>TrueDraft</string>', `<key>CFBundleName</key><string>${productName}</string>`)
-      .replace('<key>CFBundleShortVersionString</key><string>0.2.3</string>', '<key>CFBundleShortVersionString</key><string>0.1.0</string>')
-      .replace('<key>LSUIElement</key>', '<key>CFBundleIconFile</key><string>essay-icon.icns</string>\n  <key>LSUIElement</key>');
-    fs.copyFileSync(path.join(import.meta.dirname, 'essay-icon.icns'), path.join(contents, 'Resources', 'essay-icon.icns'));
-  }
+  plist = plist.replace('<key>CFBundleExecutable</key><string>TrueDraft</string>', `<key>CFBundleExecutable</key><string>${packageName}</string>`)
+    .replace('com.truedraft.desktop', essayEdition ? 'com.truedraft.essays' : 'com.truedraft.desktop')
+    .replace('<key>CFBundleName</key><string>TrueDraft</string>', `<key>CFBundleName</key><string>${productName}</string>`)
+    .replace('<key>CFBundleShortVersionString</key><string>0.2.3</string>', `<key>CFBundleShortVersionString</key><string>${version}</string>`)
+    .replace('<key>LSUIElement</key>', '<key>CFBundleIconFile</key><string>product-icon.icns</string>\n  <key>LSUIElement</key>');
+  fs.copyFileSync(path.join(import.meta.dirname, `${iconName}.icns`), path.join(contents, 'Resources', 'product-icon.icns'));
   fs.writeFileSync(path.join(contents, 'Info.plist'), plist);
   run('codesign', ['--force', '--deep', '--sign', '-', bundle]);
   const zip = path.join(dist, `${packageName}-macOS-${process.arch}.zip`);
@@ -125,7 +125,7 @@ function packLinux() {
     fs.copyFileSync(path.join(import.meta.dirname, source), path.join(directory, target));
     fs.chmodSync(path.join(directory, target), 0o755);
   }
-  fs.copyFileSync(path.join(root, 'docs', essayEdition ? 'ESSAYS_DESKTOP.md' : 'DESKTOP.md'), path.join(directory, 'README.md'));
+  fs.copyFileSync(path.join(root, 'docs', essayEdition ? 'ESSAYS_DESKTOP.md' : 'COLLEGEATLAS_DESKTOP.md'), path.join(directory, 'README.md'));
   run('tar', ['-czf', path.join(dist, `${packageName}-Linux-${process.arch}.tar.gz`), '-C', dist, packageName]);
 }
 

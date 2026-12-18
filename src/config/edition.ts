@@ -7,3 +7,6 @@ export function isEssayEdition() {
 export function sessionCookiePrefix() {
   return isEssayEdition() ? "td-essays" : "td";
 }
+
+/** Public product names are independent; legacy profile identities stay stable. */
+export function productName() { return isEssayEdition() ? "TrueDraft" : "CollegeAtlas"; }

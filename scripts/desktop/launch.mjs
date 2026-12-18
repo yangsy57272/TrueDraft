@@ -10,11 +10,12 @@ import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const essayEdition = fs.existsSync(path.join(import.meta.dirname, 'essay-edition'));
-const productName = essayEdition ? 'TrueDraft Essays' : 'TrueDraft';
+const productName = essayEdition ? 'TrueDraft' : 'CollegeAtlas';
+const profileName = essayEdition ? 'TrueDraft Essays' : 'TrueDraft';
 const dataDir = path.resolve(process.env.TRUEDRAFT_DESKTOP_DATA_DIR || (
-  process.platform === 'win32' ? path.join(process.env.LOCALAPPDATA, productName)
-    : process.platform === 'darwin' ? path.join(os.homedir(), 'Library', 'Application Support', productName)
-      : path.join(process.env.XDG_DATA_HOME && path.isAbsolute(process.env.XDG_DATA_HOME) ? process.env.XDG_DATA_HOME : path.join(os.homedir(), '.local', 'share'), productName)
+  process.platform === 'win32' ? path.join(process.env.LOCALAPPDATA, profileName)
+    : process.platform === 'darwin' ? path.join(os.homedir(), 'Library', 'Application Support', profileName)
+      : path.join(process.env.XDG_DATA_HOME && path.isAbsolute(process.env.XDG_DATA_HOME) ? process.env.XDG_DATA_HOME : path.join(os.homedir(), '.local', 'share'), profileName)
 ));
 const settingsFile = path.join(dataDir, 'settings.json');
 const instanceId = createHash('sha256').update(dataDir).digest('hex').slice(0, 24);
@@ -108,7 +109,7 @@ async function startWebApp(settings) {
   for (let attempt = 0; attempt < 150; attempt++) {
     try {
       const response = await fetch(`${origin}/sign-in`, { signal: AbortSignal.timeout(1000) });
-      if (response.ok && (await response.text()).includes('TrueDraft')) return { origin, mailbox };
+      if (response.ok && (await response.text()).includes(productName)) return { origin, mailbox };
     } catch { /* The server is still starting. */ }
     await delay(200);
   }
@@ -154,7 +155,7 @@ async function verifyApp(app, url) {
   assert.equal(home.status, 200);
   if (essayEdition) {
     const html = await home.text();
-    assert.match(html, /TrueDraft Essays/);
+    assert.match(html, /TrueDraft/);
     assert.match(html, /Schools &amp; supplements/);
   }
   for (const [route, expected] of [["/demo", "A little less overwhelm"], ["/quality", "Fixture checks passed"]]) {
@@ -265,10 +266,29 @@ async function verifyApp(app, url) {
     assert.equal(detail.essay.listEntryId, entry.id);
     const resumed = await fetch(`${origin}/essays/schools?school=${entry.id}`, { headers: { cookie } });
     assert.match(await resumed.text(), /Essay edition smoke draft/);
+    const publicLab = await fetch(`${origin}/writing-lab`);
+    assert.match(await publicLab.text(), /Writing lab/);
+    const publicModels = await fetch(`${origin}/model-essays`);
+    assert.match(await publicModels.text(), /Read model essays/);
+    const blockedLibrary = await fetch(`${origin}/api/writing-material`);
+    assert.equal(blockedLibrary.status, 401);
+    const privateTitle = 'Desktop synthetic private reference';
+    const library = await (await fetch(`${origin}/api/writing-material`, { headers: { cookie } })).json();
+    let item = library.items.find(r => r.title === privateTitle);
+    if (!item) {
+      const saved = await fetch(`${origin}/api/writing-material`, { method: 'POST', headers, body: JSON.stringify({ items: [{ kind: 'reference', title: privateTitle, body: 'Synthetic writing lesson.', tags: ['fixture'], retrievalAllowed: false }] }) });
+      assert.equal(saved.status, 201);
+      const refreshed = await (await fetch(`${origin}/api/writing-material`, { headers: { cookie } })).json();
+      item = refreshed.items.find(r => r.title === privateTitle);
+    }
+    assert.ok(item);
+    assert.equal(item.retrievalAllowed, false);
+    const savedItem = await (await fetch(`${origin}/api/writing-material/${item.id}`, { headers: { cookie } })).json();
+    assert.equal(savedItem.item.body, 'Synthetic writing lesson.');
     const coaching = await fetch(`${origin}/essays/${essay.id}?coach=1`, { headers: { cookie } });
     assert.equal(coaching.status, 200);
     assert.match(await coaching.text(), /Prompt decoder/i);
-    console.log('Essay edition smoke passed: local sign-in, selected school, supplemental draft and coaching.');
+    console.log('TrueDraft smoke passed: sign-in, school, supplemental draft, coaching, writing lab and encrypted private library.');
     return;
   }
   const listResponse = await fetch(`${origin}/api/list`, { headers: { cookie } });

@@ -5,8 +5,8 @@ import { createTranslator } from "./translate";
 
 const I18nContext = createContext<ReturnType<typeof createTranslator> | null>(null);
 
-export function I18nProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
-  const value = useMemo(() => createTranslator(locale), [locale]);
+export function I18nProvider({ locale, product, children }: { locale: Locale; product?: string; children: ReactNode }) {
+  const value = useMemo(() => createTranslator(locale, product), [locale, product]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 

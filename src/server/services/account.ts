@@ -1,3 +1,4 @@
+import { listWritingMaterials } from "./writing-material";
 import { getScheduleState } from "./application-schedule";
 import "server-only";
 import { and, asc, eq, inArray, lt, sql } from "drizzle-orm";
@@ -113,6 +114,7 @@ export async function exportUserData(userId: string) {
   await recordAudit(userId, "data_exported");
 
   return {
+    writingMaterials: await listWritingMaterials(userId),
     applicationSchedule: getScheduleState(userId),
     exportedAt: new Date().toISOString(),
     format: "truedraft-export/v2",

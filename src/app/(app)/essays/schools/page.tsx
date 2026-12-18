@@ -7,6 +7,7 @@ import { listEntries } from "@/server/services/college-list";
 import { listEssayPrompts } from "@/server/services/essays";
 import { getSupplements, searchEssaySchools } from "@/server/services/supplements";
 import { SUPPLEMENT_CYCLE, matchesSupplementPrompt } from "@/lib/supplements";
+import { moduleForEssay } from "@/content/writing-lab";
 import { classifyPrompt, PROMPT_TYPE_COPY } from "@/lib/essay-reuse";
 import { materialPrompt, requiredPrompt } from "@/lib/application-schedule";
 import { AddEssaySchool, RemoveEssaySchool } from "@/components/essays/SchoolSelection";
@@ -135,7 +136,7 @@ export default async function EssaySchoolsPage({ searchParams }: { searchParams:
                   {p.notes ? <p className="mt-2 text-sm text-ink-soft" lang="en">{p.notes}</p> : null}
                   {material ? <p className="notice mt-4 text-sm">{say("Review the required submission format in the official portal.", "请在官方申请系统核对材料提交格式。")}</p> : <div className="mt-4 rounded-xl bg-teal-soft/50 p-4 text-sm">
                     <p className="font-semibold text-teal-dark">{say("Coaching starting point", "写作辅导切入点")}</p>
-                    <p className="mt-1">{zh ? guidance.tipZh : guidance.tipEn}</p>
+                    <p className="mt-1">{zh ? guidance.tipZh : guidance.tipEn}</p><Link className="mt-2 inline-block" href={`/writing-lab/${moduleForEssay({applicationType:"supplemental",prompt:p.prompt,wordLimit:p.unit==="words"?p.limit:null})}`}>{say("Try an exercise for this prompt", "练习这类题目")} →</Link>
                   </div>}
                   {drafts.length ? <ul className="mt-4 space-y-2">
                     {drafts.map(d => <li key={d.id} className="flex flex-wrap items-center gap-2 text-sm">

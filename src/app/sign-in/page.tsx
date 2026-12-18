@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SignInPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const essayIntent = params.intent === "essay";
-  const destination = essayIntent ? "/essays/new" : isEssayEdition() ? "/dashboard" : "/journey";
+  const destination = params.intent === "lab" ? "/essays/materials" : essayIntent ? "/essays/new" : isEssayEdition() ? "/dashboard" : "/journey";
   if (await getCurrentUser()) redirect(destination);
   const { t } = await getT();
   const desktop = isDesktopMode();

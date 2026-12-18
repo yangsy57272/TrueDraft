@@ -17,3 +17,7 @@ dist/
 tmp/
 
 __pycache__/
+
+# Personal writing and reference bundles stay outside source control.
+*.private-library.json
+private-imports/

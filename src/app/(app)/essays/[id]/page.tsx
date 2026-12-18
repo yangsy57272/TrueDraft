@@ -10,6 +10,7 @@ import { aiLimitSettings, hasStaleAiRun } from "@/server/ai/limit-rules";
 import { recoverStuckRuns } from "@/server/ai/limits";
 import { listBrainstormNotes } from "@/server/services/brainstorm";
 import { isUuid, orNotFound } from "@/server/page-data";
+import { moduleForEssay } from "@/content/writing-lab";
 import { Workspace } from "@/components/editor/Workspace";
 import { listEntries } from "@/server/services/college-list";
 import type { LatestFeedback } from "@/components/editor/FeedbackPanel";
@@ -72,6 +73,7 @@ export default async function EssayPage({ params, searchParams }: { params: Prom
 
   return (
     <Workspace
+      practiceModule={moduleForEssay({applicationType:essay.applicationType,prompt:essay.promptText,wordLimit:essay.wordLimit,targetSchool:essay.targetSchool})}
       startCoaching={(await searchParams).coach === "1"}
       essay={{
         id: essay.id,

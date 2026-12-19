@@ -12,6 +12,7 @@ import { listBrainstormNotes } from "@/server/services/brainstorm";
 import { isUuid, orNotFound } from "@/server/page-data";
 import { moduleForEssay } from "@/content/writing-lab";
 import { Workspace } from "@/components/editor/Workspace";
+import { findEssaySupplement } from "@/server/services/supplements";
 import { listEntries } from "@/server/services/college-list";
 import type { LatestFeedback } from "@/components/editor/FeedbackPanel";
 
@@ -25,18 +26,19 @@ export default async function EssayPage({ params, searchParams }: { params: Prom
   if (!isUuid(id)) notFound();
   const user = await requirePageUser();
   const essay = await orNotFound(getEssay(user.id, id));
-  const [versions, initialRuns, ai, notes] = await Promise.all([
+  const [versions, initialRuns, ai, notes, supplement] = await Promise.all([
     listVersions(user.id, id),
     listRuns(user.id, id),
     aiFactsFor(user.id, user.email),
     listBrainstormNotes(user.id, id),
+    essay.applicationType === "supplemental" || essay.applicationType === "why_school" ? findEssaySupplement(user.id, essay) : null,
   ]);
   const limitSettings = aiLimitSettings();
   const hasStaleRun = hasStaleAiRun(initialRuns, limitSettings);
   if (hasStaleRun) await recoverStuckRuns(user.id, limitSettings);
   const runs = hasStaleRun ? await listRuns(user.id, id) : initialRuns;
   const { locale } = await getT();
-  const listOptionsFor = (await listEntries(user.id)).map((e) => ({ id: e.id, name: locale === "zh-CN" && e.schoolNameZh ? e.schoolNameZh : e.schoolName }));
+  const listOptionsFor = (await listEntries(user.id)).map((e) => ({ id: e.id, name: locale === "zh-CN" && e.schoolNameZh ? e.schoolNameZh : e.schoolName, schoolName: e.schoolName }));
 
   const completedFull = runs.filter((r) => r.kind === "full_feedback" && r.status === "completed");
   const latestRunMeta = completedFull[0];
@@ -73,6 +75,7 @@ export default async function EssayPage({ params, searchParams }: { params: Prom
 
   return (
     <Workspace
+      supplement={supplement}
       practiceModule={moduleForEssay({applicationType:essay.applicationType,prompt:essay.promptText,wordLimit:essay.wordLimit,targetSchool:essay.targetSchool})}
       startCoaching={(await searchParams).coach === "1"}
       essay={{

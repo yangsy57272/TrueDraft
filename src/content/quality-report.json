@@ -1,7 +1,7 @@
 {
   "suiteVersion": "1.0",
   "scope": "Deterministic regression fixtures; no live model calls or student data",
-  "sourceDigest": "69b5500cd75d779f54cfdb02a84e8e3738de9270e33f21f7e9019141a7859a0e",
+  "sourceDigest": "be52b349526676c0aa5884932bcdf73b4ceaf1bd7d0bdc7c41890228b7510fec",
   "passed": 18,
   "total": 18,
   "rows": [

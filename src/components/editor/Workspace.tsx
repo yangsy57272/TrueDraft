@@ -10,6 +10,9 @@ import { apiFetch, runAiTool } from "@/lib/api-client";
 import { AI_SETTINGS_HREF } from "@/lib/ai-connection";
 import { INITIAL_AI_PROGRESS } from "@/lib/ai-progress";
 import { ESSAY_STATUSES } from "@/lib/constants";
+import { customWritingLimit, measureDraft } from "@/lib/supplement-coaching";
+import type { SupplementPrompt } from "@/db/schema";
+import { PromptWorkbench } from "./PromptWorkbench";
 import { countWords } from "@/lib/wordcount";
 import { DraftSaver, type SaveStatus } from "@/lib/draft-saver";
 import { ConfirmDialog, Dialog } from "@/components/ui/Dialog";
@@ -34,12 +37,13 @@ type Props = {
   latestFeedback: LatestFeedback | null;
   ai: WorkspaceAi;
   notes: SavedNote[];
-  listOptions?: { id: string; name: string }[];
+  listOptions?: { id: string; name: string; schoolName?: string }[];
   startCoaching?: boolean;
   practiceModule?: string;
+  supplement?: { prompt: SupplementPrompt; sourceUrl: string | null } | null;
 };
 
-export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, listOptions = [], startCoaching = false, practiceModule }: Props) {
+export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, listOptions = [], startCoaching = false, practiceModule, supplement }: Props) {
   const { t, locale } = useI18n();
   const router = useRouter();
   const notify = useToast();
@@ -82,6 +86,8 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
 
   const words = countWords(draft);
   const limit = essay.wordLimit;
+  const activeLimit = limit ? { ...customWritingLimit(essay.promptText, limit), limitText: supplement?.prompt.limit === limit && supplement.prompt.unit === "words" ? supplement.prompt.limitText : `${limit} words` } : supplement?.prompt ?? customWritingLimit(essay.promptText, null);
+  const measured = measureDraft(draft, activeLimit);
 
   /* ------------------------------ autosave ------------------------------ */
   // One saver per essay. It sends saves one at a time with the revision they are based on, and
@@ -444,6 +450,8 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
             <p id={`${uid}-prompt-body`} hidden={!showPrompt} className="mt-2 whitespace-pre-wrap">{essay.promptText}</p>
           </section>
 
+          {essay.applicationType === "supplemental" || essay.applicationType === "why_school" ? <PromptWorkbench key={`${essay.id}:${essay.promptText}`} essayId={essay.id} input={{ ...activeLimit, prompt: essay.promptText, school: essay.targetSchool, requirement: supplement?.prompt.requirement }} sourceUrl={supplement?.sourceUrl} summary={supplement?.prompt.wording === "summary"} draft={draft} otherSchools={listOptions.filter(o => essay.listEntryId ? o.id !== essay.listEntryId : o.schoolName !== essay.targetSchool).map(o => o.schoolName ?? o.name)} notes={notes} open={startCoaching} /> : null}
+
           {saveStatus.state === "conflict" ? (
             <div className="notice notice-warn mt-4" role="alert">
               <p className="font-semibold">{t("editor.autosave.conflictTitle")}</p>
@@ -494,7 +502,8 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
                     </span>
                   ) : null}
                 </p>
-                <p className="text-xs text-ink-soft">{locale==="zh-CN"?"字符数（含空格）":"Characters (with spaces)"} {Array.from(draft).length} · {locale==="zh-CN"?"不含空白":"without whitespace"} {Array.from(draft.replace(/\s/gu, "")).length}</p>
+                <p className="text-xs text-ink-soft">{locale==="zh-CN"?"字符数（含空格）":"Characters (with spaces)"} {measured.characters} · {locale==="zh-CN"?"不含空白":"without whitespace"} {Array.from(draft.replace(/\s/gu, "")).length}</p>
+                {activeLimit.unit === "characters" ? <p className="text-xs tabular-nums" aria-live="polite">{activeLimit.limitText}{measured.remaining != null ? <span className={measured.remaining < 0 ? "text-amber font-semibold" : "text-ink-soft"}> · {Math.abs(measured.remaining)} {locale === "zh-CN" ? (measured.remaining < 0 ? "字符超出" : "字符可用") : (`${Math.abs(measured.remaining) === 1 ? "character" : "characters"} ${measured.remaining < 0 ? "over" : "remaining"}`)}</span> : null}</p> : null}
                 <p id={`${uid}-save`} className={`text-xs ${saveProblem ? "text-coral-dark" : "text-ink-soft"}`} role="status">
                   {saveLabel}
                 </p>

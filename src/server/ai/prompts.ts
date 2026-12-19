@@ -6,7 +6,7 @@ import type { SentenceMode, ToolKind } from "./schemas";
  * Versioned server-side prompts. Bump PROMPT_VERSION whenever any text here changes; the version
  * is stored with every feedback run so results can be traced to the exact instructions used.
  */
-export const PROMPT_VERSION = "coach-2026-12-19.1";
+export const PROMPT_VERSION = "coach-2026-12-19.2";
 
 export const BASE_SYSTEM_PROMPT = `${WHY_SCHOOL_GUIDANCE}
 

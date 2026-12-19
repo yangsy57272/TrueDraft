@@ -1,8 +1,17 @@
-# TrueDraft v0.2.0 — Writing studio / 独立文书系统
+# TrueDraft v0.3.0 — Writing studio / 独立文书系统
 
 TrueDraft is the free, bilingual writing studio for personal statements and supplemental essays. It includes a shared writing workspace, school prompt catalog, 17 original guided exercises, eleven original fictional model essays with paragraph annotations, student-owned material and private references, and optional AI coaching informed by the relevant practice guides. Exercises and example reading work without an AI connection. The separately published [CollegeAtlas project](https://github.com/yangsy57272/CollegeAtlas) covers university research and application planning.
 
 TrueDraft 是主文书与补充文书共用的免费双语写作工作台，提供选校题库、17 项原创实操练习、11 篇原创虚构示例及逐段解析、个人素材库与私人参考资料库，以及结合题目相关练习的可选 AI 辅导。练习和示例阅读无需 AI 服务。综合选校及申请规划由 [CollegeAtlas 独立项目](https://github.com/yangsy57272/CollegeAtlas) 提供。
+
+## What's new / 本次更新
+
+- [Free school prompt library](https://yangsy57272.github.io/TrueDraft/supplements.html) with bilingual search by school, coverage and theme. All public worksheets run in the browser without a login or AI provider.
+- Updated official task summaries for Pitzer, Olin, UBC, Waterloo, HKU, CUHK, HKUST, UConn and applicable Scripps QuestBridge applicants. Corrected or verified requirements for Harvard, Yale, MIT, Miami, UNC, UW Honors and other schools. Unknown and conditional requirements are explicitly identified.
+- A prompt workbench with exact subquestion review, targeted original coaching, flexible paragraph budgets, live character-limit checks, saved encrypted worksheets and other-school-name review. School plans can be filtered or downloaded.
+- [免费各校文书题库](https://yangsy57272.github.io/TrueDraft/supplements.html)，可按学校、收录状态及题型检索，在线练习无需注册或 AI。
+- 扩充美加及香港院校的文书任务，并复核多所院校 2026–27 申请季要求。专业特定及待确认的题目均有标记。
+- 新增逐题工作坊、子问题检查、针对性辅导、篇幅预算、实时字符限制、加密提纲及跨校校名检查。选校文书计划可筛选和下载。
 
 ## Install / 安装
 
@@ -27,12 +36,12 @@ TrueDraft 为原 TrueDraft Essays 文书版的新名称，继续使用下列文�
 
 ## Learning library / 学习与私人资料库
 
-The public content is original teaching material. The model essays use fictional experiences and, in a school-fit example, a fictional institution. The reference catalog covers the 2026–2027 cycle for 134 schools; 98 have recorded prompts. Check your actual application before writing.
+The public content is original teaching material. The model essays use fictional experiences and, in a school-fit example, a fictional institution. The reference catalog covers the 2026–2027 cycle for 144 schools; 107 have recorded prompts (456 task entries, including conditional and shared questions). Check your actual application before writing.
 
 Private references can be pasted or imported as TXT, Markdown or a local JSON bundle. The optional open-source script `scripts/prepare-private-library.py` prepares a bundle from a folder of DOCX, XLSX, PDF and text files using local extraction. Install `openpyxl` and `pypdf` in a local Python environment for spreadsheet and PDF extraction. The script reports scan-only documents for OCR. Run it with a folder and an output JSON path outside the repository, and import from **My material & private references**. Imported content is encrypted in your account. If you specifically enable a reference for AI use, relevant short excerpts can be sent to your configured provider when requested. No model fine-tuning is performed by the app.
 
-公开内容为原创教学资料，示例使用虚构经历。2026–2027 题库收录 134 所学校的覆盖状态，其中 98 所有题目。请核实正式申请系统。私人参考资料可粘贴或导入 TXT、Markdown、JSON；可选脚本在本地将 DOCX、XLSX、PDF 等提取为资料库 JSON。资料归个人账户并加密保存。只有明确允许 AI 使用的参考资料才会在请求辅导时选取简短相关片段发送至配置的服务商。系统使用知识检索来辅助教学，不执行模型微调。
+公开内容为原创教学资料，示例使用虚构经历。2026–2027 题库收录 144 所学校的覆盖状态，其中 107 所有题目，共 456 条题目与任务（含专业特定及共享题目）。请核实正式申请系统。私人参考资料可粘贴或导入 TXT、Markdown、JSON；可选脚本在本地将 DOCX、XLSX、PDF 等提取为资料库 JSON。资料归个人账户并加密保存。只有明确允许 AI 使用的参考资料才会在请求辅导时选取简短相关片段发送至配置的服务商。系统使用知识检索来辅助教学，不执行模型微调。
 
 ## Downloads / 下载
 
-[Windows x64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.2.0/TrueDraft-Windows-x64.exe) · [Apple Silicon](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.2.0/TrueDraft-macOS-arm64.zip) · [Intel Mac](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.2.0/TrueDraft-macOS-x64.zip) · [Linux x64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.2.0/TrueDraft-Linux-x64.tar.gz) · [Linux ARM64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.2.0/TrueDraft-Linux-arm64.tar.gz)
+[Windows x64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.3.0/TrueDraft-Windows-x64.exe) · [Apple Silicon](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.3.0/TrueDraft-macOS-arm64.zip) · [Intel Mac](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.3.0/TrueDraft-macOS-x64.zip) · [Linux x64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.3.0/TrueDraft-Linux-x64.tar.gz) · [Linux ARM64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.3.0/TrueDraft-Linux-arm64.tar.gz)

@@ -268,6 +268,8 @@ async function verifyApp(app, url) {
     assert.match(await resumed.text(), /Essay edition smoke draft/);
     const publicLab = await fetch(`${origin}/writing-lab`);
     assert.match(await publicLab.text(), /Writing lab/);
+    const publicSupplements = await fetch(`${origin}/supplement-library`);
+    assert.match(await publicSupplements.text(), /School prompt library/);
     const publicModels = await fetch(`${origin}/model-essays`);
     assert.match(await publicModels.text(), /Read model essays/);
     const blockedLibrary = await fetch(`${origin}/api/writing-material`);
@@ -287,7 +289,9 @@ async function verifyApp(app, url) {
     assert.equal(savedItem.item.body, 'Synthetic writing lesson.');
     const coaching = await fetch(`${origin}/essays/${essay.id}?coach=1`, { headers: { cookie } });
     assert.equal(coaching.status, 200);
-    assert.match(await coaching.text(), /Prompt decoder/i);
+    const coachingPage = await coaching.text();
+    assert.match(coachingPage, /Prompt decoder/i);
+    assert.match(coachingPage, /Prompt workshop/);
     console.log('TrueDraft smoke passed: sign-in, school, supplemental draft, coaching, writing lab and encrypted private library.');
     return;
   }

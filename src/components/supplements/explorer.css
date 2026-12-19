@@ -1,0 +1,28 @@
+.supp-explorer { --border: #d5ddd4; --accent: #145e4a; max-width: 1160px; margin: auto; padding: 1.2rem clamp(1rem,4vw,2rem) 3rem; color:#203731; font: 100%/1.55 system-ui,sans-serif; }
+.supp-explorer * { box-sizing: border-box; }
+.supp-explorer .supp-top { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; padding-bottom:1rem; border-bottom:1px solid var(--border); }
+.supp-explorer .supp-hero { padding:2rem 0 1.2rem; max-width:850px; }
+.supp-explorer h1 { font-family:Georgia,"Songti SC",serif; font-size:clamp(2.2rem,5vw,3.5rem); line-height:1.1; margin:0 0 .8rem; }
+.supp-explorer h2 { font-size:1.35rem; line-height:1.25; margin:0 0 .6rem; font-weight:650; }
+.supp-explorer h3 { font-size:1.08rem; margin:1.2rem 0 .5rem; font-weight:650; }
+.supp-explorer p { margin:.6rem 0; overflow-wrap:anywhere; }
+.supp-explorer a { color:var(--accent); text-underline-offset:3px; }
+.supp-explorer a.supp-button,.supp-explorer button.supp-button { display:inline-block; background:var(--accent); color:white; border-color:var(--accent); padding:.65rem 1rem; border-radius:.5rem; text-decoration:none; font:inherit; font-weight:600; }
+.supp-explorer button { cursor:pointer; border:1px solid #8eb3a4; border-radius:.5rem; padding:.55rem .85rem; color:#214c41; background:white; font:inherit; font-weight:600; }
+.supp-explorer :is(button,a,input,select,textarea):focus-visible { outline:3px solid #287d67; outline-offset:2px; }
+.supp-explorer .supp-muted { color:#52665e; font-size:.85rem; }
+.supp-explorer .supp-filters { display:grid; grid-template-columns:2fr 1fr 1fr; gap:1rem; padding:1rem 0; }
+.supp-explorer label { display:block; font-size:.95rem; font-weight:600; margin:.5rem 0; min-width:0; }
+.supp-explorer :is(input:not([type=checkbox]),select,textarea) { display:block; width:100%; min-width:0; max-width:100%; padding:.65rem; border:1px solid #acc0b6; border-radius:.5rem; background:white; color:#203731; margin-top:.35rem; font:inherit; font-weight:400; }
+.supp-explorer textarea { resize:vertical; }
+.supp-explorer select[size] { padding:.25rem; }
+.supp-explorer option { padding:.35rem; }
+.supp-explorer .supp-columns { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:1.2rem; align-items:start; }
+.supp-explorer .supp-panel { background:#fff; border:1px solid var(--border); border-radius:1rem; padding:clamp(1rem,3vw,1.5rem); min-width:0; }
+.supp-explorer .supp-worksheet { margin-top:1rem; }
+.supp-explorer .supp-prompt { border-radius:.75rem; background:#f0f5ef; padding:1rem; white-space:pre-line; }
+.supp-explorer fieldset { border:1px solid var(--border); padding:.7rem; min-width:0; margin:1rem 0; }
+.supp-explorer .supp-check { display:flex; align-items:flex-start; gap:.6rem; overflow-wrap:anywhere; font-weight:400; }
+.supp-explorer .supp-check input { accent-color:var(--accent); margin-top:.35rem; }
+.supp-explorer .supp-count { font-weight:600; font-variant-numeric:tabular-nums; }
+@media(max-width:760px) { .supp-explorer .supp-filters,.supp-explorer .supp-columns { grid-template-columns:minmax(0,1fr); gap:.6rem; } }

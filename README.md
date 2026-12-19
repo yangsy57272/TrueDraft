@@ -2,7 +2,7 @@
 
 **Free bilingual writing practice and application-essay coaching.**
 
-[Try the free writing lab](https://yangsy57272.github.io/TrueDraft/writing.html) · [Download TrueDraft](https://github.com/yangsy57272/TrueDraft/releases/latest) · [中文说明](README.zh-CN.md) · [Installation guide](docs/ESSAYS_DESKTOP.md) · [Report an issue](https://github.com/yangsy57272/TrueDraft/issues)
+[Try the free writing lab](https://yangsy57272.github.io/TrueDraft/writing.html) · [School prompt library](https://yangsy57272.github.io/TrueDraft/supplements.html) · [Download TrueDraft](https://github.com/yangsy57272/TrueDraft/releases/latest) · [中文说明](README.zh-CN.md) · [Installation guide](docs/ESSAYS_DESKTOP.md) · [Report an issue](https://github.com/yangsy57272/TrueDraft/issues)
 
 TrueDraft gives students one space to plan, write and revise personal statements and supplemental essays. The public writing lab is free to use in a browser, with downloadable exercises and annotated original fictional examples. The desktop app adds private, encrypted writing material, a school prompt catalog, drafts, versions and optional AI coaching.
 
@@ -10,7 +10,8 @@ TrueDraft gives students one space to plan, write and revise personal statements
 
 - 17 guided exercises, including story development, narrative and montage, school fit, academic interest, community, dialogue, curiosity, activities, challenges, outline and revision.
 - 11 annotated original model essays to study paragraph-level writing choices.
-- A unified personal-statement and supplemental essay workspace, school selection, 2026–27 prompt catalog and reuse planning.
+- A unified writing workspace with school selection, 144 tracked institutions, 456 recorded tasks across 107 schools, and reuse planning.
+- Searchable public prompt library, prompt-specific outlines, live word/character budgets, worksheet export, school-task progress filters and saved private notes.
 - A private library of student-owned stories, notes and references, with encrypted storage and explicit per-reference AI permission.
 - Prompt-specific coaching, brainstorming, feedback, paragraph planning, revision checks, word and character counts, version comparison and export.
 

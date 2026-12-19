@@ -1,7 +1,7 @@
 import {resourcesSchema,defaultResources} from "./student-resources";
 import type { AdmissionSchool } from "./admission-deadlines";
 import { z } from "zod";
-import { matchesSupplementPrompt } from "./supplements";
+import { isStructuredSupplementTask, matchesSupplementPrompt } from "./supplements";
 import { deadlineInstant, isValidTimeZone, type Deadline } from "./deadlines";
 
 export const schedulePreferencesSchema = z.object({
@@ -17,7 +17,7 @@ export type SchedulePreferences=z.infer<typeof schedulePreferencesSchema>;
 export const scheduleStateSchema=z.object({ resources:resourcesSchema.default(()=>defaultResources()),preferences:schedulePreferencesSchema, completed:z.array(z.string().max(220)).max(5000).default([]) });
 export type ScheduleState=z.infer<typeof scheduleStateSchema>;
 export const defaultScheduleState=():ScheduleState=>({resources:defaultResources(),preferences:schedulePreferencesSchema.parse({}),completed:[]});
-export type SchedulePrompt={order:number;prompt:string;requirement:string|null;limit:number|null;unit:"words"|"characters"|null;limitText:string|null};
+export type SchedulePrompt={order:number;prompt:string;requirement:string|null;limit:number|null;unit:"words"|"characters"|null;limitText:string|null;notes?:string|null};
 export type ScheduleEssay={id:string;title:string;promptText:string;status:string;draftWordCount:number;applicationType:string;listEntryId:string|null};
 export type ScheduleSchool={id:string;name:string;slug:string|null;major:string|null;country:string;platform:string;round:string;entryYear?:number|null;deadlineTrack?:string|null;admissionDeadlines?:AdmissionSchool|null;status:string;deadlines:Deadline[];checklist:{id:string;key?:string|null;label?:string;done:boolean}[];supplementStatus:string|null;prompts:SchedulePrompt[]};
 export type PlanTask={id:string;entryId:string;school:string;major:string|null;kind:string;title:string;detail:string;minutes:number;targetDate:string;deadline:Deadline|null;href:string;done:boolean;automaticDone:boolean;source:"entered_deadline"|"official_catalog"|"planning_horizon"};
@@ -27,7 +27,7 @@ const DAY=86400000;
 export function dayInZone(now:Date,zone:string) {const p=new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);const v=(t:string)=>p.find(x=>x.type===t)!.value;return `${v("year")}-${v("month")}-${v("day")}`;}
 export const shiftDay=(date:string,n:number)=>new Date(Date.parse(date+"T12:00:00Z")+n*DAY).toISOString().slice(0,10);
 export function promptKey(entryId:string,p:Pick<SchedulePrompt,"order"|"prompt">) {let h=2166136261;for(const c of p.prompt)h=Math.imul(h^c.charCodeAt(0),16777619);return `${entryId}:prompt:${p.order}:${(h>>>0).toString(36)}`;}
-export function materialPrompt(p:SchedulePrompt) {return p.unit===null&&/\b(submit|upload|provide|record)\b.{0,90}\b(graded.{0,15}paper|portfolio|video|résumé|resume|transcript)\b/i.test(p.prompt);}
+export function materialPrompt(p:SchedulePrompt) {return isStructuredSupplementTask(p);}
 export function requiredPrompt(p:SchedulePrompt) {return /^required[.!]?$/i.test(p.requirement?.trim()??"");}
 const applicationTypes=new Set(["application","early_decision","early_decision_2","early_action","restrictive_early_action"]);
 const roundTypes:Record<string,string>={ed:"early_decision",ed2:"early_decision_2",ea:"early_action",rea:"restrictive_early_action",rd:"application",rolling:"application"};

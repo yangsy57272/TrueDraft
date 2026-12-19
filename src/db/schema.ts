@@ -374,6 +374,7 @@ export const federalProfile = sqliteTable("federal_profile", {
 
 export type SupplementPrompt = {
   wording?: "official" | "summary";
+  sourceUrl?: string;
   order: number;
   prompt: string;
   /** The limit as the college states it, e.g. "100-250 words" or "350 characters". */

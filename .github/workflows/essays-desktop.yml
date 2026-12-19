@@ -39,7 +39,7 @@ jobs:
       - name: Install NSIS
         if: runner.os == 'Windows'
         run: choco install nsis -y --no-progress
-      - run: npm run desktop:build:essays
+      - run: npm run desktop:build
       - name: Install and verify on Windows
         if: runner.os == 'Windows'
         shell: pwsh

@@ -1,6 +1,6 @@
 /** Deployment edition is selected by the desktop payload at launch. */
 export function isEssayEdition() {
-  return process.env.TRUEDRAFT_EDITION === "essays";
+  return process.env.TRUEDRAFT_EDITION !== "planner";
 }
 
 /** Loopback cookies are shared across ports, so the editions need separate session names. */

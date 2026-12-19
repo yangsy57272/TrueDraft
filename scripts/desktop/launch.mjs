@@ -94,7 +94,7 @@ async function startWebApp(settings) {
     PORT: String(port), HOSTNAME: localHost, APP_URL: origin, BETTER_AUTH_URL: origin,
     DATABASE_PATH: database, BETTER_AUTH_SECRET: settings.authSecret, ENCRYPTION_KEYS: settings.encryptionKeys,
     TRUEDRAFT_AI_SETTINGS_PATH: path.join(dataDir, 'ai-connection.enc'), TRUEDRAFT_DESKTOP_EMAIL: settings.email,
-    TRUEDRAFT_DESKTOP: '1', TRUEDRAFT_EDITION: essayEdition ? 'essays' : '', TRUEDRAFT_DESKTOP_TOKEN: randomBytes(32).toString('hex'), TRUEDRAFT_MAILBOX_DIR: mailbox,
+    TRUEDRAFT_DESKTOP: '1', TRUEDRAFT_EDITION: essayEdition ? 'essays' : 'planner', TRUEDRAFT_DESKTOP_TOKEN: randomBytes(32).toString('hex'), TRUEDRAFT_MAILBOX_DIR: mailbox,
     EMAIL_TRANSPORT: 'file', AUTH_RATE_LIMIT: 'on', TRUEDRAFT_DEMO_MODE: '', NEXT_TELEMETRY_DISABLED: '1',
   });
   const migration = spawnSync(process.execPath, [path.join(import.meta.dirname, 'migrate.cjs')], { cwd: import.meta.dirname, windowsHide: true });

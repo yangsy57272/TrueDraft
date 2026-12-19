@@ -1,6 +1,7 @@
 /** Environment for the automated test suite. Uses a dedicated test database. */
 export const TEST_ENV: Record<string, string> = {
   NODE_ENV: "test",
+  TRUEDRAFT_EDITION: "planner",
   DATABASE_PATH: ":memory:",
   APP_URL: "http://localhost:3000",
   BETTER_AUTH_URL: "http://localhost:3000",

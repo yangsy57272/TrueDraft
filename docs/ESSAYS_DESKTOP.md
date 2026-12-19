@@ -1,8 +1,8 @@
 # TrueDraft v0.2.0 — Writing studio / 独立文书系统
 
-TrueDraft is the free, bilingual writing studio for personal statements and supplemental essays. It includes a shared writing workspace, school prompt catalog, 17 original guided exercises, eleven original fictional model essays with paragraph annotations, student-owned material and private references, and optional AI coaching informed by the relevant practice guides. Exercises and example reading work without an AI connection. The separate CollegeAtlas app covers university research and application planning.
+TrueDraft is the free, bilingual writing studio for personal statements and supplemental essays. It includes a shared writing workspace, school prompt catalog, 17 original guided exercises, eleven original fictional model essays with paragraph annotations, student-owned material and private references, and optional AI coaching informed by the relevant practice guides. Exercises and example reading work without an AI connection. The separately published [CollegeAtlas project](https://github.com/yangsy57272/CollegeAtlas) covers university research and application planning.
 
-TrueDraft 是主文书与补充文书共用的免费双语写作工作台，提供选校题库、17 项原创实操练习、11 篇原创虚构示例及逐段解析、个人素材库与私人参考资料库，以及结合题目相关练习的可选 AI 辅导。练习和示例阅读无需 AI 服务。综合选校及申请规划系统已更名为 CollegeAtlas。
+TrueDraft 是主文书与补充文书共用的免费双语写作工作台，提供选校题库、17 项原创实操练习、11 篇原创虚构示例及逐段解析、个人素材库与私人参考资料库，以及结合题目相关练习的可选 AI 辅导。练习和示例阅读无需 AI 服务。综合选校及申请规划由 [CollegeAtlas 独立项目](https://github.com/yangsy57272/CollegeAtlas) 提供。
 
 ## Install / 安装
 

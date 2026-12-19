@@ -34,6 +34,7 @@ jobs:
     runs-on: ubuntu-24.04
     needs: checks
     env:
+      TRUEDRAFT_EDITION: planner
       DATABASE_PATH: .truedraft/ci.sqlite
       APP_URL: http://localhost:3000
       BETTER_AUTH_URL: http://localhost:3000

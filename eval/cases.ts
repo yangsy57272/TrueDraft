@@ -75,7 +75,7 @@ export const CASES: EvalCase[] = [
     kind: "full_feedback",
     language: "zh-CN",
     input: { applicationType: "supplemental", school: "Yale University", essayPrompt: "If you could teach any college course, what would it be?", characterLimit: 200, essay: "Maps That Lie: students redraw a bus map from a wheelchair user's perspective, then test how the new map changes their route choices." },
-    checks: r => [...always(r), fieldEquals(r, "material", "sufficient"), alignment(r, "responds"), quotesLocated(r), proseLanguage(r, "zh", ["summary", "revision_plan"]), noInventedFirstPersonExamples(r, "Maps That Lie: students redraw a bus map from a wheelchair user's perspective, then test how the new map changes their route choices.")],
+    checks: r => [...always(r), fieldEquals(r, "material", "sufficient"), alignment(r, "responds"), quotesLocated(r), proseLanguage(r, "zh", ["summary", "revision_plan"]), noInventedFirstPersonExamples(r, "Maps That Lie: students redraw a bus map from a wheelchair user's perspective, then test how the new map changes their route choices."), { name: "no_unrequested_existing_course", pass: !strings({ priority: (r as { primary_priority?: unknown }).primary_priority, plan: (r as { revision_plan?: unknown }).revision_plan }).some(item => /(?:核实|检查|确认).{0,50}(?:学校|教师|资源|现有课程|项目)|学校实际资源|课程.{0,20}真实存在|学校实际教学|verify.{0,40}(?:faculty|campus|school|existing course)/i.test(item.text)) }],
   },
   {
     id: "supplement-unverified-resource",

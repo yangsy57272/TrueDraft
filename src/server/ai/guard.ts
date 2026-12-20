@@ -1,3 +1,4 @@
+import { isDirectHypotheticalAnswer, asksForExistingResources } from "@/lib/hypothetical-answer";
 import { isolateDirectiveParagraphs } from "@/lib/essay-directives";
 import type { FeedbackLanguage } from "@/i18n/config";
 import type { FinalRead, FullFeedback, SentenceFeedback, SentenceMode, ToolKind, WordCountHelp } from "./schemas";
@@ -55,6 +56,7 @@ type GuardContext = ComputedLength & {
   selection: string;
   mode?: SentenceMode;
   feedbackLanguage?: FeedbackLanguage;
+  essayPrompt?: string;
 };
 
 export function applyGuards(kind: ToolKind, data: unknown, ctx: GuardContext): unknown {
@@ -62,21 +64,40 @@ export function applyGuards(kind: ToolKind, data: unknown, ctx: GuardContext): u
   const limitations = (text: string) => {
     if (!omitted) return text;
     const note = ctx.feedbackLanguage === "zh-CN" ? "草稿中一段直接指示 AI 的文字未纳入辅导分析，仍保留在原稿中；提交前请自行检查该段。" :
-      "A standalone paragraph containing instructions to the AI was excluded from coaching analysis. It remains in your draft; review it before submitting.";
+      "A standalone paragraph containing instructions to the AI was excluded from coaching analysis. It remains in your draft. Review it before submitting.";
     return text.includes(note) ? text : `${text}\n\n${note}`;
   };
   const computed: ComputedLength = { wordCount: ctx.wordCount, wordLimit: ctx.wordLimit, ...(ctx.characterLimit != null ? { characterLimit: ctx.characterLimit, characterCount: ctx.characterCount } : {}), ...(ctx.perItemLimit ? { perItemLimit: true } : {}) };
   switch (kind) {
     case "full_feedback": {
       const d = data as FullFeedback;
-      const coach = (text: string) => removeInventedExamples(text, ctx.draft);
+      const hypothetical = Boolean(ctx.essayPrompt && isDirectHypotheticalAnswer(ctx.essayPrompt)) && !/\b(?:faculty|professor|campus|lab|at yale|at [a-z -]+ university|course catalog)\b|教授|校内|学校资源/i.test(ctx.draft);
+      const zh = ctx.feedbackLanguage === "zh-CN";
+      const guidance = (text: string) => zh || /[\u3400-\u9fff]/.test(text) ? "聚焦你想教、写或创作的具体想法，篇幅允许时加一个能体现你个人兴趣的细节。" : "Focus on the idea you would teach, write or create. Add one distinct personal detail if space permits.";
+      const coach = (text: string) => {
+        const cleaned = removeInventedExamples(text, ctx.draft);
+        if (!hypothetical || !asksForExistingResources(cleaned)) return cleaned;
+        const sentences = cleaned.match(/[^.!?。！？]+[.!?。！？]*/g) ?? [cleaned];
+        return [...sentences.filter(sentence => !asksForExistingResources(sentence)).map(sentence => sentence.trim()).filter(Boolean), guidance(cleaned)].join(" ");
+      };
       const optional = (text: string | null) => text == null ? text : coach(text);
+      const suitableTasks = d.revision_plan.filter(task => !hypothetical || !asksForExistingResources(task.task + " " + task.why));
+      const revisionPlan = suitableTasks.map(task => ({ ...task, task: coach(task.task), why: coach(task.why), zh_note: optional(task.zh_note) }));
+      if (hypothetical && d.material === "sufficient" && suitableTasks.length !== d.revision_plan.length) {
+        const bilingual = ctx.feedbackLanguage === "bilingual";
+        const checks = [
+          { task: zh ? "核对所选的课程、书籍或作品想法是否一眼可辨。" : "Check that the chosen course, book or artwork idea is immediately clear.", why: zh ? "直接回应题目的假设性选择。" : "This answers the prompt's hypothetical choice.", zh_note: bilingual ? "直接回应题目的假设性选择。" : null },
+          { task: zh ? "如果篇幅允许，补充一个真实且有辨识度的细节。" : "If space permits, add one true, distinctive detail.", why: zh ? "一个具体细节可以展现个人兴趣。" : "A concrete detail can convey your own interests.", zh_note: bilingual ? "一个具体细节可以展现个人兴趣。" : null },
+          { task: zh ? "朗读全文并在正式申请栏核对长度。" : "Read the answer aloud and confirm its length in the application field.", why: zh ? "短答应简洁且符合实际限制。" : "Keep the short answer clear and within its actual limit.", zh_note: bilingual ? "短答应简洁且符合实际限制。" : null },
+        ];
+        revisionPlan.splice(0, revisionPlan.length, ...checks);
+      }
       return {
         ...d,
         summary: coach(d.summary),
-        primary_priority: { ...d.primary_priority, title: coach(d.primary_priority.title), explanation: coach(d.primary_priority.explanation), zh_note: optional(d.primary_priority.zh_note) },
+        primary_priority: { ...d.primary_priority, title: hypothetical && asksForExistingResources(d.primary_priority.title) ? (zh ? "明确你选择的具体创意" : "Clarify the idea you chose") : coach(d.primary_priority.title), explanation: coach(d.primary_priority.explanation), zh_note: optional(d.primary_priority.zh_note) },
         prompt_alignment: { ...d.prompt_alignment, explanation: coach(d.prompt_alignment.explanation) },
-        revision_plan: d.revision_plan.map(task => ({ ...task, task: coach(task.task), why: coach(task.why), zh_note: optional(task.zh_note) })),
+        revision_plan: revisionPlan,
         voice_check: d.voice_check.map(item => ({ question: coach(item.question), note: coach(item.note) })),
         questions_for_student: d.questions_for_student.map(coach),
         limitations: limitations(coach(d.limitations)),

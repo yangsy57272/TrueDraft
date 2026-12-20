@@ -75,6 +75,7 @@ async function main() {
         characterCount: input.characterCount,
         perItemLimit: input.perItemLimit,
         feedbackLanguage: c.language,
+        essayPrompt: c.input.essayPrompt,
       });
       rows.push({ id: c.id, description: c.description, checks: c.checks(result), result, ms: Date.now() - started });
     } catch (error) {

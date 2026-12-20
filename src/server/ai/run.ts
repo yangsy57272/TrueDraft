@@ -317,7 +317,10 @@ export async function callModel(opts: {
         // Well-formed but substantively incomplete output (e.g. a missing category) is worth one
         // more attempt; a malformed shape is not.
         if (isSubstanceFailure(parsed.error)) {
-          correction = parsed.error.issues.map(issue => issue.message).join(", ");
+          correction = parsed.error.issues.map(issue => {
+            if (issue.message === "summary_is_draft" || issue.message === "summary_placeholder" || issue.message === "summary_empty") return "summary must be two short sentences of coaching analysis addressed to the student, in the requested feedback language; no first-person essay prose or status label";
+            return issue.message;
+          }).join("; ");
           logger.warn("ai.incomplete_output", { ...opts.logFields, attempt, code: parsed.error.issues.map((i) => i.message).join(",") });
           throw new AiProviderError("incomplete", true);
         }

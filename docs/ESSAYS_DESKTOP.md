@@ -7,11 +7,13 @@ TrueDraft 是主文书与补充文书共用的免费双语写作工作台，提�
 ## What's new / 本次更新
 
 - [Free school prompt library](https://yangsy57272.github.io/TrueDraft/supplements.html) with bilingual search by school, coverage and theme. All public worksheets run in the browser without a login or AI provider.
-- Updated official task summaries for Pitzer, Olin, UBC, Waterloo, HKU, CUHK, HKUST, UConn and applicable Scripps QuestBridge applicants. Corrected or verified requirements for Harvard, Yale, MIT, Miami, UNC, UW Honors and other schools. Unknown and conditional requirements are explicitly identified.
-- A prompt workbench with exact subquestion review, targeted original coaching, flexible paragraph budgets, live character-limit checks, saved encrypted worksheets and other-school-name review. School plans can be filtered or downloaded.
+- The 2026–2027 catalog covers 144 institutions, with 484 recorded writing tasks across 121 schools. New or expanded tasks include Drexel Westphal, Florida State honors, Grinnell, Ohio State Stamps Eminence, Toronto Trinity College and the National University of Singapore. Programme-specific and externally reported entries include source links and scope notes; three schools still require portal verification.
+- Evidence maps for every catalog question with bilingual preparation questions and review checks, plus encrypted worksheet notes, timed writing, paragraph review and per-field length checks. The workbench also supports custom personal-statement prompts.
+- AI coaching focuses on explicit subquestions, proportional feedback for short answers, verifiable campus claims, and avoiding invented first-person examples. See the [AI evaluation notes](https://github.com/yangsy57272/TrueDraft/blob/main/docs/AI_EVALUATION.md) for the fictional test scenarios and results.
 - [免费各校文书题库](https://yangsy57272.github.io/TrueDraft/supplements.html)，可按学校、收录状态及题型检索，在线练习无需注册或 AI。
-- 扩充美加及香港院校的文书任务，并复核多所院校 2026–27 申请季要求。专业特定及待确认的题目均有标记。
-- 新增逐题工作坊、子问题检查、针对性辅导、篇幅预算、实时字符限制、加密提纲及跨校校名检查。选校文书计划可筛选和下载。
+- 2026–27 题库追踪 144 所学校，其中 121 所收录 484 项题目与写作任务。扩充德雷塞尔 Westphal、佛州州立荣誉项目、格林内尔、俄亥俄州立 Stamps Eminence、多伦多大学 Trinity College 和新加坡国立大学等项目题目，外部记录及专业特定题目注明来源和适用范围，3 所仍需在申请系统核实。
+- 每道题目有双语素材地图、核对清单和加密保存的练习笔记，支持限时写作、逐段回查及逐栏字数检查，亦可用于自定义主文书题目。
+- AI 辅导强化子问题、短答篇幅、学校事实出处及个人真实素材的反馈。评测情景与结果见 [AI 评测说明](https://github.com/yangsy57272/TrueDraft/blob/main/docs/AI_EVALUATION.md)。
 
 ## Install / 安装
 

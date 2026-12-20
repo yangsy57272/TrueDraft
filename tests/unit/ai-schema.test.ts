@@ -46,6 +46,9 @@ describe("structured AI output", () => {
 
   it("requires non-empty essentials", () => {
     expect(reasons({ ...validFeedback, summary: "  " })).toContain("summary_empty");
+    expect(reasons({ ...validFeedback, summary: "sufficient" })).toContain("summary_placeholder");
+    const fictionalRewrite = "I unlocked the bike room early in the morning. My neighbor needed help with a loose chain. I looked at the wheel and asked my friend to bring me a wrench. We worked quietly until the bike was ready. I kept the repaired machine beside our door.";
+    expect(reasons({ ...validFeedback, summary: fictionalRewrite })).toContain("summary_is_draft");
     expect(reasons({ ...validFeedback, categories: validFeedback.categories.map((c, i) => (i === 3 ? { ...c, next_step: "" } : c)) })).toContain("category_empty");
     expect(reasons({ ...validFeedback, primary_priority: { title: "", explanation: "x", zh_note: null } })).toContain("priority_empty");
     expect(reasons({ ...validFeedback, strengths: [] })).toContain("strengths_empty");
@@ -124,6 +127,8 @@ describe("structured AI output", () => {
     const draft = "She said, “don't  worry,”\nand left.";
     expect(quoteAppearsIn(draft, 'she said, "don\'t worry," and left')).toBe(true);
     expect(quoteAppearsIn(draft, "an invented sentence")).toBe(false);
+    expect(quoteAppearsIn('Entries say "fixed brakes." Later ones say "loose spoke."', "Entries say 'fixed brakes.' Later ones say 'loose spoke.'")).toBe(true);
+    expect(quoteAppearsIn("He stood near the window, behind the door.", "He stood behind the door.")).toBe(false);
     expect(quoteAppearsIn(draft, "")).toBe(false);
   });
   it("removes invented first-person examples from coaching and retains student quotes", () => {

@@ -55,7 +55,7 @@ export function PromptWorkbench({ essayId, input, sourceUrl, referenceUrl, summa
   }
 
   function download() {
-    const text = [WORKSHEET, input.school ?? "", input.prompt, input.limitText ?? "", plan.details?.[zh ? "zh" : "en"] ?? "", ...plan.outline.flatMap((section, index) => [labelKey(section.label), answers[index]]), ...plan.evidence.flatMap((task, i) => [`${evidence[i].checked ? "[x]" : "[ ]"} ${task.excerpt}`, evidence[i].text])].join("\n\n");
+    const text = [WORKSHEET, input.school ?? "", input.prompt, input.limitText ?? "", sourceUrl ?? "", referenceUrl ? `Current-cycle external report: ${referenceUrl}` : "", plan.details?.[zh ? "zh" : "en"] ?? "", ...plan.outline.flatMap((section, index) => [labelKey(section.label), answers[index]]), ...plan.evidence.flatMap((task, i) => [`${evidence[i].checked ? "[x]" : "[ ]"} ${task.excerpt}`, evidence[i].text])].join("\n\n");
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;

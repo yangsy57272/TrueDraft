@@ -61,8 +61,9 @@ export const LAB_MODULES: LabModule[] = [
 
 const BY_PROMPT: Record<PromptType, string> = { why_major: "why-major", why_school: "why-school", community: "community", challenge: "challenge", activity: "activity", curiosity: "curiosity", identity: "community", additional_info: "context", quick_take: "short", other: "outline" };
 
-export function moduleForEssay(input: { applicationType?: string; prompt: string; wordLimit?: number | null; targetSchool?: string | null }) {
+export function moduleForEssay(input: { applicationType?: string; prompt: string; wordLimit?: number | null; characterLimit?: number | null; targetSchool?: string | null }) {
   const text = input.prompt.toLowerCase();
+  if ((input.characterLimit != null && input.characterLimit <= 350) || (input.wordLimit != null && input.wordLimit <= 35)) return "short";
   if (input.applicationType === "personal_statement") return /ucas|subject preparation|why (?:do you want to study|this subject)/.test(text) ? "subject-statement" : "topic";
   if (/disagree|difference of opinion|divergent view|opposing perspective|dialogue/.test(text)) return "dialogue";
   if (input.applicationType === "why_school") return "why-school";

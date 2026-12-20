@@ -11,7 +11,7 @@ import { ACTIVITY_TYPES, C7_FACTORS, C7_LEVELS, CDS_FIELDS, COURSE_LEVELS, HONOR
  * ghostwritten text; the prompts and guards are further layers, not guarantees.
  */
 
-export const SCHEMA_VERSION = "2026-11-11.1";
+export const SCHEMA_VERSION = "2026-12-21.1";
 
 const text = (max: number) => z.string().transform((s) => (s.length > max ? `${s.slice(0, max - 1)}…` : s));
 const nullableText = (max: number) => z.string().nullable().transform((s) => (s && s.length > max ? `${s.slice(0, max - 1)}…` : s));
@@ -38,6 +38,15 @@ export const REVISION_TASKS_MIN = 3;
 export const REVISION_TASKS_MAX = 5;
 
 const blank = (v: string | null | undefined) => !v || !v.trim();
+
+/** A feedback overview is analysis, not a submission-ready first-person narrative. */
+export function summaryLooksLikeDraft(summary: string) {
+  const firstPerson = summary.match(/\b(?:I|me|my|mine|we|our|us)\b/gi)?.length ?? 0;
+  const addressingStudent = /\b(?:you|your|student|writer|draft|essay|response)\b/i.test(summary);
+  const chineseFirstPerson = (summary.match(/我/g) ?? []).length;
+  return (summary.length >= 200 && firstPerson >= 4 && !addressingStudent) ||
+    (summary.length >= 100 && chineseFirstPerson >= 4 && !/你|学生|作者|文稿|草稿|文书|回答/.test(summary));
+}
 
 export const fullFeedbackSchema = z
   .object({
@@ -78,6 +87,8 @@ export const fullFeedbackSchema = z
   .superRefine((f, ctx) => {
     const issue = (code: string) => ctx.addIssue({ code: "custom", message: code, params: { substance: true } });
     if (blank(f.summary)) issue("summary_empty");
+    else if (/^(?:sufficient|insufficient|summary|充足|不足|总结|概述)[.!。]?$/i.test(f.summary.trim())) issue("summary_placeholder");
+    else if (summaryLooksLikeDraft(f.summary)) issue("summary_is_draft");
     if (blank(f.limitations)) issue("limitations_empty");
     if (f.material === "insufficient") {
       // An honest "not enough to assess yet" result: no invented diagnosis is required.

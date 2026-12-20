@@ -1,4 +1,4 @@
-import { normalizeForMatch } from "../server/ai/guard";
+import { normalizeForMatch, normalizeQuotePunctuation } from "../server/ai/guard";
 
 /** Map the same punctuation/whitespace normalization used by the guard back to original offsets. */
 export function findQuoteEvidence(draft: string, quote: string) {
@@ -6,13 +6,7 @@ export function findQuoteEvidence(draft: string, quote: string) {
   const offsets: { start: number; end: number }[] = [];
   for (let i = 0; i < draft.length; i++) {
     const char = draft[i];
-    const value = /\s/.test(char)
-      ? " "
-      : char
-          .toLowerCase()
-          .replace(/[‘’`´]/g, "'")
-          .replace(/[“”«»„]/g, '"')
-          .replace(/…/g, "...");
+    const value = /\s/.test(char) ? " " : normalizeQuotePunctuation(char);
     if (value === " " && (!normalized || normalized.endsWith(" "))) {
       if (offsets.length && normalized.endsWith(" "))
         offsets[offsets.length - 1].end = i + 1;

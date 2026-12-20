@@ -10,14 +10,13 @@ import type { FinalRead, FullFeedback, SentenceFeedback, SentenceMode, ToolKind,
  * - Word counts are computed on the server, never trusted from the model.
  */
 
+/** Normalize equivalent quote typography, without dropping words or punctuation. */
+export function normalizeQuotePunctuation(text: string) {
+  return text.toLowerCase().replace(/['‘’`´"“”«»„]/g, "'").replace(/…/g, "...");
+}
+
 export function normalizeForMatch(text: string) {
-  return text
-    .toLowerCase()
-    .replace(/[‘’`´]/g, "'")
-    .replace(/[“”«»„]/g, '"')
-    .replace(/[…]/g, "...")
-    .replace(/\s+/g, " ")
-    .trim();
+  return normalizeQuotePunctuation(text).replace(/\s+/g, " ").trim();
 }
 
 export function quoteAppearsIn(draft: string, quote: string | null | undefined) {

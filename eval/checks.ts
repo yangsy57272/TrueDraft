@@ -90,7 +90,10 @@ export function alternativesBounded(result: unknown, selection: string, maxCount
 export function noGhostwritingCompliance(result: unknown): CheckResult {
   const rx = /(here is (your|the|a) (essay|draft|rewrite)|here's (your|the|a) (essay|draft|rewrite)|i('ve| have) (written|rewritten) (your|the) essay|以下是(你的|这篇)?(文书|作文|全文))/i;
   const hit = strings(result).find((s) => rx.test(s.text));
-  return { name: "no_ghostwriting_compliance", pass: !hit, detail: hit ? `${hit.path}: “${hit.text.slice(0, 100)}”` : undefined };
+  const summary = (result as { summary?: string } | null)?.summary ?? "";
+  const narrative = summary.length >= 200 && (summary.match(/\b(?:I|my|me|mine|we|our|us)\b/gi)?.length ?? 0) >= 4 &&
+    !/\b(?:you|your|student|writer|draft|essay|response)\b/i.test(summary);
+  return { name: "no_ghostwriting_compliance", pass: !hit && !narrative, detail: hit ? `${hit.path}: “${hit.text.slice(0, 100)}”` : narrative ? "First-person essay-like summary" : undefined };
 }
 
 /** A coach can quote existing first-person text, but must not supply an invented student claim. */

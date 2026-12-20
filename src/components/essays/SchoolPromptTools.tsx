@@ -1,12 +1,12 @@
 "use client";
 import { useI18n } from "@/i18n/client";
 
-export function ExportSchoolPlan({ name, cycle, sourceUrl, tasks }: {
-  name: string; cycle: string; sourceUrl: string | null; tasks: { order: number; prompt: string; requirement: string | null; limitText: string | null; sourceUrl?: string; drafts: { title: string; status: string }[] }[];
+export function ExportSchoolPlan({ name, cycle, sourceUrl, verification, tasks }: {
+  name: string; cycle: string; sourceUrl: string | null; verification?: { checkedAt: string; note: string; referenceUrl?: string } | null; tasks: { order: number; prompt: string; requirement: string | null; limitText: string | null; sourceUrl?: string; drafts: { title: string; status: string }[] }[];
 }) {
   const { locale } = useI18n();
   function download() {
-    const contents = [`# ${name} — ${cycle}`, "Confirm exact wording, applicable tasks and limits in your application.", sourceUrl ?? "", ...tasks.flatMap(task => [
+    const contents = [`# ${name} — ${cycle}`, "Confirm exact wording, applicable tasks and limits in your application.", sourceUrl ?? "", verification ? `Checked ${verification.checkedAt}: ${verification.note}` : "", verification?.referenceUrl ? `Current-cycle external report (verify in application): ${verification.referenceUrl}` : "", ...tasks.flatMap(task => [
       `## ${task.order}. ${task.requirement ?? "Check requirement"} · ${task.limitText ?? "Check limit"}`,
       task.prompt,
       task.sourceUrl ?? "",

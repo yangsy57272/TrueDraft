@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 import { noHorizontalOverflow, signIn } from "./helpers";
 
 test("unregistered student searches a school, uses its prompt worksheet and downloads it @mobile", async ({ page }) => {
@@ -63,6 +64,11 @@ test("public records expose reported sources and check separate short-answer fie
   await page.goto("/supplement-library");
   await page.getByRole("searchbox", { name: "Search schools" }).fill("Hamilton College");
   await expect(page.getByRole("link", { name: /Current-cycle external report/ })).toHaveAttribute("href", /ivycoach/);
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download my worksheet" }).click();
+  const file = await (await download).path();
+  expect(await readFile(file, "utf8")).toContain("Current-cycle external report: https://www.ivycoach.com/");
+
   await page.getByRole("searchbox", { name: "Search schools" }).fill("University of Southern California");
   await page.getByLabel("Choose a prompt").selectOption("4");
   await page.getByLabel("Try a draft").fill("a".repeat(26) + "\nbrief\ncurious");

@@ -50,13 +50,13 @@ export function SupplementExplorer({ schools, cycle, initialLanguage = "en", web
       <section className="supp-panel" aria-label={say("Selected school", "已选学校")}><h2>{name(school)}</h2>{zh && school.nameZh ? <p className="supp-muted">{school.directoryName}</p> : null}<p className="supp-muted">{statusCopy[school.status][zh ? 1 : 0]}{school.verification ? ` · ${say("Checked", "核查日期")} ${school.verification.checkedAt}` : ""}</p>
         {school.verification?.note ? <p className="supp-muted" lang="en">{school.verification.note}</p> : <p className="supp-muted">{say("Compiled reference — confirm wording on the official site.", "汇编参考，请在官方页面核实原文。")}</p>}
         <p>{school.sourceUrl ? <a href={school.sourceUrl} target="_blank" rel="noopener noreferrer">{say("Official source", "官方来源")} ↗</a> : null}{school.verification?.referenceUrl ? <> · <a href={school.verification.referenceUrl} target="_blank" rel="noopener noreferrer">{say("Current-cycle external report (verify in application)", "本季外部题目记录（请在申请系统核对）")} ↗</a></> : null}{school.guideUrl ? <> · <a href={school.guideUrl} target="_blank" rel="noopener noreferrer">{say("External guide", "外部辅导指南")} ↗</a></> : null}</p>
-        {prompts.length && current ? <><label>{say("Choose a prompt", "选择题目")}<select value={current.order} onChange={e => setOrder(Number(e.target.value))}>{prompts.map(p => <option key={p.order} value={p.order}>#{p.order} · {p.prompt.slice(0, 85)}{p.prompt.length > 85 ? "…" : ""}</option>)}</select></label><PublicWorksheet key={`${keyOf(school)}:${current.order}`} prompt={current} school={school.directoryName} language={language} /></> : <p>{say("Check the official application for current or programme-specific writing requirements.", "请通过官方申请系统核实当前及特定专业的文书要求。")}</p>}
+        {prompts.length && current ? <><label>{say("Choose a prompt", "选择题目")}<select value={current.order} onChange={e => setOrder(Number(e.target.value))}>{prompts.map(p => <option key={p.order} value={p.order}>#{p.order} · {p.prompt.slice(0, 85)}{p.prompt.length > 85 ? "…" : ""}</option>)}</select></label><PublicWorksheet key={`${keyOf(school)}:${current.order}`} prompt={current} school={school.directoryName} language={language} sourceUrl={current.sourceUrl ?? school.sourceUrl} referenceUrl={school.verification?.referenceUrl} /></> : <p>{say("Check the official application for current or programme-specific writing requirements.", "请通过官方申请系统核实当前及特定专业的文书要求。")}</p>}
       </section>
     </div> : <p className="supp-panel" role="status">{say("No schools match these filters.", "没有符合筛选条件的学校。")}</p>}
   </div>;
 }
 
-function PublicWorksheet({ prompt, school, language }: { prompt: PublicSchool["prompts"][number]; school: string; language: "en" | "zh" }) {
+function PublicWorksheet({ prompt, school, language, sourceUrl, referenceUrl }: { prompt: PublicSchool["prompts"][number]; school: string; language: "en" | "zh"; sourceUrl?: string | null; referenceUrl?: string }) {
   const zh = language === "zh";
   const say = (en: string, cn: string) => zh ? cn : en;
   const plan = buildCoachingPlan({ ...prompt, school });
@@ -66,7 +66,7 @@ function PublicWorksheet({ prompt, school, language }: { prompt: PublicSchool["p
   const [evidence, setEvidence] = useState<EvidenceAnswer[]>(() => plan.evidence.map(() => ({ text: "", checked: false })));
   const measured = measureDraft(draft, prompt);
   function download() {
-    const contents = [school, prompt.prompt, prompt.requirement ?? "", prompt.limitText ?? "", ...plan.outline.flatMap((part, i) => [part.label[language], notes[i]]), ...plan.evidence.flatMap((task, i) => [`${evidence[i].checked ? "[x]" : "[ ]"} ${task.excerpt}`, evidence[i].text]), draft].join("\n\n");
+    const contents = [school, prompt.prompt, prompt.requirement ?? "", prompt.limitText ?? "", sourceUrl ?? "", referenceUrl ? `Current-cycle external report: ${referenceUrl}` : "", ...plan.outline.flatMap((part, i) => [part.label[language], notes[i]]), ...plan.evidence.flatMap((task, i) => [`${evidence[i].checked ? "[x]" : "[ ]"} ${task.excerpt}`, evidence[i].text]), draft].join("\n\n");
     const url = URL.createObjectURL(new Blob([contents], { type: "text/plain;charset=utf-8" }));
     const element = document.createElement("a");element.href = url;element.download = "truedraft-supplement-workbook.txt";element.click();setTimeout(() => URL.revokeObjectURL(url), 1000);
   }

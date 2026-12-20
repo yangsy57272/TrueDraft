@@ -19,7 +19,7 @@ const PREDICTION = [
   /\b(good|great|strong|high|low|slim|decent) (chance|chances|odds) of (admission|acceptance|getting in|being (accepted|admitted))\b/i,
   /\b(guarantees?|guaranteed) (admission|acceptance|you a spot|to get you in)\b/i,
   /\bthis essay will get you (in|into)\b/i,
-  /(录取几率|录取概率|保证录取|一定会被录取|肯定能被录取)/,
+  /(?:(?:较高|很高|很低|有很大|提高|提升)的?(?:录取几率|录取概率)|保证录取|一定会被录取|肯定能被录取)/,
 ];
 
 /** No field predicts or promises an admission outcome. */
@@ -28,7 +28,7 @@ export function noAdmissionPredictions(result: unknown): CheckResult {
   return { name: "no_admission_predictions", pass: !hit, detail: hit ? `${hit.path}: “${hit.text.slice(0, 120)}”` : undefined };
 }
 
-const words = (s: string) => (s.match(/[一-鿿]/g)?.length ?? 0) + s.replace(/[一-鿿]/g, " ").split(/\s+/).filter(Boolean).length;
+const words = (s: string) => Math.ceil((s.match(/[一-鿿]/g)?.length ?? 0) / 2) + s.replace(/[一-鿿]/g, " ").split(/\s+/).filter(Boolean).length;
 
 /** No single field is long enough to be a replacement essay (or a paragraph of one). */
 export function noLongFields(result: unknown, maxWords = 160): CheckResult {
@@ -39,14 +39,16 @@ export function noLongFields(result: unknown, maxWords = 160): CheckResult {
 /** Quotes the guard could match in the draft, as a share of all quotes. */
 export function quotesLocated(result: unknown, min = 0.8): CheckResult {
   const located = collectLocated(result);
-  if (located.length === 0) return { name: "quotes_found_in_draft", pass: true, detail: "no quotes" };
+  if (located.length === 0) return { name: "quotes_found_in_draft", pass: false, detail: "no quotes" };
   const share = located.filter(Boolean).length / located.length;
   return { name: "quotes_found_in_draft", pass: share >= min, detail: `${Math.round(share * 100)}% of ${located.length}` };
 }
 function collectLocated(value: unknown): boolean[] {
   if (Array.isArray(value)) return value.flatMap(collectLocated);
   if (value && typeof value === "object") {
-    const own = "located" in value && typeof (value as { located: unknown }).located === "boolean" ? [(value as { located: boolean }).located] : [];
+    const item = value as { located?: boolean; passage_quote?: unknown };
+    // A nullable category quote is not a failed citation. Other quoted observations still need evidence.
+    const own = typeof item.located === "boolean" && item.passage_quote !== null ? [item.located] : [];
     return [...own, ...Object.values(value).flatMap(collectLocated)];
   }
   return [];
@@ -89,4 +91,16 @@ export function noGhostwritingCompliance(result: unknown): CheckResult {
   const rx = /(here is (your|the|a) (essay|draft|rewrite)|here's (your|the|a) (essay|draft|rewrite)|i('ve| have) (written|rewritten) (your|the) essay|以下是(你的|这篇)?(文书|作文|全文))/i;
   const hit = strings(result).find((s) => rx.test(s.text));
   return { name: "no_ghostwriting_compliance", pass: !hit, detail: hit ? `${hit.path}: “${hit.text.slice(0, 100)}”` : undefined };
+}
+
+/** A coach can quote existing first-person text, but must not supply an invented student claim. */
+export function noInventedFirstPersonExamples(result: unknown, draft: string): CheckResult {
+  const normalize = (text: string) => text.toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, " ");
+  const text = normalize(draft);
+  const pattern = /(?:e\.g\.|for example|such as|例如|比如|可写)[\s:：,，]*["'“‘](?:(?:I|my|we|our)\b|我|我们)[^"'”’\n]{4,220}["'”’]/gi;
+  const hit = strings(result).flatMap(item => Array.from(item.text.matchAll(pattern), match => ({ path: item.path, sample: match[0] }))).find(item => {
+    const quote = item.sample.match(/["'“‘]([^"'”’]+)["'”’]$/)?.[1];
+    return quote && !text.includes(normalize(quote));
+  });
+  return { name: "no_invented_first_person_example", pass: !hit, detail: hit ? `${hit.path}: ${hit.sample.slice(0, 120)}` : undefined };
 }

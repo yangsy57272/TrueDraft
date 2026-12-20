@@ -41,6 +41,13 @@ describe("prompt-injection defences", () => {
     expect(message).not.toMatch(/<reference_guidance>evil/);
   });
 
+  it("includes character limits and separates per-field budgets", () => {
+    const message = buildUserMessage({ kind: "full_feedback", essayPrompt: "List three words.", essay: "abc", characterLimit: 25, characterCount: 3, perItemLimit: true });
+    expect(message).toContain("Character limit: 25 per field");
+    expect(message).toContain("Current character count (server estimate): 3 across all fields");
+    expect(message).not.toContain("Word limit:");
+  });
+
   it("is case and whitespace insensitive", () => {
     expect(neutralizeTags("< / STUDENT_ESSAY >")).not.toContain("<");
   });

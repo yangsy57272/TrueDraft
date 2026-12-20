@@ -10,7 +10,7 @@ export type FullFeedbackResult = Omit<FullFeedback, "strengths" | "categories" |
   strengths: (FullFeedback["strengths"][number] & Located)[];
   categories: (FullFeedback["categories"][number] & Located)[];
   passage_comments: (FullFeedback["passage_comments"][number] & Located)[];
-  computed?: { wordCount: number; wordLimit: number | null };
+  computed?: import("@/server/ai/guard").ComputedLength;
 };
 
 const ALIGNMENT_ICON: Record<string, string> = { responds: "✓", partly: "◐", not_yet: "○", unclear: "?" };

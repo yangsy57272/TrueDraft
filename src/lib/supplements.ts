@@ -30,9 +30,10 @@ export const supplementFileSchema = z.object({
         verification: z.object({
           checkedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
           note: z.string().max(2000),
-          result: z.enum(["public_page", "search_evidence", "unavailable"]).optional(),
+          result: z.enum(["public_page", "search_evidence", "reported", "unavailable"]).optional(),
           httpStatus: z.number().int().optional(),
-        }).optional(),
+          referenceUrl: z.url().startsWith("https://").optional(),
+        }).refine(v => v.result !== "reported" || Boolean(v.referenceUrl), { message: "An external report needs a source link" }).optional(),
         directoryName: z.string(),
         sheetName: z.string(),
         status: z.enum(SUPPLEMENT_STATUSES),

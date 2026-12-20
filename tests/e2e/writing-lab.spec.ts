@@ -34,6 +34,8 @@ test("student saves a story exercise, attaches material to an essay, imports and
   await expect(page.getByRole("checkbox",{name:/Allow relevant excerpts/})).not.toBeChecked();
   await page.goto(essayUrl);await expect(page.getByRole("link",{name:"Practice for this prompt"})).toBeVisible();
   await expect(page.getByText(/Characters \(with spaces\)/)).toBeVisible();
+  await page.getByText("Prompt workshop · offline", { exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Evidence map" })).toBeVisible();
 });
 
 test("public exercises are usable on a phone @mobile",async({page})=>{

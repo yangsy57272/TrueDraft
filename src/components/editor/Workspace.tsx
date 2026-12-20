@@ -40,7 +40,7 @@ type Props = {
   listOptions?: { id: string; name: string; schoolName?: string }[];
   startCoaching?: boolean;
   practiceModule?: string;
-  supplement?: { prompt: SupplementPrompt; sourceUrl: string | null } | null;
+  supplement?: { prompt: SupplementPrompt; sourceUrl: string | null; verification?: { referenceUrl?: string } | null } | null;
 };
 
 export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, listOptions = [], startCoaching = false, practiceModule, supplement }: Props) {
@@ -450,7 +450,7 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
             <p id={`${uid}-prompt-body`} hidden={!showPrompt} className="mt-2 whitespace-pre-wrap">{essay.promptText}</p>
           </section>
 
-          {essay.applicationType === "supplemental" || essay.applicationType === "why_school" ? <PromptWorkbench key={`${essay.id}:${essay.promptText}`} essayId={essay.id} input={{ ...activeLimit, prompt: essay.promptText, school: essay.targetSchool, requirement: supplement?.prompt.requirement }} sourceUrl={supplement?.sourceUrl} summary={supplement?.prompt.wording === "summary"} draft={draft} otherSchools={listOptions.filter(o => essay.listEntryId ? o.id !== essay.listEntryId : o.schoolName !== essay.targetSchool).map(o => o.schoolName ?? o.name)} notes={notes} open={startCoaching} /> : null}
+          {essay.promptText.trim() ? <PromptWorkbench key={`${essay.id}:${essay.promptText}`} essayId={essay.id} input={{ ...activeLimit, prompt: essay.promptText, school: essay.targetSchool, requirement: supplement?.prompt.requirement }} sourceUrl={supplement?.sourceUrl} referenceUrl={supplement?.verification?.referenceUrl} summary={supplement?.prompt.wording === "summary"} draft={draft} otherSchools={listOptions.filter(o => essay.listEntryId ? o.id !== essay.listEntryId : o.schoolName !== essay.targetSchool).map(o => o.schoolName ?? o.name)} notes={notes} open={startCoaching} /> : null}
 
           {saveStatus.state === "conflict" ? (
             <div className="notice notice-warn mt-4" role="alert">

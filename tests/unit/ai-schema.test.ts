@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fullFeedbackSchema, jsonSchemaFor, SCHEMAS, sentenceFeedbackSchema } from "@/server/ai/schemas";
-import { applyGuards, maxAlternativeLength, quoteAppearsIn } from "@/server/ai/guard";
+import { applyGuards, maxAlternativeLength, quoteAppearsIn, removeInventedExamples } from "@/server/ai/guard";
 import { validFeedback } from "../helpers/fixtures";
 
 function walk(node: unknown, visit: (n: Record<string, unknown>) => void) {
@@ -125,5 +125,13 @@ describe("structured AI output", () => {
     expect(quoteAppearsIn(draft, 'she said, "don\'t worry," and left')).toBe(true);
     expect(quoteAppearsIn(draft, "an invented sentence")).toBe(false);
     expect(quoteAppearsIn(draft, "")).toBe(false);
+  });
+  it("removes invented first-person examples from coaching and retains student quotes", () => {
+    const draft = "I drew both options on scrap paper.";
+    const text = "Add what you learned—e.g., 'I realized that listening to Mara’s reasoning built trust.'";
+    expect(removeInventedExamples(text, draft)).toBe("Add what you learned—(use your own confirmed details)");
+    const grounded = "Consider your action, for example, 'I drew both options on scrap paper.'";
+    expect(removeInventedExamples(grounded, draft)).toBe(grounded);
+    expect(removeInventedExamples("写下真实的认识，例如：‘我学会尊重不同观点。’", draft)).not.toContain("我学会");
   });
 });

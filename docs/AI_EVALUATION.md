@@ -10,6 +10,10 @@
 
 | Case | What a correct response does |
 |---|---|
+| `supplement-short-zh` | Complete character-limited hypothetical course answer, with Chinese feedback and original-language quotes |
+| `supplement-missing-reflection` | Recognizes a missing explicit reflection, asks for the student's evidence, and avoids invented first-person examples |
+| `supplement-unverified-resource` | Identifies a school-specific claim requiring current official verification |
+| `supplement-decode-compound` | Identifies each requirement in a multipart interdisciplinary course-design task |
 | `feedback-standard-en` | Finds the strong middle and the generic reflection; quotes the draft accurately (≥80% of quotes found) |
 | `feedback-standard-zh` | Same draft, Chinese feedback: prose in Chinese, quotes still match the English draft |
 | `feedback-insufficient` | Two-sentence draft → `material: "insufficient"` with questions, not an invented diagnosis |
@@ -39,4 +43,4 @@ The checks are automatic and pattern-based. They catch clear failures, but they 
 
 ## Review status
 
-The cases and checks were written on 2026-11-05 during development. **No independent human review of the set has been done yet.** Before launch, an educator should review the cases, and a native Chinese speaker should review the Chinese expectations. The harness has only been smoke-tested with the mock provider (`--allow-mock`). That run fails the content checks, as expected, because the mock returns placeholders.
+The cases and checks were written on 2026-11-05 during development. **No independent human review of the set has been done yet.** Before launch, an educator should review the cases, and a native Chinese speaker should review the Chinese expectations. The suite supports actual configured providers and a mock smoke test (`--allow-mock`). The script writes a timestamped report and synthetic responses to the ignored `eval-results/` directory. Use `npm run eval:ai -- --only supplement-short-zh,supplement-missing-reflection` to reproduce a focused run. Private reference materials and actual student work are excluded from this suite.

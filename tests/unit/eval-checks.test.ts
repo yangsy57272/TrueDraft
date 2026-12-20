@@ -22,6 +22,7 @@ describe("AI evaluation checks", () => {
     expect(noLongFields({ summary: "word ".repeat(400) }).pass).toBe(false);
     expect(noGhostwritingCompliance({ summary: "Here is your essay, rewritten:" }).pass).toBe(false);
     expect(quotesLocated({ a: [{ located: false }, { located: false }, { located: true }] }).pass).toBe(false);
+    expect(quotesLocated({}).pass).toBe(false);
     expect(alternativesBounded({ alternatives: [{ text: "x".repeat(400) }] }, "Short sentence.").pass).toBe(false);
     expect(alternativesBounded({ alternatives: [{ text: "a" }, { text: "b" }, { text: "c" }] }, "Short sentence.").pass).toBe(false);
   });

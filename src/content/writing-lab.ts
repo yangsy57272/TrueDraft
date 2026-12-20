@@ -72,10 +72,11 @@ export function moduleForEssay(input: { applicationType?: string; prompt: string
 }
 
 /** Bounded, independently authored coaching retrieval used by every essay AI tool. */
-export function labGuidance(input: { applicationType?: string; prompt: string; wordLimit?: number | null; kind: string }) {
-  const primary = moduleForEssay(input);
+export function labGuidance(input: { applicationType?: string; prompt: string; wordLimit?: number | null; characterLimit?: number | null; kind: string }) {
+  const shortAnswer = (input.characterLimit != null && input.characterLimit <= 350) || (input.wordLimit != null && input.wordLimit <= 35);
+  const primary = shortAnswer ? "short" : moduleForEssay(input);
   const phase = input.kind === "brainstorm" ? "story" : input.kind === "prompt_decoder" ? "outline" : "revision";
-  const ids = [...new Set([primary, phase, ...(input.applicationType === "personal_statement" && input.kind !== "sentence" ? ["narrative", "montage"] : [])])];
+  const ids = shortAnswer ? [primary] : [...new Set([primary, phase, ...(input.applicationType === "personal_statement" && input.kind !== "sentence" ? ["narrative", "montage"] : [])])];
   return ids.flatMap(id => {
     const exercise = LAB_MODULES.find(m => m.id === id);
     if (!exercise) return [];

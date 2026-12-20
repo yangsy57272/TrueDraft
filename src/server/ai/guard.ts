@@ -27,28 +27,51 @@ export function quoteAppearsIn(draft: string, quote: string | null | undefined) 
   return normalizeForMatch(draft).includes(q);
 }
 
+/**
+ * Remove a model's quoted first-person example when it invents material for a student's answer.
+ * Short excerpts that really appear in the draft stay intact. This handles a common failure in
+ * developmental feedback; wording alternatives belong in the separate selected-passage tool.
+ */
+export function removeInventedExamples(text: string, draft: string) {
+  const pattern = /(?:\b(?:e\.g\.|for example|such as)\s*[:,]?\s*|(?:例如|比如|可写)[：:，,\s]*)(?:["“]((?:(?:I|my|we|our)\b|我|我们)[^"”\n]{3,500})["”]|['‘]((?:(?:I|my|we|our)\b|我|我们)[^\n]{3,500}?)['’](?=$|[\s.,;:!?！？，。)）]))/gi;
+  return text.replace(pattern, (match, doubleQuoted: string | undefined, singleQuoted: string | undefined) => {
+    if (quoteAppearsIn(draft, doubleQuoted ?? singleQuoted)) return match;
+    return /[\u3400-\u9fff]/.test(text) ? "（请用你自己的真实素材表达）" : "(use your own confirmed details)";
+  });
+}
+
 export function maxAlternativeLength(selection: string) {
   return Math.max(160, Math.round(selection.length * 2) + 60);
 }
 
-type GuardContext = {
+export type ComputedLength = { wordCount: number; wordLimit: number | null; characterCount?: number; characterLimit?: number | null; perItemLimit?: boolean };
+
+type GuardContext = ComputedLength & {
   draft: string;
   selection: string;
   mode?: SentenceMode;
-  wordCount: number;
-  wordLimit: number | null;
 };
 
 export function applyGuards(kind: ToolKind, data: unknown, ctx: GuardContext): unknown {
+  const computed: ComputedLength = { wordCount: ctx.wordCount, wordLimit: ctx.wordLimit, ...(ctx.characterLimit != null ? { characterLimit: ctx.characterLimit, characterCount: ctx.characterCount } : {}), ...(ctx.perItemLimit ? { perItemLimit: true } : {}) };
   switch (kind) {
     case "full_feedback": {
       const d = data as FullFeedback;
+      const coach = (text: string) => removeInventedExamples(text, ctx.draft);
+      const optional = (text: string | null) => text == null ? text : coach(text);
       return {
         ...d,
-        strengths: d.strengths.map((s) => ({ ...s, located: quoteAppearsIn(ctx.draft, s.evidence_quote) })),
-        categories: d.categories.map((c) => ({ ...c, located: quoteAppearsIn(ctx.draft, c.passage_quote) })),
-        passage_comments: d.passage_comments.map((c) => ({ ...c, located: quoteAppearsIn(ctx.draft, c.quote) })),
-        computed: { wordCount: ctx.wordCount, wordLimit: ctx.wordLimit },
+        summary: coach(d.summary),
+        primary_priority: { ...d.primary_priority, title: coach(d.primary_priority.title), explanation: coach(d.primary_priority.explanation), zh_note: optional(d.primary_priority.zh_note) },
+        prompt_alignment: { ...d.prompt_alignment, explanation: coach(d.prompt_alignment.explanation) },
+        revision_plan: d.revision_plan.map(task => ({ ...task, task: coach(task.task), why: coach(task.why), zh_note: optional(task.zh_note) })),
+        voice_check: d.voice_check.map(item => ({ question: coach(item.question), note: coach(item.note) })),
+        questions_for_student: d.questions_for_student.map(coach),
+        limitations: coach(d.limitations),
+        strengths: d.strengths.map((s) => ({ ...s, point: coach(s.point), located: quoteAppearsIn(ctx.draft, s.evidence_quote) })),
+        categories: d.categories.map((c) => ({ ...c, explanation: coach(c.explanation), next_step: coach(c.next_step), zh_note: optional(c.zh_note), located: quoteAppearsIn(ctx.draft, c.passage_quote) })),
+        passage_comments: d.passage_comments.map((c) => ({ ...c, observation: coach(c.observation), why_it_matters: coach(c.why_it_matters), revision_question: coach(c.revision_question), zh_note: optional(c.zh_note), located: quoteAppearsIn(ctx.draft, c.quote) })),
+        computed,
       };
     }
     case "sentence": {
@@ -72,7 +95,7 @@ export function applyGuards(kind: ToolKind, data: unknown, ctx: GuardContext): u
         redundant_modifiers: mark(d.redundant_modifiers),
         condensable_passages: mark(d.condensable_passages),
         preserve: mark(d.preserve),
-        computed: { wordCount: ctx.wordCount, wordLimit: ctx.wordLimit },
+        computed,
       };
     }
     case "final_read": {
@@ -82,7 +105,7 @@ export function applyGuards(kind: ToolKind, data: unknown, ctx: GuardContext): u
         ...d,
         clarity_issues: mark(d.clarity_issues),
         grammar_issues: mark(d.grammar_issues),
-        computed: { wordCount: ctx.wordCount, wordLimit: ctx.wordLimit },
+        computed,
       };
     }
     default:

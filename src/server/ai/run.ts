@@ -3,7 +3,7 @@ import { WHY_SCHOOL_GUIDANCE } from "@/lib/school-research";
 import "server-only";
 import { getPrivacyFacts, getPolicyVersion, limits } from "@/config/deployment";
 import type { FeedbackLanguage } from "@/i18n/config";
-import { countWords } from "@/lib/wordcount";
+import { countCharacters, countWords } from "@/lib/wordcount";
 import { INITIAL_AI_PROGRESS, type AiProgress } from "@/lib/ai-progress";
 import type { AppUser } from "../session";
 import { ApiError } from "../errors";
@@ -16,7 +16,7 @@ import { assertOwnedEssay, getEssay, latestVersionMatching, saveVersion } from "
 import { completeRun, createPendingRun, failRun } from "../services/feedback";
 import { privateReferencePassages } from "../services/writing-material";
 import { findEssaySupplement } from "../services/supplements";
-import { coachingGuidance, customWritingLimit } from "@/lib/supplement-coaching";
+import { coachingGuidance, customWritingLimit, measureDraft } from "@/lib/supplement-coaching";
 import { labGuidance } from "@/content/writing-lab";
 import { getRetrievalGuidance } from "../services/resources";
 import { buildSystemPrompt, buildUserMessage, PROMPT_VERSION, type PromptInput } from "./prompts";
@@ -150,13 +150,20 @@ export async function prepareAiRun(user: AppUser, essayId: string, kind: EssayTo
     final_read: ["craft", "language"],
     brainstorm: ["process", "reflection"],
   };
-  promptInput.guidance = [...labGuidance({ applicationType: essay.applicationType, prompt: essay.promptText, wordLimit: essay.wordLimit, kind }), ...await getRetrievalGuidance({ email: user.email }, guidanceCategories[kind], 3000)];
+  const supplementGuidance: NonNullable<PromptInput["guidance"]> = [];
   if (essay.applicationType === "supplemental" || essay.applicationType === "why_school") {
     const catalog = await findEssaySupplement(user.id, essay);
     const recordedLimit = catalog?.prompt;
-    const writingLimit = essay.wordLimit ? customWritingLimit(essay.promptText, essay.wordLimit) : recordedLimit ?? customWritingLimit(essay.promptText, null);
-    promptInput.guidance.unshift({ title: "Supplement prompt coaching plan", source: "TrueDraft original guidance", text: coachingGuidance({ ...writingLimit, prompt: essay.promptText, school: essay.targetSchool }) });
+    const writingLimit = essay.wordLimit && (recordedLimit?.unit !== "words" || recordedLimit.limit !== essay.wordLimit) ? customWritingLimit(essay.promptText, essay.wordLimit) : recordedLimit ?? customWritingLimit(essay.promptText, null);
+    promptInput.perItemLimit = measureDraft(draft, writingLimit).perItem;
+    if (writingLimit.unit === "characters") {
+      promptInput.characterLimit = writingLimit.limit;
+      if (needsDraft) promptInput.characterCount = countCharacters(draft);
+    }
+    supplementGuidance.push({ title: "Supplement prompt coaching plan", source: "TrueDraft original guidance", text: coachingGuidance({ ...writingLimit, prompt: essay.promptText, school: essay.targetSchool }) });
   }
+  const shortAnswer = (promptInput.characterLimit != null && promptInput.characterLimit <= 350) || (essay.wordLimit != null && essay.wordLimit <= 35);
+  promptInput.guidance = [...supplementGuidance, ...labGuidance({ applicationType: essay.applicationType, prompt: essay.promptText, wordLimit: essay.wordLimit, characterLimit: promptInput.characterLimit, kind }), ...(shortAnswer ? [] : await getRetrievalGuidance({ email: user.email }, guidanceCategories[kind], 3000))];
   promptInput.privateReferences = (await privateReferencePassages(user.id, `${essay.promptText} ${essay.applicationType} ${kind}`)).map(redact);
   const researchId = essay.context?.match(/\[TrueDraft research:([a-zA-Z0-9-]{1,100})\]/)?.[1];
   if (researchId) {
@@ -262,6 +269,7 @@ export async function callModel(opts: {
   const settings = aiSettings();
   const markers = STAGE_MARKERS[opts.kind];
   let lastError: unknown = null;
+  let correction = "";
   let usage: TokenUsage | null = null;
   const addUsage = (u: TokenUsage | null | undefined) => {
     if (!u) return;
@@ -284,7 +292,7 @@ export async function callModel(opts: {
     try {
       const response = await provider.generate({
         system: opts.system,
-        user: opts.userMessage,
+        user: correction ? `${opts.userMessage}\n\nThe preceding response failed validation. Return a complete new result and satisfy the following checks: ${correction}.` : opts.userMessage,
         schemaName: opts.kind,
         jsonSchema: jsonSchemaFor(opts.kind),
         maxOutputTokens: settings.maxOutputTokens,
@@ -309,6 +317,7 @@ export async function callModel(opts: {
         // Well-formed but substantively incomplete output (e.g. a missing category) is worth one
         // more attempt; a malformed shape is not.
         if (isSubstanceFailure(parsed.error)) {
+          correction = parsed.error.issues.map(issue => issue.message).join(", ");
           logger.warn("ai.incomplete_output", { ...opts.logFields, attempt, code: parsed.error.issues.map((i) => i.message).join(",") });
           throw new AiProviderError("incomplete", true);
         }
@@ -400,6 +409,9 @@ export async function executeAiRun(prepared: Prepared, onProgress: (progress: Ai
       mode: prepared.promptInput.sentenceMode,
       wordCount: prepared.wordCount,
       wordLimit: prepared.wordLimit,
+      characterLimit: prepared.promptInput.characterLimit,
+      characterCount: prepared.promptInput.characterCount,
+      perItemLimit: prepared.promptInput.perItemLimit,
     });
     await completeRun(run.id, EPHEMERAL_KINDS.has(prepared.kind) ? null : result, response.model, response.providerRef, response.usage, costMicroUsd(response.usage, limitSettings));
     logger.info("ai.run_completed", { ...logFields, model: response.model, durationMs: Date.now() - started, attempt: response.attempt, redactions: prepared.redactionCount });

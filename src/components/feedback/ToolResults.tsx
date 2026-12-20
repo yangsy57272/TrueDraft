@@ -105,13 +105,23 @@ export function SentenceView({ data }: { data: SentenceResult }) {
 }
 
 type WithLocated<T> = T & { located?: boolean };
+type ComputedLength = import("@/server/ai/guard").ComputedLength;
+function CharacterLength({ data }: { data: ComputedLength }) {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  if (data.characterLimit == null && !data.perItemLimit) return null;
+  const unit = data.characterLimit != null ? (zh ? "字符" : "characters") : (zh ? "词" : "words");
+  const count = data.characterLimit != null ? data.characterCount : data.wordCount;
+  const limit = data.characterLimit ?? data.wordLimit;
+  return <>{count} {unit}{data.perItemLimit ? ` · ${limit} ${unit} ${zh ? "每栏" : "per field"}` : ` / ${limit} ${unit}`}</>;
+}
 export type WordCountResult = Omit<WordCountHelp, "repeated_ideas" | "unnecessary_setup" | "redundant_modifiers" | "condensable_passages" | "preserve"> & {
   repeated_ideas: WithLocated<WordCountHelp["repeated_ideas"][number]>[];
   unnecessary_setup: WithLocated<WordCountHelp["unnecessary_setup"][number]>[];
   redundant_modifiers: WithLocated<WordCountHelp["redundant_modifiers"][number]>[];
   condensable_passages: WithLocated<WordCountHelp["condensable_passages"][number]>[];
   preserve: WithLocated<WordCountHelp["preserve"][number]>[];
-  computed?: { wordCount: number; wordLimit: number | null };
+  computed?: ComputedLength;
 };
 
 export function WordCountView({ data }: { data: WordCountResult }) {
@@ -126,7 +136,7 @@ export function WordCountView({ data }: { data: WordCountResult }) {
     <div className="space-y-5">
       {data.computed ? (
         <p className="badge badge-neutral">
-          {data.computed.wordLimit
+          {data.computed.characterLimit != null || data.computed.perItemLimit ? <CharacterLength data={data.computed} /> : data.computed.wordLimit
             ? t("tools.wordCount.status", { count: data.computed.wordCount, limit: data.computed.wordLimit })
             : t("tools.wordCount.statusNoLimit", { count: data.computed.wordCount })}
         </p>
@@ -168,7 +178,7 @@ export function WordCountView({ data }: { data: WordCountResult }) {
 export type FinalReadResult = Omit<FinalRead, "clarity_issues" | "grammar_issues"> & {
   clarity_issues: WithLocated<FinalRead["clarity_issues"][number]>[];
   grammar_issues: WithLocated<FinalRead["grammar_issues"][number]>[];
-  computed?: { wordCount: number; wordLimit: number | null };
+  computed?: ComputedLength;
 };
 
 export function FinalReadView({ data }: { data: FinalReadResult }) {
@@ -192,7 +202,7 @@ export function FinalReadView({ data }: { data: FinalReadResult }) {
       <p className="notice notice-warn text-sm">{t("tools.finalRead.notReady")}</p>
       {data.computed ? (
         <p className="badge badge-neutral">
-          {data.computed.wordLimit
+          {data.computed.characterLimit != null || data.computed.perItemLimit ? <CharacterLength data={data.computed} /> : data.computed.wordLimit
             ? t("common.wordsOfLimit", { count: data.computed.wordCount, limit: data.computed.wordLimit })
             : t("common.wordsShort", { count: data.computed.wordCount })}
         </p>

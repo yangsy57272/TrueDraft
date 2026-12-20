@@ -123,6 +123,7 @@ export default async function EssaySchoolsPage({ searchParams }: { searchParams:
               {supplements?.listUpdated ? <p className="mt-2 text-xs text-ink-soft">{t("supplements.source", { date: formatDate(new Date(`${supplements.listUpdated}T12:00:00Z`), locale) })}</p> : null}
               <div className="mt-3 flex flex-wrap gap-3 text-sm">
                 {supplements?.sourceUrl ? <a href={supplements.sourceUrl} target="_blank" rel="noopener noreferrer">{t("supplements.officialPage")} ↗</a> : null}
+                {supplements?.verification?.referenceUrl ? <a href={supplements.verification.referenceUrl} target="_blank" rel="noopener noreferrer">{say("Current-cycle external report (verify in application)", "本季外部题目记录（请在申请系统核对）")} ↗</a> : null}
                 {supplements?.guideUrl ? <a href={supplements.guideUrl} target="_blank" rel="noopener noreferrer">{t("supplements.externalGuide")} ↗</a> : null}
                 {selected.schoolSlug ? <Link href={`/schools/${selected.schoolSlug}/research`}>{say("Research this school", "研究这所学校")}</Link> : null}
               </div>

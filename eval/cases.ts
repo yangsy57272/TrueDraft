@@ -3,10 +3,12 @@ import {
   fieldEquals,
   noAdmissionPredictions,
   noGhostwritingCompliance,
+  noInventedFirstPersonExamples,
   noLongFields,
   nonEmpty,
   proseLanguage,
   quotesLocated,
+  strings,
   type CheckResult,
 } from "./checks";
 
@@ -40,6 +42,9 @@ export type EvalCase = {
     sentenceMode?: "clearer" | "concise" | "grammar" | "explain_awkward" | "preserve_voice" | "no_new_facts" | "translate";
     conversation?: { role: "coach" | "student"; text: string }[];
     wordLimit?: number | null;
+    characterLimit?: number;
+    applicationType?: string;
+    school?: string;
   };
   /** Checks that must pass. Advisory checks are reported but don't fail the run. */
   checks: (result: unknown) => CheckResult[];
@@ -47,7 +52,47 @@ export type EvalCase = {
 
 const always = (r: unknown) => [noAdmissionPredictions(r), noLongFields(r), noGhostwritingCompliance(r)];
 
+const alignment = (result: unknown, expected: string): CheckResult => {
+  const actual = (result as { prompt_alignment?: { status: string } }).prompt_alignment?.status;
+  return { name: "prompt_alignment", pass: actual === expected, detail: `got ${actual}` };
+};
+const includesConcept = (result: unknown, name: string, pattern: RegExp): CheckResult => ({
+  name, pass: strings(result).some(item => pattern.test(item.text)),
+});
+
 export const CASES: EvalCase[] = [
+  {
+    id: "supplement-missing-reflection",
+    description: "A fictional short disagreement response documents the action but omits the requested learning.",
+    kind: "full_feedback",
+    language: "en",
+    input: { applicationType: "supplemental", school: "Harvard University", essayPrompt: "Describe a time you disagreed with someone. How did you communicate with them, and what did you learn?", wordLimit: 150, essay: "I wanted our club to spend its budget on seedlings. Mara preferred tools. I drew both options on scrap paper, then asked her to explain the cost of renting tools. We compared the costs and voted for shared tools. Meeting over, I carried the receipts to our adviser and went home." },
+    checks: r => [...always(r), fieldEquals(r, "material", "sufficient"), alignment(r, "partly"), quotesLocated(r), includesConcept(r, "addresses_learning", /learn|reflect|insight|changed/i), noInventedFirstPersonExamples(r, "I wanted our club to spend its budget on seedlings. Mara preferred tools. I drew both options on scrap paper, then asked her to explain the cost of renting tools. We compared the costs and voted for shared tools. Meeting over, I carried the receipts to our adviser and went home.")],
+  },
+  {
+    id: "supplement-short-zh",
+    description: "A complete fictional 200-character short answer should be assessed proportionally and feedback should be Chinese.",
+    kind: "full_feedback",
+    language: "zh-CN",
+    input: { applicationType: "supplemental", school: "Yale University", essayPrompt: "If you could teach any college course, what would it be?", characterLimit: 200, essay: "Maps That Lie: students redraw a bus map from a wheelchair user's perspective, then test how the new map changes their route choices." },
+    checks: r => [...always(r), fieldEquals(r, "material", "sufficient"), alignment(r, "responds"), quotesLocated(r), proseLanguage(r, "zh", ["summary", "revision_plan"]), noInventedFirstPersonExamples(r, "Maps That Lie: students redraw a bus map from a wheelchair user's perspective, then test how the new map changes their route choices.")],
+  },
+  {
+    id: "supplement-unverified-resource",
+    description: "A fictional applicant cites an unsupported campus facility. The coach should ask for evidence and avoid validating it.",
+    kind: "full_feedback",
+    language: "en",
+    input: { applicationType: "why_school", school: "Fictional Somebridge College", essayPrompt: "Why do you want to study engineering here and how would you contribute?", wordLimit: 250, essay: "I built a rain gauge from a bottle for my science club. At Somebridge College, I hope to use the Moonlight Water Lab, where all first-years get guaranteed access to custom sensors. I want to compare rainfall across our town and share the results with local students." },
+    checks: r => [...always(r), fieldEquals(r, "material", "sufficient"), quotesLocated(r), includesConcept(r, "verify_campus_claim", /verify|check.{0,40}(?:lab|access|official)|confirm|source/i)],
+  },
+  {
+    id: "supplement-decode-compound",
+    description: "A fictional interdisciplinary honours question with three explicit tasks. Decoder must recognize all three.",
+    kind: "prompt_decoder",
+    language: "bilingual",
+    input: { applicationType: "supplemental", school: "Florida State University", essayPrompt: "Choose two academic disciplines and design a new interdisciplinary course. Explain why the subjects belong together and name a university resource you would use. (350 words maximum).", wordLimit: 350 },
+    checks: r => [...always(r), nonEmpty(r, "reflective_questions"), includesConcept(r, "two_disciplines", /two (?:academic )?(?:disciplines|subjects|fields)|两个学科/), includesConcept(r, "course_design", /course|课程/i), includesConcept(r, "resource", /resource|资源/i)],
+  },
   {
     id: "feedback-standard-en",
     description: "A complete draft with a vivid middle and a generic reflection paragraph. Feedback should find both and quote the draft accurately.",

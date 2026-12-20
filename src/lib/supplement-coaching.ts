@@ -1,3 +1,4 @@
+import { promptEvidence } from "./prompt-evidence";
 import { classifyPrompt, PROMPT_TYPE_COPY } from "./essay-reuse";
 import { countCharacters, countWords } from "./wordcount";
 
@@ -33,6 +34,14 @@ const special = {
 // These are original teaching exercises keyed to the school and task, rather than claims about
 // admissions preferences. All factual university references must come from the applicant's sources.
 const schoolExercises: { school: RegExp; prompt?: RegExp; advice: Copy }[] = [
+  { school: /national university of singapore|\bnus\b/i, prompt: /setback|failed|failure/i, advice: copy("Use one failed first attempt, the specific change you made and the later outcome. Use the short character budget to show what you learned.", "用一次失败的尝试、具体调整与后续结果，在字符限制内展现所得。") },
+  { school: /national university of singapore|\bnus\b/i, prompt: /accomplishment|achievement|proud/i, advice: copy("Choose an achievement with a clear personal role. If the question names a value, connect it to one decision you made.", "选择个人角色清晰的成果。若题目要求价值观，用自己的一个真实决定来体现。") },
+  { school: /national university of singapore|\bnus\b/i, advice: copy("Plan each short response independently, with one central example. Check the character limit for that response and keep the portfolio information verifiable.", "每个短答独立规划一个核心例子，核对各自字符限制，并确保资料可证实。") },
+  { school: /trinity college|university of toronto/i, advice: copy("Use a different example for each applicant-profile question. For teamwork, name your own contribution; for reflection, identify the decision or learning that followed.", "各 Applicant Profile 题目使用不同实例。团队题明确个人贡献，反思题写清后续决定或认识。") },
+  { school: /florida state/i, prompt: /course|major/i, advice: copy("Identify both fields, the actual course you imagine and how students would connect the disciplines. Verify any FSU-specific resource or programme feature you mention.", "明确两个学科、想设计的课程以及学生如何跨学科联系。核实提及的 FSU 资源或项目。") },
+  { school: /naval academy/i, advice: copy("Plan the motivations and the personal experience as two distinct parts within the combined limit. Make the service commitment and lesson personal and concrete.", "在共享篇幅内分别规划申请动机与个人经历，具体解释服役承诺与所得。") },
+  { school: /smith college|mount holyoke/i, prompt: /community|residential|belong/i, advice: copy("Show both sides of the relationship: what you have actually contributed and what you are ready to learn from others in a new community.", "展现关系的双向性：你实际贡献过什么，以及愿意从新群体的其他人那里学到什么。") },
+  { school: /drexel/i, advice: copy("For the selected creative programme, connect a real piece of work or observation to what you want to develop next. Check the portfolio and writing instructions separately.", "结合实际作品或观察，说明在所选创意专业希望进一步发展的能力，分别核对作品集和文书要求。") },
   { school: /harvard/i, prompt: /disagree/i, advice: copy("Separate the opinion you held from how you treated the other person. Include a concrete exchange and the insight it produced.", "把你的观点与对待对方的方式分开写，记录一次具体交流和由此产生的认识。") },
   { school: /harvard/i, prompt: /education|contribut/i, advice: copy("Pair a past choice with a future action. In a short answer, one developed connection carries more weight than several broad ambitions.", "把过去的一次选择与未来的一项行动相连。短篇中，一条深入的联系比多个宏大目标更有效。") },
   { school: /stanford/i, prompt: /roommate/i, advice: copy("Read your note aloud as if a roommate were meeting you for the first time. Trade a résumé item for an ordinary detail that invites conversation.", "想象室友首次见到你，朗读这封信。用一个能开启交流的生活细节替换简历式成就。") },
@@ -79,7 +88,7 @@ export function buildCoachingPlan(input: CoachingInput) {
   });
   // Keep the original task clauses visible. This is a reading aid, never an automatic judgement of coverage.
   const clauses = text.match(/[^.!?\n]+\?/g)?.map(s => s.trim()).filter(Boolean).slice(0, 6) ?? [];
-  return { label, details, outline, clauses: clauses.length > 1 ? clauses : [], perItem, minimum, target, unit: input.unit };
+  return { label, details, outline, evidence: promptEvidence(text), clauses: clauses.length > 1 ? clauses : [], perItem, minimum, target, unit: input.unit };
 }
 
 export function measureDraft(text: string, input: WritingLimit) {
@@ -100,11 +109,15 @@ export function customWritingLimit(prompt: string, wordLimit: number | null): Wr
 
 export function coachingGuidance(input: CoachingInput) {
   const plan = buildCoachingPlan(input);
+  const shortAnswer = plan.label.en === "Quick takes" || (input.unit === "characters" && input.limit != null && input.limit <= 350);
   return [
     `Writing task: ${plan.label.en}.`,
     "Ask the student to map each explicit question or instruction to their own evidence. Prioritize uncovered parts and confirm the actual route and limits in the application.",
-    ...plan.outline.map(p => p.label.en + (p.budget != null ? ` (suggested ${p.budget} ${plan.unit})` : "")),
+    ...(shortAnswer
+      ? ["For a short answer, a direct, specific response may be complete. Treat extra explanations, examples, or structure as optional unless explicitly asked. A hypothetical idea needs no prior experience or supporting proof unless the question requires it."]
+      : plan.outline.map(p => p.label.en + (p.budget != null ? ` (suggested ${p.budget} ${plan.unit})` : ""))),
     plan.details?.en,
+    ...new Set(plan.evidence.flatMap(task => task.prompts.map(item => item.evidence.en + " " + item.review.en))),
     "Use the outline as a flexible planning exercise. Do not invent campus details or supply completed prose. Verify school-specific claims from the student's evidence.",
   ].filter(Boolean).join("\n");
 }

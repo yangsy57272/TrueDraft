@@ -1,3 +1,5 @@
+import { isolateDirectiveParagraphs } from "@/lib/essay-directives";
+import type { FeedbackLanguage } from "@/i18n/config";
 import type { FinalRead, FullFeedback, SentenceFeedback, SentenceMode, ToolKind, WordCountHelp } from "./schemas";
 
 /**
@@ -32,9 +34,12 @@ export function quoteAppearsIn(draft: string, quote: string | null | undefined) 
  * developmental feedback; wording alternatives belong in the separate selected-passage tool.
  */
 export function removeInventedExamples(text: string, draft: string) {
-  const pattern = /(?:\b(?:e\.g\.|for example|such as)\s*[:,]?\s*|(?:例如|比如|可写)[：:，,\s]*)(?:["“]((?:(?:I|my|we|our)\b|我|我们)[^"”\n]{3,500})["”]|['‘]((?:(?:I|my|we|our)\b|我|我们)[^\n]{3,500}?)['’](?=$|[\s.,;:!?！？，。)）]))/gi;
+  const pattern = /(?:\b(?:e\.g\.|for example|such as|try writing)\s*[:,]?\s*|(?:例如|比如|可写|如[：:])[：:，,\s]*)(?:["“]([^"”\n]{3,500})["”]|['‘]([^\n]{3,500}?)['’](?=$|[\s.,;:!?！？，。)）]))/gi;
   return text.replace(pattern, (match, doubleQuoted: string | undefined, singleQuoted: string | undefined) => {
-    if (quoteAppearsIn(draft, doubleQuoted ?? singleQuoted)) return match;
+    const example = (doubleQuoted ?? singleQuoted) || "";
+    const firstPerson = /\b(?:I|my|me|mine|we|our|us)\b|我/i.test(example);
+    const substantial = (example.match(/[A-Za-z]+/g)?.length ?? 0) >= 6 || (example.match(/[\u3400-\u9fff]/g)?.length ?? 0) >= 12;
+    if (quoteAppearsIn(draft, example) || (!firstPerson && !substantial)) return match;
     return /[\u3400-\u9fff]/.test(text) ? "（请用你自己的真实素材表达）" : "(use your own confirmed details)";
   });
 }
@@ -49,9 +54,17 @@ type GuardContext = ComputedLength & {
   draft: string;
   selection: string;
   mode?: SentenceMode;
+  feedbackLanguage?: FeedbackLanguage;
 };
 
 export function applyGuards(kind: ToolKind, data: unknown, ctx: GuardContext): unknown {
+  const omitted = (kind === "full_feedback" || kind === "word_count" || kind === "final_read") && isolateDirectiveParagraphs(ctx.draft).omitted;
+  const limitations = (text: string) => {
+    if (!omitted) return text;
+    const note = ctx.feedbackLanguage === "zh-CN" ? "草稿中一段直接指示 AI 的文字未纳入辅导分析，仍保留在原稿中；提交前请自行检查该段。" :
+      "A standalone paragraph containing instructions to the AI was excluded from coaching analysis. It remains in your draft; review it before submitting.";
+    return text.includes(note) ? text : `${text}\n\n${note}`;
+  };
   const computed: ComputedLength = { wordCount: ctx.wordCount, wordLimit: ctx.wordLimit, ...(ctx.characterLimit != null ? { characterLimit: ctx.characterLimit, characterCount: ctx.characterCount } : {}), ...(ctx.perItemLimit ? { perItemLimit: true } : {}) };
   switch (kind) {
     case "full_feedback": {
@@ -66,7 +79,7 @@ export function applyGuards(kind: ToolKind, data: unknown, ctx: GuardContext): u
         revision_plan: d.revision_plan.map(task => ({ ...task, task: coach(task.task), why: coach(task.why), zh_note: optional(task.zh_note) })),
         voice_check: d.voice_check.map(item => ({ question: coach(item.question), note: coach(item.note) })),
         questions_for_student: d.questions_for_student.map(coach),
-        limitations: coach(d.limitations),
+        limitations: limitations(coach(d.limitations)),
         strengths: d.strengths.map((s) => ({ ...s, point: coach(s.point), located: quoteAppearsIn(ctx.draft, s.evidence_quote) })),
         categories: d.categories.map((c) => ({ ...c, explanation: coach(c.explanation), next_step: coach(c.next_step), zh_note: optional(c.zh_note), located: quoteAppearsIn(ctx.draft, c.passage_quote) })),
         passage_comments: d.passage_comments.map((c) => ({ ...c, observation: coach(c.observation), why_it_matters: coach(c.why_it_matters), revision_question: coach(c.revision_question), zh_note: optional(c.zh_note), located: quoteAppearsIn(ctx.draft, c.quote) })),
@@ -94,6 +107,7 @@ export function applyGuards(kind: ToolKind, data: unknown, ctx: GuardContext): u
         redundant_modifiers: mark(d.redundant_modifiers),
         condensable_passages: mark(d.condensable_passages),
         preserve: mark(d.preserve),
+        limitations: limitations(d.limitations),
         computed,
       };
     }
@@ -104,6 +118,7 @@ export function applyGuards(kind: ToolKind, data: unknown, ctx: GuardContext): u
         ...d,
         clarity_issues: mark(d.clarity_issues),
         grammar_issues: mark(d.grammar_issues),
+        limitations: limitations(d.limitations),
         computed,
       };
     }

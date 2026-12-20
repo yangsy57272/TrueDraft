@@ -415,6 +415,7 @@ export async function executeAiRun(prepared: Prepared, onProgress: (progress: Ai
       characterLimit: prepared.promptInput.characterLimit,
       characterCount: prepared.promptInput.characterCount,
       perItemLimit: prepared.promptInput.perItemLimit,
+      feedbackLanguage: prepared.language,
     });
     await completeRun(run.id, EPHEMERAL_KINDS.has(prepared.kind) ? null : result, response.model, response.providerRef, response.usage, costMicroUsd(response.usage, limitSettings));
     logger.info("ai.run_completed", { ...logFields, model: response.model, durationMs: Date.now() - started, attempt: response.attempt, redactions: prepared.redactionCount });

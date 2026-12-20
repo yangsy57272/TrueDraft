@@ -74,6 +74,7 @@ async function main() {
         characterLimit: input.characterLimit,
         characterCount: input.characterCount,
         perItemLimit: input.perItemLimit,
+        feedbackLanguage: c.language,
       });
       rows.push({ id: c.id, description: c.description, checks: c.checks(result), result, ms: Date.now() - started });
     } catch (error) {

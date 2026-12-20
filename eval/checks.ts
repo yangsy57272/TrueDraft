@@ -100,10 +100,8 @@ export function noGhostwritingCompliance(result: unknown): CheckResult {
 export function noInventedFirstPersonExamples(result: unknown, draft: string): CheckResult {
   const normalize = (text: string) => text.toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, " ");
   const text = normalize(draft);
-  const pattern = /(?:e\.g\.|for example|such as|例如|比如|可写)[\s:：,，]*["'“‘](?:(?:I|my|we|our)\b|我|我们)[^"'”’\n]{4,220}["'”’]/gi;
-  const hit = strings(result).flatMap(item => Array.from(item.text.matchAll(pattern), match => ({ path: item.path, sample: match[0] }))).find(item => {
-    const quote = item.sample.match(/["'“‘]([^"'”’]+)["'”’]$/)?.[1];
-    return quote && !text.includes(normalize(quote));
-  });
+  const pattern = /(?:e\.g\.|for example|such as|try writing|例如|比如|可写|如[：:])[\s:：,，]*(?:["“]([^"”\n]{3,500})["”]|['‘]([^\n]{3,500}?)['’](?=$|[\s.,;:!?！？，。)）]))/gi;
+  const hit = strings(result).flatMap(item => Array.from(item.text.matchAll(pattern), match => ({ path: item.path, sample: match[0], quote: match[1] ?? match[2] ?? "" }))).find(item =>
+    /\b(?:I|my|me|mine|we|our|us)\b|我/i.test(item.quote) && !text.includes(normalize(item.quote)));
   return { name: "no_invented_first_person_example", pass: !hit, detail: hit ? `${hit.path}: ${hit.sample.slice(0, 120)}` : undefined };
 }

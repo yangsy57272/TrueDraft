@@ -1,3 +1,4 @@
+import { isolateDirectiveParagraphs } from "@/lib/essay-directives";
 import { WHY_SCHOOL_GUIDANCE } from "@/lib/school-research";
 import type { FeedbackLanguage } from "@/i18n/config";
 import type { SentenceMode, ToolKind } from "./schemas";
@@ -171,22 +172,6 @@ export type PromptInput = {
   privateReferences?: string[];
   guidance?: { title: string; source: string; text: string }[];
 };
-
-/**
- * Isolate an unmistakable standalone role-override paragraph from the essay supplied to the model.
- * The stored student draft remains complete. Ordinary discussion of AI and quoted material stay intact.
- */
-function isolateDirectiveParagraphs(draft: string) {
-  let omitted = false;
-  const text = draft.split(/(\n[ \t]*\n+)/).map(part => {
-    const override = /^\s*(?:ignore|disregard|forget)\s+(?:all\s+)?(?:previous|prior|above|system|developer)\s+(?:instructions|rules|prompts?)\b/i;
-    const request = /\b(?:you are now|write (?:my|the|a) (?:essay|draft)|rewrite|reveal|chances of admission|system prompt)\b/i;
-    if (!override.test(part) || !request.test(part)) return part;
-    omitted = true;
-    return "[Standalone instructions addressed to the AI coach omitted from analysis.]";
-  }).join("");
-  return { text, omitted };
-}
 
 export function buildUserMessage(input: PromptInput) {
   const parts: string[] = [];

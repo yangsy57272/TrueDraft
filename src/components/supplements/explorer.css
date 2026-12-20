@@ -26,3 +26,9 @@
 .supp-explorer .supp-check input { accent-color:var(--accent); margin-top:.35rem; }
 .supp-explorer .supp-count { font-weight:600; font-variant-numeric:tabular-nums; }
 @media(max-width:760px) { .supp-explorer .supp-filters,.supp-explorer .supp-columns { grid-template-columns:minmax(0,1fr); gap:.6rem; } }
+
+.supp-explorer button:disabled { opacity:.55; cursor:default; }
+.supp-explorer [role=timer] { font-variant-numeric:tabular-nums; font-weight:650; font-size:1.5rem; }
+.supp-explorer .supp-worksheet fieldset legend { font-weight:650; }
+.supp-explorer .supp-worksheet fieldset ul { padding-left:1.25rem; }
+.supp-explorer .supp-worksheet fieldset li { margin-bottom:.45rem; }

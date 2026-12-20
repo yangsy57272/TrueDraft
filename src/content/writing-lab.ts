@@ -61,8 +61,9 @@ export const LAB_MODULES: LabModule[] = [
 
 const BY_PROMPT: Record<PromptType, string> = { why_major: "why-major", why_school: "why-school", community: "community", challenge: "challenge", activity: "activity", curiosity: "curiosity", identity: "community", additional_info: "context", quick_take: "short", other: "outline" };
 
-export function moduleForEssay(input: { applicationType?: string; prompt: string; wordLimit?: number | null; targetSchool?: string | null }) {
+export function moduleForEssay(input: { applicationType?: string; prompt: string; wordLimit?: number | null; characterLimit?: number | null; targetSchool?: string | null }) {
   const text = input.prompt.toLowerCase();
+  if ((input.characterLimit != null && input.characterLimit <= 350) || (input.wordLimit != null && input.wordLimit <= 35)) return "short";
   if (input.applicationType === "personal_statement") return /ucas|subject preparation|why (?:do you want to study|this subject)/.test(text) ? "subject-statement" : "topic";
   if (/disagree|difference of opinion|divergent view|opposing perspective|dialogue/.test(text)) return "dialogue";
   if (input.applicationType === "why_school") return "why-school";
@@ -72,10 +73,11 @@ export function moduleForEssay(input: { applicationType?: string; prompt: string
 }
 
 /** Bounded, independently authored coaching retrieval used by every essay AI tool. */
-export function labGuidance(input: { applicationType?: string; prompt: string; wordLimit?: number | null; kind: string }) {
-  const primary = moduleForEssay(input);
+export function labGuidance(input: { applicationType?: string; prompt: string; wordLimit?: number | null; characterLimit?: number | null; kind: string }) {
+  const shortAnswer = (input.characterLimit != null && input.characterLimit <= 350) || (input.wordLimit != null && input.wordLimit <= 35);
+  const primary = shortAnswer ? "short" : moduleForEssay(input);
   const phase = input.kind === "brainstorm" ? "story" : input.kind === "prompt_decoder" ? "outline" : "revision";
-  const ids = [...new Set([primary, phase, ...(input.applicationType === "personal_statement" && input.kind !== "sentence" ? ["narrative", "montage"] : [])])];
+  const ids = shortAnswer ? [primary] : [...new Set([primary, phase, ...(input.applicationType === "personal_statement" && input.kind !== "sentence" ? ["narrative", "montage"] : [])])];
   return ids.flatMap(id => {
     const exercise = LAB_MODULES.find(m => m.id === id);
     if (!exercise) return [];

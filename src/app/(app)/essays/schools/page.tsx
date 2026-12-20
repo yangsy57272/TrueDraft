@@ -123,12 +123,13 @@ export default async function EssaySchoolsPage({ searchParams }: { searchParams:
               {supplements?.listUpdated ? <p className="mt-2 text-xs text-ink-soft">{t("supplements.source", { date: formatDate(new Date(`${supplements.listUpdated}T12:00:00Z`), locale) })}</p> : null}
               <div className="mt-3 flex flex-wrap gap-3 text-sm">
                 {supplements?.sourceUrl ? <a href={supplements.sourceUrl} target="_blank" rel="noopener noreferrer">{t("supplements.officialPage")} ↗</a> : null}
+                {supplements?.verification?.referenceUrl ? <a href={supplements.verification.referenceUrl} target="_blank" rel="noopener noreferrer">{say("Current-cycle external report (verify in application)", "本季外部题目记录（请在申请系统核对）")} ↗</a> : null}
                 {supplements?.guideUrl ? <a href={supplements.guideUrl} target="_blank" rel="noopener noreferrer">{t("supplements.externalGuide")} ↗</a> : null}
                 {selected.schoolSlug ? <Link href={`/schools/${selected.schoolSlug}/research`}>{say("Research this school", "研究这所学校")}</Link> : null}
               </div>
             </div>
             {currentPrompts.length ? <>
-              <div className="flex flex-wrap justify-between items-center gap-2 pt-2"><h2 className="text-xl font-semibold">{t("supplements.title", { cycle: SUPPLEMENT_CYCLE })}</h2><ExportSchoolPlan name={schoolName(selected)} cycle={SUPPLEMENT_CYCLE} sourceUrl={supplements?.sourceUrl ?? null} tasks={matched.map(({prompt, drafts}) => ({...prompt, drafts: drafts.map(({title,status})=>({title,status}))}))} /></div>
+              <div className="flex flex-wrap justify-between items-center gap-2 pt-2"><h2 className="text-xl font-semibold">{t("supplements.title", { cycle: SUPPLEMENT_CYCLE })}</h2><ExportSchoolPlan name={schoolName(selected)} cycle={SUPPLEMENT_CYCLE} sourceUrl={supplements?.sourceUrl ?? null} verification={supplements?.verification} tasks={matched.map(({prompt, drafts}) => ({...prompt, drafts: drafts.map(({title,status})=>({title,status}))}))} /></div>
               <nav aria-label={say("Filter writing tasks", "筛选写作任务")} className="flex flex-wrap gap-2 text-sm">{[["all",say("All tasks","全部")],["unstarted",say("Not started","未开始")],["started",say("In progress","进行中")],["submitted",say("Submitted","已提交")],["conditional",say("Choice / conditional","选答或特定条件")]].map(([key,label]) => <Link key={key} href={taskHref(key)} aria-current={taskFilter===key?"page":undefined} className={`btn btn-sm ${taskFilter===key?"btn-primary":"btn-secondary"}`}>{label}</Link>)}</nav>
               {!filtered.length ? <p className="card p-4 text-sm text-ink-soft">{say("No tasks match this filter.", "没有符合此筛选条件的题目。")}</p> : null}
               {filtered.map(({ prompt: p, drafts }) => {
@@ -152,8 +153,8 @@ export default async function EssaySchoolsPage({ searchParams }: { searchParams:
                     <p className="mt-1">{plan.details ? plan.details[zh?"zh":"en"] : zh ? guidance.tipZh : guidance.tipEn}</p>
                     <details className="mt-3"><summary className="cursor-pointer font-semibold">{say("Plan this answer", "规划这道题")}</summary>
                     <ol className="mt-2 space-y-2">{plan.outline.map((part,i)=><li key={i} className="flex flex-wrap justify-between gap-1"><span>{i+1}. {part.label[zh?"zh":"en"]}</span>{part.budget!=null?<span className="text-xs text-ink-soft">~{part.budget} {plan.unit==="characters"?say("characters","字符"):say("words","词")}</span>:null}</li>)}</ol>
-                    {plan.clauses.length ? <ul className="mt-2 list-disc pl-4 text-xs">{plan.clauses.map((clause,i)=><li key={i} lang="en">{clause}</li>)}</ul> : null}
-                    </details><Link className="mt-2 inline-block" href={`/writing-lab/${moduleForEssay({applicationType:"supplemental",prompt:p.prompt,wordLimit:p.unit==="words"?p.limit:null})}`}>{say("Try an exercise for this prompt", "练习这类题目")} →</Link>
+                    <ul className="mt-3 space-y-2">{plan.evidence.map(task => <li key={task.id} className="text-xs"><p lang="en" className="font-medium">{task.excerpt}</p>{task.prompts.map((item,i) => <p className="mt-1" key={i}>{item.evidence[zh?"zh":"en"]}</p>)}</li>)}</ul>
+                    </details><Link className="mt-2 inline-block" href={`/writing-lab/${moduleForEssay({applicationType:"supplemental",prompt:p.prompt,wordLimit:p.unit==="words"?p.limit:null,characterLimit:p.unit==="characters"?p.limit:null})}`}>{say("Try an exercise for this prompt", "练习这类题目")} →</Link>
                   </div>}
                   {drafts.length ? <ul className="mt-4 space-y-2">
                     {drafts.map(d => <li key={d.id} className="flex flex-wrap items-center gap-2 text-sm">

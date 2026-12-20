@@ -10,12 +10,12 @@ TrueDraft gives students one space to plan, write and revise personal statements
 
 - 17 guided exercises, including story development, narrative and montage, school fit, academic interest, community, dialogue, curiosity, activities, challenges, outline and revision.
 - 11 annotated original model essays to study paragraph-level writing choices.
-- A unified writing workspace with school selection, 144 tracked institutions, 456 recorded tasks across 107 schools, and reuse planning.
+- A unified writing workspace with school selection, 144 tracked institutions, 484 recorded tasks across 121 schools, and reuse planning. The prompt library includes current-cycle source links, evidence maps, offline worksheets, timed practice, and paragraph/field-by-field review.
 - Searchable public prompt library, prompt-specific outlines, live word/character budgets, worksheet export, school-task progress filters and saved private notes.
 - A private library of student-owned stories, notes and references, with encrypted storage and explicit per-reference AI permission.
 - Prompt-specific coaching, brainstorming, feedback, paragraph planning, revision checks, word and character counts, version comparison and export.
 
-TrueDraft supports English and Simplified Chinese. Writing exercises, model essays, and local workspaces are available without an AI connection. AI coaching uses the provider you configure.
+TrueDraft supports English and Simplified Chinese. Writing exercises, model essays, and local workspaces are available without an AI connection. AI coaching uses the provider you configure. See the [real-model evaluation](docs/AI_EVALUATION.md) for the test scenarios, observed results and limitations.
 
 ## Install TrueDraft
 

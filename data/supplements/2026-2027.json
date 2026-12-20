@@ -1,7 +1,7 @@
 {
  "cycle": "2026-2027",
  "description": "Supplemental essay prompts for the 2026–27 application cycle. Prompts are the colleges' own words. Always confirm in the Common App or on the college's website before writing.",
- "provenance": "Imported from a spreadsheet the TrueDraft operator provided: a public quick-reference list compiled by College Essay Guy (last updated 2026-08-21). Only rows marked 'Confirmed for 2026–27' are imported as prompts; the compiler's own guides and commentary are not imported. Public first-year admission pages for previously pending and no-supplement entries were reviewed on 2026-11-11. Newly researched questions are original task summaries linked to the official wording. Unresolved requirements are marked portal, not no-essay. On 2026-12-19 official current admission, programme and international application pages were consulted for additional institutions. New entries paraphrase public tasks, identify the route, and leave unpublished limits unknown.",
+ "provenance": "Imported from a spreadsheet the TrueDraft operator provided: a public quick-reference list compiled by College Essay Guy (last updated 2026-08-21). Only rows marked 'Confirmed for 2026–27' are imported as prompts; the compiler's own guides and commentary are not imported. Public first-year admission pages for previously pending and no-supplement entries were reviewed on 2026-11-11. Newly researched questions are original task summaries linked to the official wording. Unresolved requirements are marked portal, not no-essay. On 2026-12-19 official current admission, programme and international application pages were consulted for additional institutions. New entries paraphrase public tasks, identify the route, and leave unpublished limits unknown. On 2026-12-20 all previously unresolved schools were reviewed again. New public task summaries distinguish direct institutional or official sample sources from current-cycle external transcriptions, link those reports, and preserve unresolved portal-only requirements. No private applicant materials are reproduced.",
  "compiledListUpdated": "2026-08-21",
  "schools": [
   {
@@ -709,15 +709,26 @@
    "unitid": "156408",
    "directoryName": "Centre College",
    "sheetName": "Centre",
-   "status": "portal",
+   "status": "confirmed",
    "sourceUrl": "https://www.centre.edu/apply/admission-requirements",
    "guideUrl": null,
-   "prompts": [],
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Explain the particular reasons Centre College stands out to you among your college options.",
+     "limitText": "300 words",
+     "limit": 300,
+     "unit": "words",
+     "requirement": "Optional",
+     "notes": null,
+     "wording": "summary"
+    }
+   ],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 202,
-    "result": "unavailable"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "2026–27 current Common App writing requirements are reported by CollegeLister. The public Centre checklist confirms the Common App route, but the optional prompt is not printed there.",
+    "referenceUrl": "https://collegelister.com/colleges/centre-college-ky/"
    }
   },
   {
@@ -825,30 +836,29 @@
    "unitid": "161086",
    "directoryName": "Colby College",
    "sheetName": "Colby College",
-   "status": "portal",
-   "sourceUrl": "https://afa.colby.edu/apply/faq/",
+   "status": "none",
+   "sourceUrl": "https://afa.colby.edu/Apply/",
    "guideUrl": null,
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 403,
-    "result": "search_evidence"
+    "checkedAt": "2026-12-20",
+    "result": "public_page",
+    "note": "Current official apply page explicitly says no additional writing supplement is required for general admission. Confirm any separate scholarship or special programme requirements."
    }
   },
   {
    "unitid": "190099",
    "directoryName": "Colgate University",
    "sheetName": "Colgate",
-   "status": "portal",
+   "status": "none",
    "sourceUrl": "https://www.colgate.edu/admission-aid/apply/first-year-applicants",
    "guideUrl": "https://www.collegeessayguy.com/blog/colgate-supplemental-essay",
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 0,
-    "result": "unavailable"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "Current 2026–27 Common App summary and College Essay Guy report removal of the general writing supplement. The public school checklist does not reproduce the application questions.",
+    "referenceUrl": "https://collegelister.com/lists/colleges-with-no-supplemental-essays/"
    }
   },
   {
@@ -1245,15 +1255,25 @@
    "unitid": "212054",
    "directoryName": "Drexel University",
    "sheetName": "Drexel",
-   "status": "portal",
-   "sourceUrl": "https://drexel.edu/admissions/apply/undergrad-instructions/first-year-instructions",
+   "status": "confirmed",
+   "sourceUrl": "https://drexel.edu/westphal/admissions/undergraduate/admissions-requirements/",
    "guideUrl": null,
-   "prompts": [],
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Connect your personal experiences and qualities to the challenges of your intended Westphal major; explain how your preparation shapes your ambitions and potential contribution to that field.",
+     "limitText": "300–500 words",
+     "limit": 500,
+     "unit": "words",
+     "requirement": "Architectural Studies, Architecture or Music Industry applicants",
+     "notes": "Portfolio requirements may be separate for additional majors.",
+     "wording": "summary"
+    }
+   ],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "The general application requires a personal essay. Westphal, honors, accelerated and other special programs may require additional work.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "public_page",
+    "note": "Current Westphal page identifies specific majors requiring a 300–500-word supplement. The general Common/Coalition essay is separate. Other major and accelerated requirements may be in the portal."
    }
   },
   {
@@ -1371,29 +1391,39 @@
    "directoryName": "Florida Agricultural and Mechanical University",
    "sheetName": "Florida A&M - HBCU",
    "status": "portal",
-   "sourceUrl": "https://admissions.famu.edu/student-types/freshman.php",
+   "sourceUrl": "https://admissions.famu.edu/student-types/international.php",
    "guideUrl": "https://www.collegeessayguy.com/blog/applying-to-florida-am-university-famu",
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "The official international admissions page lists a 500-word application essay but does not print its topic. The current general Common App directory reports no standard supplemental question. Verify the route and exact prompt before writing.",
+    "referenceUrl": "https://collegelister.com/colleges/florida-agricultural-and-mechanical-university-fl/"
    }
   },
   {
    "unitid": "134097",
    "directoryName": "Florida State University",
    "sheetName": "Florida State University",
-   "status": "portal",
-   "sourceUrl": "https://www.admissions.fsu.edu/first-year/apply",
+   "status": "confirmed",
+   "sourceUrl": "https://honors.fsu.edu/admissions/first-year-applicants",
    "guideUrl": null,
-   "prompts": [],
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Choose two majors in different FSU departments and justify the pairing. Invent an interdisciplinary Honors course with a title and a brief catalog description, explain what students would gain, and identify a real campus resource or collaborator.",
+     "limitText": "250–350 words",
+     "limit": 350,
+     "unit": "words",
+     "requirement": "Honors / Presidential Scholars applicants",
+     "notes": "Provide a 2–3 sentence course description as part of the response; verify the resource.",
+     "wording": "summary"
+    }
+   ],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "public_page",
+    "note": "Official 2026–27 Honors and Presidential Scholars application publishes one shared supplemental response; general FSU admission uses an application essay. Check other specialised programmes in the portal."
    }
   },
   {
@@ -1579,30 +1609,61 @@
    "unitid": "153384",
    "directoryName": "Grinnell College",
    "sheetName": "Grinnell College",
-   "status": "portal",
-   "sourceUrl": "https://www.grinnell.edu/admission/apply/international/faq",
+   "status": "confirmed",
+   "sourceUrl": "https://www.grinnell.edu/admission/apply/first-year/faqs-domestic",
    "guideUrl": null,
-   "prompts": [],
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Explain how your background, engagement with other people’s experiences or openness to unfamiliar viewpoints could help you participate in Grinnell’s community and contribute to the wider good.",
+     "limitText": "200–450 words",
+     "limit": 450,
+     "unit": "words",
+     "requirement": "Optional",
+     "notes": null,
+     "wording": "summary"
+    }
+   ],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "public_page",
+    "note": "Official current domestic FAQ publishes the optional, recommended prompt, submitted through Grinnell’s applicant portal after application."
    }
   },
   {
    "unitid": "191515",
    "directoryName": "Hamilton College",
    "sheetName": "Hamilton College",
-   "status": "portal",
-   "sourceUrl": "https://my.hamilton.edu/admission/apply/first-year",
+   "status": "confirmed",
+   "sourceUrl": "https://www.hamilton.edu/admission/apply/first-year",
    "guideUrl": null,
-   "prompts": [],
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Share a formative aspect of yourself and explain your interest in Hamilton, connecting your perspective or lived experience to what you seek there.",
+     "limitText": "350 words",
+     "limit": 350,
+     "unit": "words",
+     "requirement": "Optional",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 2,
+     "prompt": "Explain your interest in the Early Assurance Pathway and how Hamilton’s liberal arts education would prepare you for the opportunity.",
+     "limitText": "250 words",
+     "limit": 250,
+     "unit": "words",
+     "requirement": "Early Assurance Pathway applicants only",
+     "notes": null,
+     "wording": "summary"
+    }
+   ],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "An optional supplemental short answer is explicitly listed. It can be submitted in the application or applicant portal. The old no-supplement label was incomplete.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "The official first-year checklist confirms an optional short answer, while the current 2026–27 secondary guide reports its wording and a conditional Early Assurance Pathway question. Verify the exact wording and limits in your application.",
+    "referenceUrl": "https://www.ivycoach.com/the-ivy-coach-blog/college-essays/hamilton-college-supplemental-essay-prompts/"
    }
   },
   {
@@ -1798,15 +1859,15 @@
    "unitid": "203535",
    "directoryName": "Kenyon College",
    "sheetName": "Kenyon College",
-   "status": "portal",
+   "status": "none",
    "sourceUrl": "https://www.kenyon.edu/admissions-aid/apply-to-kenyon/deadlines-requirements/",
    "guideUrl": null,
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "The 2026–27 Common App listing is reported as having no standard college-specific writing questions or writing supplement. Check optional arts and scholarship requirements.",
+    "referenceUrl": "https://collegelister.com/colleges/kenyon-college-oh/"
    }
   },
   {
@@ -2112,15 +2173,36 @@
    "unitid": "140553",
    "directoryName": "Morehouse College",
    "sheetName": "Morehouse - HBCU",
-   "status": "portal",
+   "status": "confirmed",
    "sourceUrl": "https://morehouse.edu/admissions/requirements-and-deadlines",
    "guideUrl": null,
-   "prompts": [],
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Reflect on an experience in leadership and what it taught you about yourself and the people you led or worked with.",
+     "limitText": "250 words",
+     "limit": 250,
+     "unit": "words",
+     "requirement": "Optional",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 2,
+     "prompt": "Identify people who rely on you and explain the responsibilities or support they count on you to provide.",
+     "limitText": "250 words",
+     "limit": 250,
+     "unit": "words",
+     "requirement": "Optional",
+     "notes": null,
+     "wording": "summary"
+    }
+   ],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "The official current checklist lists an application essay. A current-cycle transcription of the Common App questions dated November 2026 reports two optional 250-word responses; verify in the chosen application.",
+    "referenceUrl": "https://essaymuse.com/supplemental-essays/morehouse"
    }
   },
   {
@@ -2132,25 +2214,55 @@
    "guideUrl": null,
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "The international requirements page calls the essay optional but also uses mandatory wording for a 500-word submission. Resolve this inconsistency in the applicant portal.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "public_page",
+    "note": "Official international page describes an optional essay but also says a 500-word essay must accompany the application. The suggested topics are in the application. The requirement, exact wording and applicable route need direct portal confirmation."
    }
   },
   {
    "unitid": "166939",
    "directoryName": "Mount Holyoke College",
    "sheetName": "Mount Holyoke",
-   "status": "portal",
+   "status": "confirmed",
    "sourceUrl": "https://www.mtholyoke.edu/admission/apply-undergraduate-first-year/application-process",
    "guideUrl": null,
-   "prompts": [],
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Identify a distinctive feature of Mount Holyoke that motivates your interest in the college.",
+     "limitText": "250–400 words",
+     "limit": 400,
+     "unit": "words",
+     "requirement": "Optional; choose one of 3",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 2,
+     "prompt": "Describe the environment that shaped your life and aspirations and explain its influence on how you see your community and the world.",
+     "limitText": "250–400 words",
+     "limit": 400,
+     "unit": "words",
+     "requirement": "Optional; choose one of 3",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 3,
+     "prompt": "Select an idea, person, location or subject that genuinely fascinates you and explain why.",
+     "limitText": "250–400 words",
+     "limit": 400,
+     "unit": "words",
+     "requirement": "Optional; choose one of 3",
+     "notes": null,
+     "wording": "summary"
+    }
+   ],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "An optional writing supplement is listed. Merit scholarships do not require a separate essay, which does not remove the optional general writing supplement.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "Official first-year checklist lists an optional writing supplement. A November 2026 transcription of the current application reports three options (choose one); verify the exact wording and word range on your own route.",
+    "referenceUrl": "https://essaymuse.com/supplemental-essays/mount-holyoke"
    }
   },
   {
@@ -2183,15 +2295,14 @@
    "unitid": "167358",
    "directoryName": "Northeastern University",
    "sheetName": "Northeastern",
-   "status": "portal",
-   "sourceUrl": "https://admissions.northeastern.edu/application-information/required-materials/",
+   "status": "none",
+   "sourceUrl": "https://admissions.northeastern.edu/visit/counselor-resources/",
    "guideUrl": null,
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 403,
-    "result": "search_evidence"
+    "checkedAt": "2026-12-20",
+    "result": "public_page",
+    "note": "Official Fall 2027 counselor resource explicitly states there is no general writing supplement or school-fit question. Check additional pathway-specific requirements."
    }
   },
   {
@@ -2371,15 +2482,35 @@
    "unitid": "204796",
    "directoryName": "Ohio State University-Main Campus",
    "sheetName": "Ohio State University - Columbus",
-   "status": "portal",
-   "sourceUrl": "https://undergrad.osu.edu/cost-and-aid/merit-based-Scholarships",
+   "status": "confirmed",
+   "sourceUrl": "https://hsapp.osu.edu/EMAP/EMap_Landing.aspx",
    "guideUrl": null,
-   "prompts": [],
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Identify an issue you would devote the next decade to addressing. Explain its personal significance, your approach, anticipated obstacles and who could help create change.",
+     "limitText": "500 words",
+     "limit": 500,
+     "unit": "words",
+     "requirement": "Stamps Eminence scholarship applicants",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 2,
+     "prompt": "Record a two-minute video introduction: first introduce an aspect of yourself beyond your application, then explain your essay’s reasoning and intended takeaways.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Stamps Eminence scholarship applicants",
+     "notes": "Video submission; follow exact video instructions and privacy/visibility settings.",
+     "wording": "summary"
+    }
+   ],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Stamps Eminence and Morrill scholarship applicants have additional essay requirements. Check the program application even if no general supplement is requested.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "public_page",
+    "note": "Official Autumn 2027 Stamps Eminence checklist publishes a 500-word scholarship essay and a video introduction, distinct from the general application. Verify separate Morrill scholarship wording and other requirements."
    }
   },
   {
@@ -2884,15 +3015,26 @@
    "unitid": "167835",
    "directoryName": "Smith College",
    "sheetName": "Smith College",
-   "status": "portal",
+   "status": "confirmed",
    "sourceUrl": "https://www.smith.edu/admission-aid/apply-smith/first-year-applicants",
    "guideUrl": null,
-   "prompts": [],
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Describe the experiences, background or skills you would share with neighbours in Smith’s residential community and what perspectives or knowledge you hope to gain from them.",
+     "limitText": "250 words",
+     "limit": 250,
+     "unit": "words",
+     "requirement": "Required (reported)",
+     "notes": null,
+     "wording": "summary"
+    }
+   ],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 0,
-    "result": "unavailable"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "Current 2026–27 secondary guide reports one required 250-word answer about residential community. The first-year checklist is official; exact question and limit require application confirmation.",
+    "referenceUrl": "https://www.ivycoach.com/the-ivy-coach-blog/college-essays/smith-college-supplemental-essay-prompts/"
    }
   },
   {
@@ -2935,15 +3077,36 @@
    "unitid": "228246",
    "directoryName": "Southern Methodist University",
    "sheetName": "Southern Methodist",
-   "status": "portal",
+   "status": "confirmed",
    "sourceUrl": "https://www.smu.edu/admission/apply/undergraduate-admission/requirements-guidelines",
    "guideUrl": null,
-   "prompts": [],
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Explain your specific reasons for wanting to study at SMU and the aspects of the university that influenced your decision to apply.",
+     "limitText": "250 words",
+     "limit": 250,
+     "unit": "words",
+     "requirement": "Optional (reported)",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 2,
+     "prompt": "Explain how your own experiences could contribute to SMU’s learning community and how engaging with that community might help you grow.",
+     "limitText": "250 words",
+     "limit": 250,
+     "unit": "words",
+     "requirement": "Optional (reported)",
+     "notes": null,
+     "wording": "summary"
+    }
+   ],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "Official admission instructions recognize different application platforms. A current 2026–27 secondary guide reports two optional 250-word questions; check the exact route and word limit.",
+    "referenceUrl": "https://www.ivycoach.com/the-ivy-coach-blog/college-essays/southern-methodist-university-supplemental-essay-prompts/"
    }
   },
   {
@@ -3307,30 +3470,29 @@
    "unitid": "160755",
    "directoryName": "Tulane University of Louisiana",
    "sheetName": "Tulane",
-   "status": "portal",
+   "status": "none",
    "sourceUrl": "https://admission.tulane.edu/apply/status",
    "guideUrl": "https://www.collegeessayguy.com/blog/tulane-university-supplemental-essays",
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 403,
-    "result": "search_evidence"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "Inside Higher Ed reports the dean of admissions’ counselor announcement that the general Why Tulane essay was paused for 2026–27. Some older university planning pages still show it; verify the live Common App and any special programme requirements.",
+    "referenceUrl": "https://www.insidehighered.com/news/admissions/traditional-age/2026/07/08/some-colleges-drop-supplemental-essays-2026-27"
    }
   },
   {
    "unitid": "102377",
    "directoryName": "Tuskegee University",
    "sheetName": "Tuskegee - HBCU",
-   "status": "portal",
-   "sourceUrl": "https://www.tuskegee.edu/admissions/Criteria-for-Freshmen.html",
+   "status": "none",
+   "sourceUrl": "https://www.tuskegee.edu/admissions/criteria-for-freshmen.html",
    "guideUrl": "https://www.collegeessayguy.com/blog/tuskegee-supplemental-essays",
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "public_page",
+    "note": "Current official freshman page lists the shared personal essay choices capped at 650 words. No separate general supplemental prompt is published there; verify scholarship and test-optional route requirements."
    }
   },
   {
@@ -3650,25 +3812,35 @@
    "guideUrl": null,
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "The official Class of 2031 application is open for July 2027 entry. Candidate instructions and writing requirements must be checked inside the candidate portal.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "public_page",
+    "note": "Official candidate portal is the required source for Class of 2031 writing. Secondary public examples are from earlier application cycles and do not establish the current wording or limits. Check your candidate portal."
    }
   },
   {
    "unitid": "164155",
    "directoryName": "United States Naval Academy",
    "sheetName": "United States Naval Academy",
-   "status": "portal",
+   "status": "confirmed",
    "sourceUrl": "https://www.usna.edu/Admissions/Candidate-Instructions.php",
    "guideUrl": null,
-   "prompts": [],
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "In one cohesive statement, trace your interest in naval service and connect the Academy to your long-term goals. Include a real experience that shaped your character and commitment to integrity.",
+     "limitText": "4000 characters",
+     "limit": 4000,
+     "unit": "characters",
+     "requirement": "Required (reported)",
+     "notes": "Both tasks share one combined character limit.",
+     "wording": "summary"
+    }
+   ],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "The official candidate instructions require two essay questions in the application. The previous no-supplement status was incorrect.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "A June 2026 specialist guide shows a portal screenshot and reports one combined personal statement addressing two parts, within 4,000 characters. Verify Class of 2031 wording and length in your own candidate account.",
+    "referenceUrl": "https://www.gainserviceacademyadmission.com/naval-academy-essay-examples/"
    }
   },
   {
@@ -3968,15 +4140,15 @@
    "unitid": "215293",
    "directoryName": "University of Pittsburgh-Pittsburgh Campus",
    "sheetName": "University of Pittsburgh",
-   "status": "portal",
-   "sourceUrl": "https://admissions.pitt.edu/first-year-student/",
+   "status": "none",
+   "sourceUrl": "https://www.frederickhonors.pitt.edu/admissions/first-year-admissions",
    "guideUrl": null,
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 0,
-    "result": "unavailable"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "Official first-year Honors page identifies the Common App essay or Pitt personal statement. The 2026–27 Common App listing is reported as having no standard school-specific question. Older upper-division Honors prompts do not apply to new first-years.",
+    "referenceUrl": "https://collegelister.com/colleges/university-of-pittsburgh-pittsburgh-campus-pa/"
    }
   },
   {
@@ -4020,15 +4192,15 @@
    "unitid": "231174",
    "directoryName": "University of Vermont",
    "sheetName": "University of Vermont",
-   "status": "portal",
-   "sourceUrl": "https://www.uvm.edu/admissions/undergraduate/how-apply-first-years",
+   "status": "none",
+   "sourceUrl": "https://catalogue.uvm.edu/undergraduate/admissioninfo/application/",
    "guideUrl": null,
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "Current official catalog lists one personal essay. The 2026–27 Common App summary reports the general optional short-answer questions were removed. Verify any specialized requirements.",
+    "referenceUrl": "https://collegelister.com/colleges/university-of-vermont-vt/"
    }
   },
   {
@@ -4744,15 +4916,15 @@
    "unitid": "130697",
    "directoryName": "Wesleyan University",
    "sheetName": "Wesleyan University",
-   "status": "portal",
+   "status": "none",
    "sourceUrl": "https://www.wesleyan.edu/admission/undergraduate-admission/first-year.html",
    "guideUrl": null,
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 0,
-    "result": "unavailable"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "The current 2026–27 Common App summary reports no standard school-specific writing supplement. The university checklist does not print member-specific prompts. Verify your route and any special requirements.",
+    "referenceUrl": "https://collegelister.com/colleges/wesleyan-university-ct/"
    }
   },
   {
@@ -4852,15 +5024,15 @@
    "unitid": "168421",
    "directoryName": "Worcester Polytechnic Institute",
    "sheetName": "Worcester Polytechnic Institute",
-   "status": "portal",
+   "status": "none",
    "sourceUrl": "https://www.wpi.edu/apply",
    "guideUrl": "https://www.collegeessayguy.com/blog/worcester-polytechnic-institute-wpi-supplemental-essay",
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 0,
-    "result": "unavailable"
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "The current 2026–27 Common App directory reports no standard school-specific essay. Earlier WPI Right Fit prompts should be treated as historical practice, not current requirements.",
+    "referenceUrl": "https://collegelister.com/lists/colleges-with-no-supplemental-essays/"
    }
   },
   {
@@ -5309,14 +5481,26 @@
    "directoryName": "Rutgers University-New Brunswick",
    "sheetName": "Rutgers University-New Brunswick",
    "guideUrl": null,
-   "sourceUrl": "https://infopacket.admissions.rutgers.edu/apply/first-year-applicants",
-   "status": "portal",
+   "sourceUrl": "https://admissions.rutgers.edu/nb-honorscollege",
+   "status": "confirmed",
    "verification": {
-    "checkedAt": "2026-12-19",
-    "result": "public_page",
-    "note": "Official first-year credentials page explicitly states no Common App supplemental essays for general admission; honors applicants must complete an additional statement in the application."
+    "checkedAt": "2026-12-20",
+    "result": "reported",
+    "note": "Official Fall 2027 Honors page confirms a conditional essay when selecting honors. Current secondary guide reports the 500-word question; verify its precise wording and length in your application.",
+    "referenceUrl": "https://www.esslo.org/supplemental-essays/rutgers"
    },
-   "prompts": []
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Describe how you sought unfamiliar experiences and used them to learn about yourself and the world. Explain how that approach would help you contribute to Rutgers’ Honors College.",
+     "limitText": "500 words",
+     "limit": 500,
+     "unit": "words",
+     "requirement": "Honors College (New Brunswick) applicants (reported)",
+     "notes": null,
+     "wording": "summary"
+    }
+   ]
   },
   {
    "unitid": "171100",
@@ -5339,13 +5523,58 @@
    "guideUrl": null,
    "slug": "toronto",
    "sourceUrl": "https://future.utoronto.ca/supplemental-applications",
-   "status": "portal",
+   "status": "confirmed",
    "verification": {
-    "checkedAt": "2026-12-19",
+    "checkedAt": "2026-12-20",
     "result": "public_page",
-    "note": "Official 2027 admissions guide links different supplementary forms by programme. Exact prompts are programme-specific and remain unverified."
+    "note": "The official September 2027 Trinity College profile lists four 200-word prompts. This applies only to applicants ranking Trinity first in Arts & Science. Rotman and several other programmes use separate portal-specific written/video tasks; confirm your own route."
    },
-   "prompts": []
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Describe an activity or goal you pursued during the past year. Explain the steps you took, its outcome and how it affected you and other people.",
+     "limitText": "200 words",
+     "limit": 200,
+     "unit": "words",
+     "requirement": "Trinity College first-preference applicants",
+     "notes": null,
+     "wording": "summary",
+     "sourceUrl": "https://www.trinity.utoronto.ca/arts-science/how-to-apply/applicant-profile/"
+    },
+    {
+     "order": 2,
+     "prompt": "Recall noticing an obstacle to equitable participation or inclusion. Explain who it affected, what you did, and what you would reconsider now.",
+     "limitText": "200 words",
+     "limit": 200,
+     "unit": "words",
+     "requirement": "Trinity College first-preference applicants",
+     "notes": null,
+     "wording": "summary",
+     "sourceUrl": "https://www.trinity.utoronto.ca/arts-science/how-to-apply/applicant-profile/"
+    },
+    {
+     "order": 3,
+     "prompt": "Reflect on a challenge or setback and explain its effect and what you learned.",
+     "limitText": "200 words",
+     "limit": 200,
+     "unit": "words",
+     "requirement": "Trinity College first-preference applicants",
+     "notes": null,
+     "wording": "summary",
+     "sourceUrl": "https://www.trinity.utoronto.ca/arts-science/how-to-apply/applicant-profile/"
+    },
+    {
+     "order": 4,
+     "prompt": "Describe a specific occasion when you helped another person, the assistance you gave and what followed.",
+     "limitText": "200 words",
+     "limit": 200,
+     "unit": "words",
+     "requirement": "Trinity College first-preference applicants",
+     "notes": null,
+     "wording": "summary",
+     "sourceUrl": "https://www.trinity.utoronto.ca/arts-science/how-to-apply/applicant-profile/"
+    }
+   ]
   },
   {
    "unitid": null,
@@ -5353,14 +5582,81 @@
    "sheetName": "National University of Singapore",
    "guideUrl": null,
    "slug": "nus",
-   "sourceUrl": "https://nus.edu.sg/oam/admissions/using-the-applicant-portal",
-   "status": "portal",
+   "sourceUrl": "https://nus.edu.sg/oam/admissions/aptitude-based-admissions",
+   "status": "confirmed",
    "verification": {
-    "checkedAt": "2026-12-19",
+    "checkedAt": "2026-12-20",
     "result": "public_page",
-    "note": "Official applicant portal identifies short-response and achievement fields; current exact wording and limits remain to be confirmed in the application."
+    "note": "Official current ABA page links the five-question sample and December 2026 AY2027 guide confirms five short responses. These are official sample summaries; verify current fields. Medicine-only applicants have a distinct portfolio."
    },
-   "prompts": []
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Describe an experience beyond your regular coursework that prepared you for the degree choices in your application.",
+     "limitText": "600 characters",
+     "limit": 600,
+     "unit": "characters",
+     "requirement": "General NUS applicants; official sample",
+     "notes": null,
+     "wording": "summary",
+     "sourceUrl": "https://nus.edu.sg/oam/docs/default-source/default-document-library/sample-of-short-response-questions.pdf"
+    },
+    {
+     "order": 2,
+     "prompt": "Describe an initial unsuccessful attempt that later succeeded. Explain what you learned from the first attempt and how you changed your method.",
+     "limitText": "600 characters",
+     "limit": 600,
+     "unit": "characters",
+     "requirement": "General NUS applicants; official sample",
+     "notes": null,
+     "wording": "summary",
+     "sourceUrl": "https://nus.edu.sg/oam/docs/default-source/default-document-library/sample-of-short-response-questions.pdf"
+    },
+    {
+     "order": 3,
+     "prompt": "Identify something important to you and describe a specific way it influenced your life.",
+     "limitText": "600 characters",
+     "limit": 600,
+     "unit": "characters",
+     "requirement": "General NUS applicants; official sample",
+     "notes": null,
+     "wording": "summary",
+     "sourceUrl": "https://nus.edu.sg/oam/docs/default-source/default-document-library/sample-of-short-response-questions.pdf"
+    },
+    {
+     "order": 4,
+     "prompt": "Explain the accomplishment you are most proud of, the people who helped or inspired you, and the relevant NUS values it demonstrates.",
+     "limitText": "1100 characters",
+     "limit": 1100,
+     "unit": "characters",
+     "requirement": "General NUS applicants; official sample",
+     "notes": "Official sample lists Innovation, Resilience, Excellence, Respect and Integrity.",
+     "wording": "summary",
+     "sourceUrl": "https://nus.edu.sg/oam/docs/default-source/default-document-library/sample-of-short-response-questions.pdf"
+    },
+    {
+     "order": 5,
+     "prompt": "Add a relevant aspect of yourself not otherwise represented in the application, if applicable.",
+     "limitText": "600 characters",
+     "limit": 600,
+     "unit": "characters",
+     "requirement": "General NUS applicants; official sample",
+     "notes": null,
+     "wording": "summary",
+     "sourceUrl": "https://nus.edu.sg/oam/docs/default-source/default-document-library/sample-of-short-response-questions.pdf"
+    },
+    {
+     "order": 6,
+     "prompt": "Introduce yourself through the experiences that shaped your values and interest in studying medicine.",
+     "limitText": "500 words",
+     "limit": 500,
+     "unit": "words",
+     "requirement": "Medicine portfolio applicants",
+     "notes": "Separate portfolio; confirm the Medicine-only exception for general short answers.",
+     "wording": "summary",
+     "sourceUrl": "https://medicine.nus.edu.sg/prospective-students/medicine-portfolio/"
+    }
+   ]
   }
  ],
  "promptSets": {

@@ -67,6 +67,7 @@ export default async function NewEssayPage({ searchParams }: { searchParams: Pro
       {supp?.prompt.wording === "summary" ? (
         <div className="notice mt-4 text-sm">
           <p>{t("supplements.summary")}</p>
+          {supp.verification?.referenceUrl ? <p><a href={supp.verification.referenceUrl} target="_blank" rel="noopener noreferrer">{locale === "zh-CN" ? "本季外部题目记录（待官方核对）" : "Current-cycle external report (verify in application)"} ↗</a></p> : null}
           {supp.sourceUrl ? <a href={supp.sourceUrl} target="_blank" rel="noopener noreferrer">{t("supplements.officialPage")} ↗</a> : null}
         </div>
       ) : null}

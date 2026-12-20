@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { EvidenceMap, WritingPractice, type EvidenceAnswer } from "./WritingPractice";
 import type { PublicSchool } from "@/content/supplement-catalog";
 import { buildCoachingPlan, measureDraft } from "@/lib/supplement-coaching";
 import { isStructuredSupplementTask } from "@/lib/supplements";
@@ -48,24 +49,24 @@ export function SupplementExplorer({ schools, cycle, initialLanguage = "en", web
       <aside className="supp-panel"><h2>{say("Choose a school", "选择学校")} ({records.length})</h2><label className="supp-select-label">{say("School", "学校")}<select size={Math.min(10, Math.max(2, records.length))} value={keyOf(school)} onChange={e => { setSelected(e.target.value); setOrder(null); }}>{records.map(record => <option value={keyOf(record)} key={keyOf(record)}>{name(record)} · {record.prompts.length || "—"}</option>)}</select></label><p className="supp-muted">{say("Choose a school to see its writing tasks, source and guidance.", "选择学校后即可查看题目、来源和辅导。")}</p></aside>
       <section className="supp-panel" aria-label={say("Selected school", "已选学校")}><h2>{name(school)}</h2>{zh && school.nameZh ? <p className="supp-muted">{school.directoryName}</p> : null}<p className="supp-muted">{statusCopy[school.status][zh ? 1 : 0]}{school.verification ? ` · ${say("Checked", "核查日期")} ${school.verification.checkedAt}` : ""}</p>
         {school.verification?.note ? <p className="supp-muted" lang="en">{school.verification.note}</p> : <p className="supp-muted">{say("Compiled reference — confirm wording on the official site.", "汇编参考，请在官方页面核实原文。")}</p>}
-        <p>{school.sourceUrl ? <a href={school.sourceUrl} target="_blank" rel="noopener noreferrer">{say("Official source", "官方来源")} ↗</a> : null}{school.guideUrl ? <> · <a href={school.guideUrl} target="_blank" rel="noopener noreferrer">{say("External guide", "外部辅导指南")} ↗</a></> : null}</p>
-        {prompts.length && current ? <><label>{say("Choose a prompt", "选择题目")}<select value={current.order} onChange={e => setOrder(Number(e.target.value))}>{prompts.map(p => <option key={p.order} value={p.order}>#{p.order} · {p.prompt.slice(0, 85)}{p.prompt.length > 85 ? "…" : ""}</option>)}</select></label><PublicWorksheet key={`${keyOf(school)}:${current.order}`} prompt={current} school={school.directoryName} language={language} /></> : <p>{say("Check the official application for current or programme-specific writing requirements.", "请通过官方申请系统核实当前及特定专业的文书要求。")}</p>}
+        <p>{school.sourceUrl ? <a href={school.sourceUrl} target="_blank" rel="noopener noreferrer">{say("Official source", "官方来源")} ↗</a> : null}{school.verification?.referenceUrl ? <> · <a href={school.verification.referenceUrl} target="_blank" rel="noopener noreferrer">{say("Current-cycle external report (verify in application)", "本季外部题目记录（请在申请系统核对）")} ↗</a></> : null}{school.guideUrl ? <> · <a href={school.guideUrl} target="_blank" rel="noopener noreferrer">{say("External guide", "外部辅导指南")} ↗</a></> : null}</p>
+        {prompts.length && current ? <><label>{say("Choose a prompt", "选择题目")}<select value={current.order} onChange={e => setOrder(Number(e.target.value))}>{prompts.map(p => <option key={p.order} value={p.order}>#{p.order} · {p.prompt.slice(0, 85)}{p.prompt.length > 85 ? "…" : ""}</option>)}</select></label><PublicWorksheet key={`${keyOf(school)}:${current.order}`} prompt={current} school={school.directoryName} language={language} sourceUrl={current.sourceUrl ?? school.sourceUrl} referenceUrl={school.verification?.referenceUrl} /></> : <p>{say("Check the official application for current or programme-specific writing requirements.", "请通过官方申请系统核实当前及特定专业的文书要求。")}</p>}
       </section>
     </div> : <p className="supp-panel" role="status">{say("No schools match these filters.", "没有符合筛选条件的学校。")}</p>}
   </div>;
 }
 
-function PublicWorksheet({ prompt, school, language }: { prompt: PublicSchool["prompts"][number]; school: string; language: "en" | "zh" }) {
+function PublicWorksheet({ prompt, school, language, sourceUrl, referenceUrl }: { prompt: PublicSchool["prompts"][number]; school: string; language: "en" | "zh"; sourceUrl?: string | null; referenceUrl?: string }) {
   const zh = language === "zh";
   const say = (en: string, cn: string) => zh ? cn : en;
   const plan = buildCoachingPlan({ ...prompt, school });
   const structured = isStructuredSupplementTask(prompt);
   const [notes, setNotes] = useState(["", "", ""]);
   const [draft, setDraft] = useState("");
-  const [checks, setChecks] = useState<boolean[]>(() => plan.clauses.map(() => false));
+  const [evidence, setEvidence] = useState<EvidenceAnswer[]>(() => plan.evidence.map(() => ({ text: "", checked: false })));
   const measured = measureDraft(draft, prompt);
   function download() {
-    const contents = [school, prompt.prompt, prompt.requirement ?? "", prompt.limitText ?? "", ...plan.outline.flatMap((part, i) => [part.label[language], notes[i]]), ...plan.clauses.map((clause, i) => `${checks[i] ? "[x]" : "[ ]"} ${clause}`), draft].join("\n\n");
+    const contents = [school, prompt.prompt, prompt.requirement ?? "", prompt.limitText ?? "", sourceUrl ?? "", referenceUrl ? `Current-cycle external report: ${referenceUrl}` : "", ...plan.outline.flatMap((part, i) => [part.label[language], notes[i]]), ...plan.evidence.flatMap((task, i) => [`${evidence[i].checked ? "[x]" : "[ ]"} ${task.excerpt}`, evidence[i].text]), draft].join("\n\n");
     const url = URL.createObjectURL(new Blob([contents], { type: "text/plain;charset=utf-8" }));
     const element = document.createElement("a");element.href = url;element.download = "truedraft-supplement-workbook.txt";element.click();setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
@@ -73,13 +74,14 @@ function PublicWorksheet({ prompt, school, language }: { prompt: PublicSchool["p
     <div className="supp-prompt"><p className="supp-muted">{prompt.requirement ?? say("Check requirement", "核实题目要求")} · {prompt.limitText ?? say("Check limit", "核实字数")}{prompt.wording === "summary" ? ` · ${say("Task summary", "题目摘要")}` : ""}</p><p lang="en">{prompt.prompt}</p>{prompt.notes ? <p lang="en" className="supp-muted">{prompt.notes}</p> : null}{prompt.sourceUrl ? <a href={prompt.sourceUrl} target="_blank" rel="noopener noreferrer">{say("Official task source", "此题官方来源")} ↗</a> : null}</div>
     {structured ? <p className="supp-muted">{say("This is a structured application task; confirm its actual fields or submission format. You can use the worksheet to prepare your notes.", "此项为结构化申请任务，请核对正式栏目或提交格式。可使用练习表准备笔记。")}</p> : null}
     <h3>{plan.label[language]}</h3>{plan.details ? <p>{plan.details[language]}</p> : null}
-    {plan.clauses.length ? <fieldset><legend>{say("Check each question you have answered", "逐项核对已回答的子问题")}</legend>{plan.clauses.map((clause, i) => <label className="supp-check" key={i}><input type="checkbox" checked={checks[i]} onChange={e => setChecks(old => old.map((v,j) => i===j ? e.target.checked : v))}/><span lang="en">{clause}</span></label>)}</fieldset> : null}
+    <EvidenceMap tasks={plan.evidence} language={language} answers={evidence} onChange={(index, answer) => setEvidence(old => old.map((value, i) => i === index ? answer : value))} />
     <h3>{say("Your outline", "我的提纲")}</h3><p className="supp-muted">{say("Use your own evidence. Approximate budgets are flexible.", "使用自己的真实素材。建议篇幅可灵活调整。")}</p>
     {plan.outline.map((part, i) => <label key={i}>{part.label[language]} {part.budget!=null ? <span className="supp-muted">(~{part.budget} {prompt.unit === "characters" ? say("characters", "字符") : say("words", "词")})</span> : null}<textarea rows={3} maxLength={1500} value={notes[i]} onChange={e => setNotes(old => old.map((v,j) => i===j ? e.target.value : v))}/></label>)}
     {!structured ? <><label>{say("Try a draft", "试写草稿")}<textarea rows={6} maxLength={20000} value={draft} onChange={e => setDraft(e.target.value)}/></label>
     <p className="supp-count" aria-live="polite">{measured.words} {say(measured.words === 1 ? "word" : "words", "词")} · {measured.characters} {say(measured.characters === 1 ? "character" : "characters", "字符")}{measured.remaining != null ? ` · ${Math.abs(measured.remaining)} ${prompt.unit === "characters" ? say(Math.abs(measured.remaining) === 1 ? "character" : "characters", "字符") : say(Math.abs(measured.remaining) === 1 ? "word" : "words", "词")} ${measured.remaining < 0 ? say("over", "超出") : say("remaining", "可用")}` : ""}</p></> : null}
     {!structured && plan.minimum != null && measured.total < plan.minimum && draft.trim() ? <p className="supp-muted">{say(`Add ${plan.minimum-measured.total} to reach the recorded lower end.`, `距离记录的最低长度还差 ${plan.minimum-measured.total}。`)}</p> : null}
     <p className="supp-muted">{measured.perItem ? say("Check each field separately. ", "请分别核查每个栏目。") : ""}{say("Counts are estimates. Work stays on this page until you download it. Changing prompts, reloading or closing clears the worksheet.", "字数为估计值。下载前内容仅保留在本页。切换题目、刷新或关闭会清除练习。")}</p>
+    {!structured ? <WritingPractice draft={draft} language={language} limit={prompt} /> : null}
     <button className="supp-button" onClick={download}>{say("Download my worksheet", "下载我的练习表")}</button>
   </div>;
 }

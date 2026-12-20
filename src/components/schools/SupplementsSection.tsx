@@ -26,6 +26,7 @@ export function SupplementsSection({
         <div className="notice mt-3 text-sm">
           <p className="font-semibold">{t("supplements.checked", { date: supplements.verification.checkedAt })}</p>
           <p className="mt-1" lang="en">{supplements.verification.note}</p>
+          {supplements.verification.referenceUrl ? <p className="mt-1"><a href={supplements.verification.referenceUrl} target="_blank" rel="noopener noreferrer">{locale === "zh-CN" ? "本季外部题目记录（请在申请系统核对）" : "Current-cycle external report (verify in application)"} ↗</a></p> : null}
           {supplements.verification.result === "unavailable" ? <p className="mt-1">{t("supplements.unavailable")}</p> : null}
         </div>
       ) : null}

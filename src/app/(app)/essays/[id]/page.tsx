@@ -11,6 +11,7 @@ import { recoverStuckRuns } from "@/server/ai/limits";
 import { listBrainstormNotes } from "@/server/services/brainstorm";
 import { isUuid, orNotFound } from "@/server/page-data";
 import { moduleForEssay } from "@/content/writing-lab";
+import { customWritingLimit } from "@/lib/supplement-coaching";
 import { Workspace } from "@/components/editor/Workspace";
 import { findEssaySupplement } from "@/server/services/supplements";
 import { listEntries } from "@/server/services/college-list";
@@ -73,10 +74,11 @@ export default async function EssayPage({ params, searchParams }: { params: Prom
     }
   }
 
+  const recordedLimit = supplement?.prompt ?? customWritingLimit(essay.promptText, essay.wordLimit);
   return (
     <Workspace
       supplement={supplement}
-      practiceModule={moduleForEssay({applicationType:essay.applicationType,prompt:essay.promptText,wordLimit:essay.wordLimit,targetSchool:essay.targetSchool})}
+      practiceModule={moduleForEssay({applicationType:essay.applicationType,prompt:essay.promptText,wordLimit:essay.wordLimit,characterLimit:!essay.wordLimit && recordedLimit.unit === "characters" ? recordedLimit.limit : null,targetSchool:essay.targetSchool})}
       startCoaching={(await searchParams).coach === "1"}
       essay={{
         id: essay.id,

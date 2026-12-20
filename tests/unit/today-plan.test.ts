@@ -110,4 +110,9 @@ describe("quote source offsets", () => {
       findQuoteEvidence("A quiet repair table.", "I started a global charity."),
     ).toBeNull();
   });
+  it("maps equivalent single and double quotation marks to the exact source text", () => {
+    const draft = 'Entries say "fixed brakes." Later ones say "loose spoke."';
+    const match = findQuoteEvidence(draft, "Entries say 'fixed brakes.' Later ones say 'loose spoke.'");
+    expect(match?.text).toBe(draft);
+  });
 });

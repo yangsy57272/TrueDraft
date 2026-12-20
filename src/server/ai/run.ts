@@ -15,6 +15,8 @@ import { hasCurrentConsent } from "../services/consent";
 import { assertOwnedEssay, getEssay, latestVersionMatching, saveVersion } from "../services/essays";
 import { completeRun, createPendingRun, failRun } from "../services/feedback";
 import { privateReferencePassages } from "../services/writing-material";
+import { findEssaySupplement } from "../services/supplements";
+import { coachingGuidance, customWritingLimit } from "@/lib/supplement-coaching";
 import { labGuidance } from "@/content/writing-lab";
 import { getRetrievalGuidance } from "../services/resources";
 import { buildSystemPrompt, buildUserMessage, PROMPT_VERSION, type PromptInput } from "./prompts";
@@ -149,6 +151,12 @@ export async function prepareAiRun(user: AppUser, essayId: string, kind: EssayTo
     brainstorm: ["process", "reflection"],
   };
   promptInput.guidance = [...labGuidance({ applicationType: essay.applicationType, prompt: essay.promptText, wordLimit: essay.wordLimit, kind }), ...await getRetrievalGuidance({ email: user.email }, guidanceCategories[kind], 3000)];
+  if (essay.applicationType === "supplemental" || essay.applicationType === "why_school") {
+    const catalog = await findEssaySupplement(user.id, essay);
+    const recordedLimit = catalog?.prompt;
+    const writingLimit = essay.wordLimit ? customWritingLimit(essay.promptText, essay.wordLimit) : recordedLimit ?? customWritingLimit(essay.promptText, null);
+    promptInput.guidance.unshift({ title: "Supplement prompt coaching plan", source: "TrueDraft original guidance", text: coachingGuidance({ ...writingLimit, prompt: essay.promptText, school: essay.targetSchool }) });
+  }
   promptInput.privateReferences = (await privateReferencePassages(user.id, `${essay.promptText} ${essay.applicationType} ${kind}`)).map(redact);
   const researchId = essay.context?.match(/\[TrueDraft research:([a-zA-Z0-9-]{1,100})\]/)?.[1];
   if (researchId) {

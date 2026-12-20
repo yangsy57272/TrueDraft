@@ -12,7 +12,7 @@ const payload = path.join(dist, 'desktop-payload');
 const windows = process.platform === 'win32';
 const productName = 'TrueDraft';
 const packageName = productName;
-const version = '0.2.0';
+const version = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
 const iconName = 'essay-icon';
 const nodeName = windows ? 'node.exe' : 'node';
 

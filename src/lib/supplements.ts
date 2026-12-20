@@ -13,6 +13,7 @@ const promptSchema = z.object({
   requirement: z.string().max(200).nullable(),
   notes: z.string().max(1000).nullable(),
   wording: z.enum(["official", "summary"]).optional(),
+  sourceUrl: z.url().optional(),
 });
 
 export const supplementFileSchema = z.object({
@@ -77,4 +78,9 @@ export function supplementPromptText(p: { prompt: string; unit: "words" | "chara
 export function matchesSupplementPrompt(text: string, prompt: string) {
   const normal = (value: string) => value.replace(/\s+/g, " ").trim().toLowerCase();
   return normal(text) === normal(prompt) || normal(text).startsWith(`${normal(prompt)} (`);
+}
+
+/** Some catalog entries are application fields or submissions rather than essay drafts. */
+export function isStructuredSupplementTask(p: { prompt: string; unit: "words" | "characters" | null; notes?: string | null }) {
+  return p.unit === null && (/\b(?:selection question|structured activity section|structured fields)\b/i.test(p.notes ?? "") || /\b(submit|upload|provide|record)\b.{0,90}\b(graded.{0,15}paper|portfolio|video|résumé|resume|transcript)\b/i.test(p.prompt));
 }

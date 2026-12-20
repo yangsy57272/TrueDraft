@@ -24,6 +24,7 @@ export async function SiteFooter() {
               <li><Link href="/cds">{t("nav.cdsGuide")}</Link></li>
             </>}
             <li><Link href="/writing-lab">{locale === "zh-CN" ? "写作实验室" : "Writing lab"}</Link></li>
+            <li><Link href="/supplement-library">{locale === "zh-CN" ? "各校文书题库" : "School prompt library"}</Link></li>
             <li><Link href="/model-essays">{locale === "zh-CN" ? "示例文书" : "Model essays"}</Link></li>
             <li><Link href="/resources">{t("nav.resources")}</Link></li>
           </ul>

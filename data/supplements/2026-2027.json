@@ -1,7 +1,7 @@
 {
  "cycle": "2026-2027",
  "description": "Supplemental essay prompts for the 2026–27 application cycle. Prompts are the colleges' own words. Always confirm in the Common App or on the college's website before writing.",
- "provenance": "Imported from a spreadsheet the TrueDraft operator provided: a public quick-reference list compiled by College Essay Guy (last updated 2026-08-21). Only rows marked 'Confirmed for 2026–27' are imported as prompts; the compiler's own guides and commentary are not imported. Public first-year admission pages for previously pending and no-supplement entries were reviewed on 2026-11-11. Newly researched questions are original task summaries linked to the official wording. Unresolved requirements are marked portal, not no-essay.",
+ "provenance": "Imported from a spreadsheet the TrueDraft operator provided: a public quick-reference list compiled by College Essay Guy (last updated 2026-08-21). Only rows marked 'Confirmed for 2026–27' are imported as prompts; the compiler's own guides and commentary are not imported. Public first-year admission pages for previously pending and no-supplement entries were reviewed on 2026-11-11. Newly researched questions are original task summaries linked to the official wording. Unresolved requirements are marked portal, not no-essay. On 2026-12-19 official current admission, programme and international application pages were consulted for additional institutions. New entries paraphrase public tasks, identify the route, and leave unpublished limits unknown.",
  "compiledListUpdated": "2026-08-21",
  "schools": [
   {
@@ -1570,9 +1570,8 @@
    "guideUrl": "https://www.collegeessayguy.com/blog/georgia-tech-supplemental-essays",
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "The current page explicitly identifies the 2026–27 cycle and requires a Common App personal essay. No separate general short answer is listed on that page.",
-    "httpStatus": 200,
+    "checkedAt": "2026-12-19",
+    "note": "Official 2026–27 essay page identifies the shared Common App essay plus optional Common App circumstances fields. No additional general Georgia Tech essay is listed.",
     "result": "public_page"
    }
   },
@@ -1652,9 +1651,9 @@
     {
      "order": 2,
      "prompt": "Describe a time when you strongly disagreed with someone about an idea or issue. How did you communicate or engage with this person? What did you learn from this experience?",
-     "limitText": null,
-     "limit": null,
-     "unit": null,
+     "limitText": "150 words",
+     "limit": 150,
+     "unit": "words",
      "requirement": "Required",
      "notes": null
     },
@@ -1685,7 +1684,12 @@
      "requirement": "Required",
      "notes": null
     }
-   ]
+   ],
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official application requirements confirm five required answers capped at 150 words each; the catalog retains previously recorded portal minimums where available. Confirm exact wording and any minimum in the actual form."
+   }
   },
   {
    "unitid": "115409",
@@ -1900,15 +1904,14 @@
    "unitid": "209056",
    "directoryName": "Lewis & Clark College",
    "sheetName": "Lewis & Clark",
-   "status": "portal",
-   "sourceUrl": "https://college.lclark.edu/offices/admissions/apply/FAQs/",
+   "status": "none",
+   "sourceUrl": "https://college.lclark.edu/offices/admissions/apply/essay_topics/",
    "guideUrl": null,
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official essay page directs applicants to the shared Common App personal statement; current application checklist identifies that essay. Check optional materials or scholarships separately."
    }
   },
   {
@@ -2014,7 +2017,7 @@
    "directoryName": "Massachusetts Institute of Technology",
    "sheetName": "MIT",
    "status": "confirmed",
-   "sourceUrl": null,
+   "sourceUrl": "https://mitadmissions.org/apply/firstyear/essays-activities-academics/",
    "guideUrl": "https://www.collegeessayguy.com/blog/mit-supplemental-essay",
    "prompts": [
     {
@@ -2098,7 +2101,12 @@
      "requirement": "Required",
      "notes": "Short response questions"
     }
-   ]
+   ],
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official 2026–27 page confirms the four main questions, optional information field and four short responses. The page gives approximate ranges; the catalog retains previously recorded portal-specific limits. Verify limits in the actual application."
+   }
   },
   {
    "unitid": "140553",
@@ -2378,14 +2386,35 @@
    "unitid": "441982",
    "directoryName": "Franklin W Olin College of Engineering",
    "sheetName": "Olin College of Engineering",
-   "status": "portal",
-   "sourceUrl": "https://olin.edu/admission/faq",
+   "status": "confirmed",
+   "sourceUrl": "https://olin.edu/admission/apply/admission-process",
    "guideUrl": null,
-   "prompts": [],
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Explain where your values connect with Olin’s mission of improving lives through engineering education, and how you hope to put engineering to work for others.",
+     "limitText": "250-500 words",
+     "limit": 500,
+     "unit": "words",
+     "requirement": "Required",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 2,
+     "prompt": "If the application leaves out something significant about you, share a concrete experience that supplies that missing dimension.",
+     "limitText": "250 words",
+     "limit": 250,
+     "unit": "words",
+     "requirement": "Optional",
+     "notes": null,
+     "wording": "summary"
+    }
+   ],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "result": "search_evidence",
-    "note": "The official admission FAQ identifies an Olin-specific essay in addition to the Common App essay. Confirm the complete current question and limit in your application. The FAQ permits limited brainstorming, research and proofreading assistance while requiring your authentic writing."
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official 2027 admission process publishes a required essay and an optional essay."
    }
   },
   {
@@ -2437,15 +2466,35 @@
    "unitid": "121257",
    "directoryName": "Pitzer College",
    "sheetName": "Pitzer College",
-   "status": "portal",
-   "sourceUrl": "https://www.pitzer.edu/admission-aid/how-apply",
+   "status": "confirmed",
+   "sourceUrl": "https://www.pitzer.edu/admission-aid/how-apply/first-year-applicants",
    "guideUrl": null,
-   "prompts": [],
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Choose one of the college’s five values and explain how you put it into practice in your high-school or community involvement.",
+     "limitText": "650 words",
+     "limit": 650,
+     "unit": "words",
+     "requirement": "Choose one of 2",
+     "notes": "Consider social responsibility, intercultural learning, interdisciplinary study, active participation or environmental sustainability.",
+     "wording": "summary"
+    },
+    {
+     "order": 2,
+     "prompt": "Explain the college experience you seek and connect those goals to your reasons for choosing Pitzer.",
+     "limitText": "650 words",
+     "limit": 650,
+     "unit": "words",
+     "requirement": "Choose one of 2",
+     "notes": null,
+     "wording": "summary"
+    }
+   ],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official first-year checklist and writing supplement list two choices. Select one; use the current form for the exact wording."
    }
   },
   {
@@ -2810,15 +2859,25 @@
    "unitid": "123165",
    "directoryName": "Scripps College",
    "sheetName": "Scripps",
-   "status": "portal",
-   "sourceUrl": "https://www.scrippscollege.edu/admission/apply/first-year-applicants",
+   "status": "confirmed",
+   "sourceUrl": "https://apply.scrippscollege.edu/register/QB-app",
    "guideUrl": null,
-   "prompts": [],
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Explain your reasons for applying to Scripps, grounding your answer in your goals and specific fit.",
+     "limitText": "100-200 words",
+     "limit": 200,
+     "unit": "words",
+     "requirement": "QuestBridge ED / RD applicants only",
+     "notes": "College Match finalists do not submit this form; verify the Common App requirement separately.",
+     "wording": "summary"
+    }
+   ],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 403,
-    "result": "search_evidence"
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official 2027 QuestBridge supplementary application provides a 100–200 word school-fit question for applicable applicants outside the Match. General Common App prompts remain unverified."
    }
   },
   {
@@ -3572,14 +3631,13 @@
    "unitid": "199120",
    "directoryName": "University of North Carolina at Chapel Hill",
    "sheetName": "UNC Chapel Hill",
-   "status": "portal",
+   "status": "none",
    "sourceUrl": "https://admissions.unc.edu/apply/types-of-applications/first-year/",
    "guideUrl": "https://www.collegeessayguy.com/blog/unc-chapel-hill-supplemental-essays",
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 200,
+    "checkedAt": "2026-12-19",
+    "note": "Current first-year checklist identifies the shared personal essay; optional special opportunities and programme requirements must be checked separately. The 2026–27 removal of the two general short answers is also reported by College Transitions.",
     "result": "public_page"
    }
   },
@@ -3821,10 +3879,9 @@
    "guideUrl": "https://www.collegeessayguy.com/blog/university-of-georgia-supplemental-essay",
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "The official Fall 2027 announcement explicitly removes the second essay. Only the Common App personal essay is required for general first-year admission.",
-    "httpStatus": 403,
-    "result": "search_evidence"
+    "checkedAt": "2026-12-19",
+    "note": "Official Fall 2027 admissions announcement explicitly removes the former second essay; the shared Common App personal essay remains required.",
+    "result": "public_page"
    }
   },
   {
@@ -3897,14 +3954,13 @@
    "unitid": "135726",
    "directoryName": "University of Miami",
    "sheetName": "University of Miami",
-   "status": "portal",
-   "sourceUrl": "https://admissions.miami.edu/undergraduate/application-process/admission-requirements/freshman/index.html",
+   "status": "none",
+   "sourceUrl": "https://news.miami.edu/admissions/stories/2026/07/does-the-university-of-miami-require-a-supplemental-essay.html",
    "guideUrl": "https://www.collegeessayguy.com/blog/university-of-miami-supplemental-essays",
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 200,
+    "checkedAt": "2026-12-19",
+    "note": "The University of Miami admissions office explicitly confirms that no UM-specific first-year essay is required for 2026–27. Use the Common App personal essay and check any specialised programme requirements.",
     "result": "public_page"
    }
   },
@@ -3980,7 +4036,7 @@
    "directoryName": "University of Washington-Seattle Campus",
    "sheetName": "University of Washington",
    "status": "confirmed",
-   "sourceUrl": null,
+   "sourceUrl": "https://honors.uw.edu/apply/first-year/",
    "guideUrl": null,
    "prompts": [
     {
@@ -3992,7 +4048,12 @@
      "requirement": "UW Honors applicants",
      "notes": null
     }
-   ]
+   ],
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "note": "Official Autumn 2027 Interdisciplinary Honors page confirms the 450-word Honors-specific essay. General first-year admission uses the common personal statement; the Honors essay applies only when selecting Honors.",
+    "result": "public_page"
+   }
   },
   {
    "unitid": "215062",
@@ -4623,7 +4684,7 @@
    "directoryName": "Washington University in St Louis",
    "sheetName": "Washington University in St. Louis",
    "status": "confirmed",
-   "sourceUrl": null,
+   "sourceUrl": "https://admissions.washu.edu/whats-new-at-washu/",
    "guideUrl": "https://www.collegeessayguy.com/blog/washington-university-st-louis-supplemental-essay",
    "prompts": [
     {
@@ -4653,7 +4714,12 @@
      "requirement": "Joint Program in Business & CS applicants",
      "notes": "Joint Program in Business and Computer Science"
     }
-   ]
+   ],
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "note": "Official Fall 2027 update confirms the 250-word academic-interest response and retirement of the optional general essay. Previously recorded programme-specific tasks require confirmation in the relevant application.",
+    "result": "public_page"
+   }
   },
   {
    "unitid": "168218",
@@ -4772,15 +4838,14 @@
    "unitid": "206589",
    "directoryName": "The College of Wooster",
    "sheetName": "Wooster",
-   "status": "portal",
-   "sourceUrl": "https://wooster.edu/apply",
+   "status": "none",
+   "sourceUrl": "https://explore.wooster.edu/liberal-arts",
    "guideUrl": null,
    "prompts": [],
    "verification": {
-    "checkedAt": "2026-11-11",
-    "note": "Reviewed the public first-year admission information. Confirm current writing, optional and special-program requirements in your application; the public page does not establish a complete cycle-specific prompt set.",
-    "httpStatus": 200,
-    "result": "public_page"
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official admissions recruitment page explicitly states no supplemental essay for general application. Check specialised and scholarship requirements separately."
    }
   },
   {
@@ -4878,7 +4943,12 @@
      "requirement": "Choose one of 3",
      "notes": "Essay · Common App and Coalition App only."
     }
-   ]
+   ],
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "note": "Official 2026–27 essay topics confirm the recorded prompts and their route-specific character/word limits. The academic-interest selection is a structured field rather than an essay.",
+    "result": "public_page"
+   }
   },
   {
    "unitid": null,
@@ -4906,6 +4976,391 @@
      "wording": "summary"
     }
    ]
+  },
+  {
+   "unitid": null,
+   "directoryName": "University of British Columbia",
+   "sheetName": "University of British Columbia",
+   "guideUrl": null,
+   "slug": "ubc",
+   "sourceUrl": "https://you.ubc.ca/applying-ubc/how-to-apply/personal-profile/",
+   "status": "confirmed",
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official personal-profile page lists degree-dependent questions. The online application specifies each exact character limit and the relevant questions; the general range is not a per-question maximum."
+   },
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Introduce yourself through the eyes of people who know you, and explain something you take pride in and its significance.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Depending on degree",
+     "notes": "Confirm the actual character maximum in your portal.",
+     "wording": "summary"
+    },
+    {
+     "order": 2,
+     "prompt": "Identify a value or commitment that matters to you and explain its importance in your life.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Depending on degree",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 3,
+     "prompt": "Describe up to five activities or achievements and your actual responsibilities in each.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Depending on degree",
+     "notes": "Activity entries are structured fields; verify format and limits.",
+     "wording": "summary"
+    },
+    {
+     "order": 4,
+     "prompt": "Select one or two of those activities, explain your role and learning, and identify a suitable referee who can verify your experience.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Depending on degree",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 5,
+     "prompt": "Provide relevant context about academic decisions, circumstances or preparation for your intended subject if useful.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Optional",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 6,
+     "prompt": "Describe a problem or unfamiliar situation, your response, what happened and what you learned.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Vancouver Commerce applicants",
+     "notes": "Degree-specific personal profile question.",
+     "wording": "summary"
+    },
+    {
+     "order": 7,
+     "prompt": "Explain your current contribution to a community and how your education at UBC Sauder could deepen that contribution.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Vancouver Commerce applicants",
+     "notes": "Degree-specific personal profile question.",
+     "wording": "summary"
+    },
+    {
+     "order": 8,
+     "prompt": "Explain your motivation to enter teaching.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Bachelor of Education applicants",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 9,
+     "prompt": "Describe the teacher you aspire to become, using supporting experiences.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Bachelor of Education applicants",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 10,
+     "prompt": "Reflect on work with young people across different backgrounds and needs, what you learned and how it would shape your approach to equitable teaching.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Bachelor of Education applicants",
+     "notes": null,
+     "wording": "summary"
+    }
+   ]
+  },
+  {
+   "unitid": null,
+   "directoryName": "University of Waterloo",
+   "sheetName": "University of Waterloo",
+   "guideUrl": null,
+   "slug": "waterloo",
+   "sourceUrl": "https://uwaterloo.ca/future-students/admissions/admission-information-form",
+   "status": "confirmed",
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "2027 official AIF page publishes four 150-word questions and a structured activity section. Applicable to listed Engineering, Mathematics and Computing and Financial Management programmes; confirm additional forms and interviews."
+   },
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Describe a sustained interest, how and when it began, what it revealed about you, and how that learning will inform your time at Waterloo.",
+     "limitText": "150 words",
+     "limit": 150,
+     "unit": "words",
+     "requirement": "Required for AIF programmes",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 2,
+     "prompt": "Describe a community or group you have contributed to, your influence or leadership and the concrete benefit your involvement brought.",
+     "limitText": "150 words",
+     "limit": 150,
+     "unit": "words",
+     "requirement": "Required for AIF programmes",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 3,
+     "prompt": "Recall witnessing or experiencing unfair treatment. Explain your response and reasoning, what you might change now, and the effect on your perspective.",
+     "limitText": "150 words",
+     "limit": 150,
+     "unit": "words",
+     "requirement": "Required for AIF programmes",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 4,
+     "prompt": "Explain your main aim in attending Waterloo, relevant experience exploring your chosen field, and any advice you sought about other possible paths.",
+     "limitText": "150 words",
+     "limit": 150,
+     "unit": "words",
+     "requirement": "Required for AIF programmes",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 5,
+     "prompt": "List activities outside class with your responsibilities and estimated hours for the 2026 calendar year.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Required for AIF programmes",
+     "notes": "Structured activity section; confirm the fields in the applicant portal.",
+     "wording": "summary"
+    }
+   ]
+  },
+  {
+   "unitid": null,
+   "directoryName": "University of Hong Kong",
+   "sheetName": "University of Hong Kong",
+   "guideUrl": null,
+   "slug": "hku",
+   "sourceUrl": "https://www.admissions.hku.hk/faqs/international",
+   "status": "confirmed",
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official 2027 international/non-JUPAS FAQ specifies one personal statement for all choices and a separate statement for the HKU-UCL law programme."
+   },
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Explain your interest in HKU and the undergraduate programme choices in your application, using evidence from your preparation and goals.",
+     "limitText": "1000 words",
+     "limit": 1000,
+     "unit": "words",
+     "requirement": "Required for international / non-JUPAS",
+     "notes": "One shared statement across programme choices.",
+     "wording": "summary"
+    },
+    {
+     "order": 2,
+     "prompt": "Prepare the separate motivation statement for the HKU-UCL dual degree in law; confirm the specific instructions in the application.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "HKU-UCL Law applicants only",
+     "notes": null,
+     "wording": "summary"
+    }
+   ]
+  },
+  {
+   "unitid": null,
+   "directoryName": "Chinese University of Hong Kong",
+   "sheetName": "Chinese University of Hong Kong",
+   "guideUrl": null,
+   "slug": "cuhk",
+   "sourceUrl": "https://admission.cuhk.edu.hk/application/overseas-other-qualifications-non-local-international-team/faq/",
+   "status": "confirmed",
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official international FAQ for 2027–28 specifies a shared programme-motivation statement and an additional Medicine statement."
+   },
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Explain your reasons for choosing the programme or programmes in your CUHK application.",
+     "limitText": "6000 characters",
+     "limit": 6000,
+     "unit": "characters",
+     "requirement": "Required for international applicants",
+     "notes": "One statement for the programme choices.",
+     "wording": "summary"
+    },
+    {
+     "order": 2,
+     "prompt": "Prepare a separate statement explaining your motivation for Medicine, following its portal instructions.",
+     "limitText": "250 words",
+     "limit": 250,
+     "unit": "words",
+     "requirement": "Medicine applicants only",
+     "notes": null,
+     "wording": "summary"
+    }
+   ]
+  },
+  {
+   "unitid": null,
+   "directoryName": "Hong Kong University of Science and Technology",
+   "sheetName": "Hong Kong University of Science and Technology",
+   "guideUrl": null,
+   "slug": "hkust",
+   "sourceUrl": "https://join.hkust.edu.hk/oas/HKUST_Document_Submission_Guide.pdf",
+   "status": "confirmed",
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "October 2026 official document submission guide identifies a required personal statement without a prescribed structure; international admission timeline is for 2027."
+   },
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Write a personal statement that connects your strengths, interests, motivation and future ambitions to your intended studies.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Required for international qualification holders",
+     "notes": "No prescribed format in the official guide; verify upload specifications.",
+     "wording": "summary"
+    }
+   ]
+  },
+  {
+   "unitid": "129020",
+   "directoryName": "University of Connecticut",
+   "sheetName": "University of Connecticut",
+   "guideUrl": null,
+   "sourceUrl": "https://admissions.uconn.edu/apply/first-year/instructions/",
+   "status": "confirmed",
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official Fall 2027 first-year instructions publish a Nursing additional question. Special Programme in Law has two additional essays; see linked programme instructions. Other programme supplements remain portal-specific."
+   },
+   "prompts": [
+    {
+     "order": 1,
+     "prompt": "Explain what motivated your interest in becoming a nurse, including learning, activities or personal experiences that helped shape it.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Nursing applicants only",
+     "notes": null,
+     "wording": "summary"
+    },
+    {
+     "order": 2,
+     "prompt": "Explain your reasons for applying to the Special Programme in Law and connect your proposed undergraduate study at UConn to your interest in law.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Special Program in Law applicants only",
+     "notes": "Recommended 600–800 words (not a stated hard limit).",
+     "wording": "summary",
+     "sourceUrl": "https://admissions.uconn.edu/apply/first-year/special-programs/law/"
+    },
+    {
+     "order": 3,
+     "prompt": "Discuss experiences that shaped your interest in law and the contribution you hope to make to ethical legal practice.",
+     "limitText": null,
+     "limit": null,
+     "unit": null,
+     "requirement": "Special Program in Law applicants only",
+     "notes": "Recommended 600–800 words (not a stated hard limit).",
+     "wording": "summary",
+     "sourceUrl": "https://admissions.uconn.edu/apply/first-year/special-programs/law/"
+    }
+   ]
+  },
+  {
+   "unitid": "186380",
+   "directoryName": "Rutgers University-New Brunswick",
+   "sheetName": "Rutgers University-New Brunswick",
+   "guideUrl": null,
+   "sourceUrl": "https://infopacket.admissions.rutgers.edu/apply/first-year-applicants",
+   "status": "portal",
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official first-year credentials page explicitly states no Common App supplemental essays for general admission; honors applicants must complete an additional statement in the application."
+   },
+   "prompts": []
+  },
+  {
+   "unitid": "171100",
+   "directoryName": "Michigan State University",
+   "sheetName": "Michigan State University",
+   "guideUrl": null,
+   "sourceUrl": "https://admissions.msu.edu/apply/first-year/how-to-apply",
+   "status": "none",
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official Fall 2027 first-year page describes one shared application essay; special programme requirements are not confirmed."
+   },
+   "prompts": []
+  },
+  {
+   "unitid": null,
+   "directoryName": "University of Toronto",
+   "sheetName": "University of Toronto",
+   "guideUrl": null,
+   "slug": "toronto",
+   "sourceUrl": "https://future.utoronto.ca/supplemental-applications",
+   "status": "portal",
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official 2027 admissions guide links different supplementary forms by programme. Exact prompts are programme-specific and remain unverified."
+   },
+   "prompts": []
+  },
+  {
+   "unitid": null,
+   "directoryName": "National University of Singapore",
+   "sheetName": "National University of Singapore",
+   "guideUrl": null,
+   "slug": "nus",
+   "sourceUrl": "https://nus.edu.sg/oam/admissions/using-the-applicant-portal",
+   "status": "portal",
+   "verification": {
+    "checkedAt": "2026-12-19",
+    "result": "public_page",
+    "note": "Official applicant portal identifies short-response and achievement fields; current exact wording and limits remain to be confirmed in the application."
+   },
+   "prompts": []
   }
  ],
  "promptSets": {

@@ -15,7 +15,7 @@ TrueDraft gives students one space to plan, write and revise personal statements
 - A private library of student-owned stories, notes and references, with encrypted storage and explicit per-reference AI permission.
 - Prompt-specific coaching, brainstorming, feedback, paragraph planning, revision checks, word and character counts, version comparison and export.
 
-TrueDraft supports English and Simplified Chinese. Writing exercises, model essays, and local workspaces are available without an AI connection. AI coaching uses the provider you configure.
+TrueDraft supports English and Simplified Chinese. Writing exercises, model essays, and local workspaces are available without an AI connection. AI coaching uses the provider you configure. See the [real-model evaluation](docs/AI_EVALUATION.md) for the test scenarios, observed results and limitations.
 
 ## Install TrueDraft
 

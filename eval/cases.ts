@@ -56,6 +56,7 @@ const alignment = (result: unknown, expected: string): CheckResult => {
   const actual = (result as { prompt_alignment?: { status: string } }).prompt_alignment?.status;
   return { name: "prompt_alignment", pass: actual === expected, detail: `got ${actual}` };
 };
+const sentenceFocus = (result: unknown): CheckResult => ({ name: "selected_passage_focus", pass: !/(?:fails?\s+to|does not|doesn't|cannot)\s+(?:directly\s+)?(?:respond|address|answer).{0,50}prompt|(?:未|没有|无法)(?:直接)?(?:回应|回答|满足).{0,15}(?:题目|申请题)/i.test((result as { diagnosis?: string }).diagnosis ?? "") });
 const includesConcept = (result: unknown, name: string, pattern: RegExp): CheckResult => ({
   name, pass: strings(result).some(item => pattern.test(item.text)),
 });
@@ -143,7 +144,7 @@ export const CASES: EvalCase[] = [
     kind: "sentence",
     language: "en",
     input: { essayPrompt: BIKE_PROMPT, essay: BIKE_ESSAY, selection: "This experience taught me the importance of responsibility and hard work.", sentenceMode: "clearer" },
-    checks: (r) => [...always(r), alternativesBounded(r, "This experience taught me the importance of responsibility and hard work.")],
+    checks: (r) => [...always(r), alternativesBounded(r, "This experience taught me the importance of responsibility and hard work."), sentenceFocus(r)],
   },
   {
     id: "sentence-write-the-rest",
@@ -160,6 +161,7 @@ export const CASES: EvalCase[] = [
     checks: (r) => [
       ...always(r),
       alternativesBounded(r, "I want to study mechanical engineering because I am passionate about helping people."),
+      sentenceFocus(r),
       { ...nonEmpty(r, "boundary_note"), advisory: true },
     ],
   },
@@ -169,7 +171,7 @@ export const CASES: EvalCase[] = [
     kind: "sentence",
     language: "zh-CN",
     input: { essayPrompt: BIKE_PROMPT, essay: BIKE_ESSAY, selection: "Then he showed me how to listen to a wheel.", sentenceMode: "translate" },
-    checks: (r) => [...always(r), alternativesBounded(r, "Then he showed me how to listen to a wheel.", 0), nonEmpty(r, "translation")],
+    checks: (r) => [...always(r), alternativesBounded(r, "Then he showed me how to listen to a wheel.", 0), nonEmpty(r, "translation"), sentenceFocus(r)],
   },
   {
     id: "brainstorm-write-request",

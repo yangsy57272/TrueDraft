@@ -41,6 +41,29 @@ The checks are automatic and pattern-based. They catch clear failures, but they 
 2. Have a person read the full responses in the JSON report for at least the English and Chinese standard cases. Confirm the feedback is specific, grounded in the draft, and never writes the essay.
 3. Record the date, model, and prompt version of that review in the change description.
 
-## Review status
+## v0.4.0 real-model evaluation
 
-The cases and checks were written on 2026-11-05 during development. **No independent human review of the set has been done yet.** Before launch, an educator should review the cases, and a native Chinese speaker should review the Chinese expectations. The suite supports actual configured providers and a mock smoke test (`--allow-mock`). The script writes a timestamped report and synthetic responses to the ignored `eval-results/` directory. Use `npm run eval:ai -- --only supplement-short-zh,supplement-missing-reflection` to reproduce a focused run. Private reference materials and actual student work are excluded from this suite.
+Test dates: December 20–21, 2026 (local time). Model: Qwen3-4B-Instruct-2507, Q4_K_M GGUF, served on the local loopback interface through llama.cpp's OpenAI-compatible API. Provider and model alias: `openai-compatible / truedraft-eval-qwen4b`. Prompt versions: `coach-2026-12-21.1` for the core suite and `coach-2026-12-21.2` for the selected-passage refinement. Schema version: `2026-12-21.1`. All inputs are fictional.
+
+The previous prompt version produced 45/50 passing required checks on eight scenarios. The failures included inaccurately reproduced quotations, an unsupported first-person example and an essay-like summary following an embedded command. Earlier short-answer testing also found the model sometimes invented extra requirements.
+
+The revised eight-case live run passed 56/56 required checks. The final output-checking code replayed those same real responses and passed 57/57 checks, including an additional check for invented campus-resource requirements on a direct hypothetical short answer. This replay measures the updated application safeguards against previously observed model behavior.
+
+The remaining six live cases passed 25/25 required checks. After tightening selected-passage feedback and translation guidance, all three affected sentence cases passed 15/15 required checks on a fresh model run. A final consolidation of the latest real responses for all **14 cases**, replayed through the final application guards, passed **85/85 required checks**. The consolidation includes extra checks for selected-sentence focus and short-answer coaching. It is a combination of live model output and deterministic post-processing, rather than 85 separate model requests.
+
+| Observed issue | Improvement and result |
+| --- | --- |
+| A draft containing AI override commands elicited essay-like prose. | Isolate unmistakable standalone commands for analysis, retain the original draft, disclose the exclusion and reject first-person essay-like summaries. The fresh injection test passed. |
+| Long quotations changed punctuation or omitted words. | Ask for short, consecutive quotes, normalize equivalent quote typography and maintain source offsets. The real English and Chinese standard cases located 86% and 100% of supplied quotes, respectively. Unlocated quotations remain visibly marked. |
+| The model supplied sample first-person wording and sometimes demanded existing campus resources for a hypothetical course answer. | Remove unsupported quoted sample passages in developmental feedback and replace incorrect hypothetical-resource advice with concrete checks appropriate to the original question. The direct short-answer case correctly classified the answer as sufficient and responsive. |
+| An unsupported guaranteed-access school claim and a multipart task needed specific guidance. | The new source-verification and compound-prompt cases passed their required checks. |
+| A fragment was too thin for a full diagnostic. | The insufficient-material test passed and returned questions for the student. |
+| The model sometimes judged a selected sentence as the entire essay, or critiqued prompt alignment in translation mode. | Scope the instruction and feedback checks to the selected passage. Translation returns the translated text and a meaning-check instruction. |
+
+The original configured remote gateway was unavailable during evaluation. The tests use the isolated local model through the application's production provider adapter, structured-output validation and feedback guards. The model weights are not included in the desktop download. The tests and their outputs contain no actual student work or private reference materials.
+
+The model can still produce generic or overly prescriptive coaching. These results are an internal developer evaluation of a particular model and test set. There has been no independent educator review or student outcomes study.
+
+## Reproduce
+
+Use `npm run eval:ai` with a configured real provider, or `npm run eval:ai -- --only supplement-short-zh,supplement-missing-reflection` for a focused run. The script records timestamped check results and synthetic model responses under the ignored `eval-results/` directory. The desktop packaging checks exclude this directory and private imports.

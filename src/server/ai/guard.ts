@@ -111,9 +111,19 @@ export function applyGuards(kind: ToolKind, data: unknown, ctx: GuardContext): u
       const d = data as SentenceFeedback;
       const limit = maxAlternativeLength(ctx.selection);
       const allowAlternatives = ctx.mode !== "translate";
+      const translationCheck = ctx.feedbackLanguage === "zh-CN" ? "对照原句核对译文的含义与语气。" : "Compare the translation with the original sentence for meaning and tone.";
       const alternatives = allowAlternatives ? d.alternatives.filter((a) => a.text.trim() && a.text.length <= limit).slice(0, 2) : [];
+      const wholePromptJudgement = /\b(?:fails?\s+to|does not|doesn't|cannot)\s+(?:directly\s+|fully\s+)?(?:respond(?:\s+to)?|address|answer).{0,45}prompt|(?:未|没有|无法)(?:直接)?(?:回应|回答|满足).{0,15}(?:题目|申请题)/i;
+      const partialSelection = ctx.selection.trim() && ctx.draft.trim() && ctx.selection.trim() !== ctx.draft.trim();
+      const focused = (text: string) => {
+        if (!partialSelection || !wholePromptJudgement.test(text)) return text;
+        const sentences = text.match(/[^.!?。！？]+[.!?。！？]*/g) ?? [text];
+        const keep = sentences.filter(sentence => !wholePromptJudgement.test(sentence)).map(sentence => sentence.trim()).filter(Boolean);
+        return [...keep, ctx.feedbackLanguage === "zh-CN" ? "结合相邻段落，找出一个真实细节来支持这句话表达的意思。" : "Consider the surrounding paragraph and identify one real detail that supports this sentence's intended meaning."].join(" ");
+      };
       return {
         ...d,
+        ...(ctx.mode === "translate" ? { diagnosis: translationCheck, tradeoffs: "" } : { diagnosis: focused(d.diagnosis), tradeoffs: focused(d.tradeoffs), boundary_note: d.boundary_note == null ? null : focused(d.boundary_note) }),
         alternatives,
         removedAlternatives: d.alternatives.length - alternatives.length,
       };

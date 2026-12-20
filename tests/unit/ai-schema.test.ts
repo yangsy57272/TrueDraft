@@ -119,8 +119,10 @@ describe("structured AI output", () => {
       "sentence",
       { diagnosis: "d", alternatives: [{ text: "x", explanation: "e" }], tradeoffs: "", translation: "翻译", zh_explanation: null, voice_reminder: "", boundary_note: null },
       { draft: "", selection: "x", mode: "translate", wordCount: 0, wordLimit: null },
-    ) as { alternatives: unknown[] };
+    ) as { alternatives: unknown[]; diagnosis: string; tradeoffs: string };
     expect(guarded.alternatives).toHaveLength(0);
+    expect(guarded.diagnosis).toContain("meaning and tone");
+    expect(guarded.tradeoffs).toBe("");
   });
 
   it("locates quotes despite curly quotes and whitespace differences", () => {
@@ -130,6 +132,13 @@ describe("structured AI output", () => {
     expect(quoteAppearsIn('Entries say "fixed brakes." Later ones say "loose spoke."', "Entries say 'fixed brakes.' Later ones say 'loose spoke.'")).toBe(true);
     expect(quoteAppearsIn("He stood near the window, behind the door.", "He stood behind the door.")).toBe(false);
     expect(quoteAppearsIn(draft, "")).toBe(false);
+  });
+  it("keeps selected-sentence feedback focused when a model judges the entire prompt", () => {
+    const response = { diagnosis: "The sentence is vague. It fails to address the prompt’s requirement of explaining a problem.", alternatives: [], tradeoffs: "", translation: null, zh_explanation: null, voice_reminder: "", boundary_note: null };
+    const result = applyGuards("sentence", response, { draft: "I repaired the wheel. This mattered to me.", selection: "This mattered to me.", mode: "clearer", wordCount: 9, wordLimit: 200 }) as typeof response;
+    expect(result.diagnosis).toContain("The sentence is vague");
+    expect(result.diagnosis).toContain("surrounding paragraph");
+    expect(result.diagnosis).not.toContain("fails to address");
   });
   it("does not require existing campus resources for a direct hypothetical course question", () => {
     const wrong = { ...validFeedback, summary: "你的创意清楚。必须连接学校实际资源，以证明其可行性。", primary_priority: { ...validFeedback.primary_priority, title: "核实课程是否在学校存在", explanation: "请核实是否有相关课程、项目或教师支持。" }, revision_plan: [{ task: "核实课程和学校实际资源", why: "证明可行性", zh_note: null }, ...validFeedback.revision_plan.slice(1)] };

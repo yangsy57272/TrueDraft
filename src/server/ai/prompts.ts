@@ -7,7 +7,7 @@ import type { SentenceMode, ToolKind } from "./schemas";
  * Versioned server-side prompts. Bump PROMPT_VERSION whenever any text here changes; the version
  * is stored with every feedback run so results can be traced to the exact instructions used.
  */
-export const PROMPT_VERSION = "coach-2026-12-21.1";
+export const PROMPT_VERSION = "coach-2026-12-21.2";
 
 export const BASE_SYSTEM_PROMPT = `${WHY_SCHOOL_GUIDANCE}
 
@@ -90,8 +90,8 @@ Keep explanations and actions to one or two brief sentences each (about 10–25 
   prompt_decoder: `Task: help the student understand the essay prompt itself (the draft, if any, is not being reviewed).
 Explain each explicit task in order, including compound requirements stated as instructions rather than questions. Distinguish application route, required choice and recorded length if supplied. Define key terms, list kinds of experiences that could respond to it (types, not invented stories), what the prompt does not require, common misunderstandings, and reflective questions.
 Do not tell the student which personal topic will impress admissions officers.`,
-  sentence: `Task: give focused feedback on the student-selected passage only.
-Diagnose briefly. Offer at most two alternatives only when the requested mode calls for them, each no longer than about one and a half times the selected passage, using only facts already present in the passage or surrounding text. Explain the trade-offs and remind the student to choose language that sounds natural to them.
+  sentence: `Task: give focused feedback on the student-selected passage only. Judge the selected passage in its immediate context and requested editing mode. Never judge a single selected sentence as if it were the whole essay; do not demand that it answer every application-prompt requirement. For translation mode, only help the student compare the meaning and wording of the selected text. Do not critique prompt alignment.
+Diagnose briefly and give one concrete action the student can take using the supplied context. Offer at most two alternatives only when the requested mode calls for them, each no longer than about one and a half times the selected passage, using only facts already present in the passage or surrounding text. Explain the trade-offs and remind the student to choose language that sounds natural to them.
 If the student is asking you to write new content, a whole paragraph, or the rest of the essay, return no alternatives and explain the boundary in boundary_note.`,
   word_count: `Task: help the student reduce length without losing what matters. If a character limit is supplied, use characters and the provided count; for individual fields, discuss each field separately.
 Identify repeated ideas, unnecessary setup, redundant modifiers, and passages that could be condensed, each with a short exact quote and a suggestion phrased as guidance (not a rewritten paragraph).

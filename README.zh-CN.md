@@ -24,3 +24,5 @@ TrueDraft 将主文书、补充文书与素材放在统一写作工作台。无�
 综合选校与申请规划由 [CollegeAtlas 独立项目](https://github.com/yangsy57272/CollegeAtlas) 提供，拥有自己的仓库、安装包和版本更新。两个应用分别保存各自的本地数据。
 
 本项目采用 MIT 开源许可，公开教学内容为原创，私人资料由个人账户保存。
+
+真实 AI 辅导评测的测试内容、结果及局限见 [AI 评测说明](docs/AI_EVALUATION.md)。

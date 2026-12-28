@@ -8,6 +8,9 @@ TrueDraft 将主文书、补充文书与素材放在统一写作工作台。无�
 
 ![TrueDraft 中文文书工作台，包含虚构主文书和补充文书](public/showcase/writing-workspace.zh-CN.jpg)
 
+![TrueDraft 选校及题库覆盖状态筛选，英文界面](public/showcase/school-discovery.jpg)
+
+
 *实际界面截图，使用虚构文书。*
 
 ## 主要功能

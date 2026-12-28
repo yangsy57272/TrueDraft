@@ -60,33 +60,36 @@ export default async function EssaySchoolsPage({ searchParams }: { searchParams:
           <h1 className="text-3xl font-semibold sm:text-4xl">{say("Schools & supplements", "选校与补充文书")}</h1>
           <p className="mt-2 max-w-2xl text-ink-soft">{say("Build your writing list, review each school's requirements and get coaching on individual prompts.", "建立你的选校清单，查看每所学校的文书要求，并针对每一道题开展写作辅导。")}</p>
         </div>
+        <div className="flex flex-wrap gap-2">
         <Link className="btn btn-secondary" href="/supplement-library">{say("Browse prompt library", "浏览各校题库")}</Link>
         <Link className="btn btn-secondary" href="/essays/reuse">{say("Essay reuse planner", "文书复用规划")}</Link>
+        </div>
       </div>
-      <div className="mt-7 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div className={`mt-7 grid items-start gap-6 ${selected ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]" : "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"}`}>
         <aside className="min-w-0 space-y-5">
-          <section className="card p-5" aria-labelledby="my-schools">
+          {entries.length > 0 && <section className="card p-5" aria-labelledby="my-schools">
             <h2 id="my-schools" className="text-xl font-semibold">{say("My schools", "我的学校")} <span className="text-sm text-ink-soft">({entries.length})</span></h2>
-            {entries.length ? <ul className="mt-3 space-y-2">
+            <ul className="mt-3 space-y-2">
               {entries.map(entry => <li key={entry.id}>
                 <Link href={schoolHref(entry.id)} aria-current={selected?.id === entry.id ? "page" : undefined} className={`block rounded-lg border p-3 no-underline ${selected?.id === entry.id ? "border-teal bg-teal-soft/50" : "border-line hover:bg-paper-2"}`}>
                   <span className="block font-semibold text-ink">{schoolName(entry)}</span>
                   <span className="mt-1 block text-xs text-ink-soft">{entry.supplements?.status === "confirmed" && (entry.entryYear == null || entry.entryYear === currentYear) ? t("supplements.listCount", { count: entry.supplements.count }) : say("Requirements to check", "要求待核实")} · {entry.essays.length} {say("drafts", "篇文书")}</span>
                 </Link>
               </li>)}
-            </ul> : <p className="mt-3 text-sm text-ink-soft">{say("Search below to add your first school.", "在下方搜索并加入第一所学校。")}</p>}
-          </section>
+            </ul>
+          </section>}
           <section className="card p-5 scroll-mt-6" id="school-search" aria-labelledby="find-schools">
             <h2 id="find-schools" className="text-xl font-semibold">{say("Find schools", "搜索学校")}</h2>
+            {!selected && <p className="mt-2 text-sm text-ink-soft">{say("Search to add your first school.", "搜索并加入第一所学校。")}</p>}
             <form action="/essays/schools#school-search" className="mt-3 space-y-2">
               {selected ? <input type="hidden" name="school" value={selected.id} /> : null}
               <div className="flex gap-2"><input type="search" name="q" defaultValue={q} className="input min-w-0 flex-1" aria-label={say("School name", "学校名称")} placeholder={say("English or Chinese name", "中英文校名")} maxLength={160} />
-              <button className="btn btn-primary">{say("Search", "搜索")}</button></div>
+              <button className="btn btn-primary shrink-0 whitespace-nowrap">{say("Search", "搜索")}</button></div>
               <label className="block text-xs font-medium text-ink-soft">{say("Prompt coverage", "题库覆盖状态")}<select name="coverage" className="input mt-1 w-full" defaultValue={coverage}><option value="all">{say("All schools", "所有学校")}</option><option value="confirmed">{say("Recorded prompts", "已有题目")}</option><option value="unknown">{say("Requirements to check", "要求待核实")}</option><option value="none">{say("No general supplement recorded", "无通用补充题记录")}</option></select></label>
             </form>
             <p className="mt-3 text-xs text-ink-soft">{search.total} {say("matching schools", "所匹配学校")} · {say("Recorded prompts first", "优先显示已收录题目的学校")}</p>
-            <ul className="mt-2 divide-y divide-line">
-              {search.results.map(s => <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+            <ul className={`mt-2 grid gap-x-5 ${selected ? "" : "sm:grid-cols-2"}`}>
+              {search.results.map(s => <li key={s.id} className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-line py-3">
                 <div className="min-w-0 flex-1">
                   <p className="break-words text-sm font-semibold">{zh && s.nameZh ? s.nameZh : s.name}</p>
                   {zh && s.nameZh ? <p className="text-xs text-ink-soft">{s.name}</p> : null}
@@ -176,7 +179,7 @@ export default async function EssaySchoolsPage({ searchParams }: { searchParams:
               <p className="mt-2 text-sm text-ink-soft">{say("Add a programme-specific or portal-only prompt using the actual wording.", "可根据真实题目原文，添加专业特定题目或仅在申请系统显示的题目。")}</p>
               <Link className="btn btn-secondary mt-3" href={`/essays/new?listEntry=${selected.id}&coach=1`}>{say("+ Add my own prompt", "+ 添加自定义题目")}</Link>
             </div>
-          </> : <div className="card paper-lines p-8">
+          </> : <div className="card border-t-4 border-t-teal bg-teal-soft/30 p-5 sm:p-6">
             <h2 className="text-2xl font-semibold">{say("Your school writing plan starts here", "从这里开始你的学校文书计划")}</h2>
             <p className="mt-3 text-ink-soft">{say("Add schools to see their recorded supplemental prompts, limits and coaching options. You can also start a shared personal statement at any time.", "加入学校后，即可查看已收录的补充文书题目、字数要求和辅导。你也可以随时开始写通用主文书。")}</p>
             <Link href="/essays/new?type=personal_statement&coach=1" className="btn btn-primary mt-5">{say("Start my personal statement", "开始我的主文书")}</Link>

@@ -1,10 +1,16 @@
-# TrueDraft v0.4.2 — Writing studio / 独立文书系统
+# TrueDraft v0.4.3 — Writing studio / 独立文书系统
 
 TrueDraft is the free, bilingual writing studio for personal statements and supplemental essays. It includes a shared writing workspace, school prompt catalog, 17 original guided exercises, eleven original fictional model essays with paragraph annotations, student-owned material and private references, and optional AI coaching informed by the relevant practice guides. Exercises and example reading work without an AI connection. The separately published [CollegeAtlas project](https://github.com/yangsy57272/CollegeAtlas) covers university research and application planning.
 
 TrueDraft 是主文书与补充文书共用的免费双语写作工作台，提供选校题库、17 项原创实操练习、11 篇原创虚构示例及逐段解析、个人素材库与私人参考资料库，以及结合题目相关练习的可选 AI 辅导。练习和示例阅读无需 AI 服务。综合选校及申请规划由 [CollegeAtlas 独立项目](https://github.com/yangsy57272/CollegeAtlas) 提供。
 
 ## What's new / 本次更新
+
+- Wider school discovery for first-time users, grouped school tools and an easy transition to the prompt workspace.
+- Dashboard material counts and paginated, searchable private references with visible selection.
+- 新用户拥有更宽敞的选校区，写作工具入口更集中；工作台显示资料数量，私人资料库支持分页及选中提示。
+
+### Previous interface improvements / 上一版本界面完善
 
 - A unified ivory and forest-green writing workspace, with the native product icon, responsive navigation and easier access to material, school prompts, exercises and essay reuse.
 - A cleaner essay dashboard with category counts, search filters, and colour-coded writing tools. Save-version, word counts and feedback controls are visible above the draft.
@@ -58,4 +64,4 @@ Private references can be pasted or imported as TXT, Markdown or a local JSON bu
 
 ## Downloads / 下载
 
-[Windows x64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.2/TrueDraft-Windows-x64.exe) · [Apple Silicon](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.2/TrueDraft-macOS-arm64.dmg) · [Intel Mac](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.2/TrueDraft-macOS-x64.dmg) · [Linux x64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.2/TrueDraft-Linux-x64.tar.gz) · [Linux ARM64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.2/TrueDraft-Linux-arm64.tar.gz)
+[Windows x64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.3/TrueDraft-Windows-x64.exe) · [Apple Silicon](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.3/TrueDraft-macOS-arm64.dmg) · [Intel Mac](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.3/TrueDraft-macOS-x64.dmg) · [Linux x64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.3/TrueDraft-Linux-x64.tar.gz) · [Linux ARM64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.3/TrueDraft-Linux-arm64.tar.gz)

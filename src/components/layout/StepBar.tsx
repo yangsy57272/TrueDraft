@@ -12,7 +12,8 @@ export function StepBar() {
   const { t } = useI18n();
   const pathname = usePathname();
   const index = stepForPath(pathname);
-  if (index === null) return null;
+  // These planning tools span multiple stages of the application journey.
+  if (index === null || ["/my-list/hub", "/my-list/plan", "/my-list/resources", "/my-list/recommenders"].includes(pathname)) return null;
   const step = JOURNEY_STEPS[index];
   const prev = index > 0 ? JOURNEY_STEPS[index - 1] : null;
   const next = index < JOURNEY_STEPS.length - 1 ? JOURNEY_STEPS[index + 1] : null;

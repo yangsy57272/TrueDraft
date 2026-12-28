@@ -32,6 +32,18 @@ test("student saves a story exercise, attaches material to an essay, imports and
   await expect(page.getByText("1 added; 0 already in your library.")).toBeVisible();
   await page.getByRole("button",{name:/example.txt/}).click();
   await expect(page.getByRole("checkbox",{name:/Allow relevant excerpts/})).not.toBeChecked();
+  for(let i=0;i<3;i++){
+    const added=await page.request.post("/api/writing-material",{data:{items:Array.from({length:4},(_,j)=>({kind:"story",title:`Fictional story ${i*4+j}`,body:"Synthetic practice evidence.",tags:[],retrievalAllowed:false}))}});
+    expect(added.ok()).toBe(true);
+  }
+  await page.goto("/dashboard");
+  await expect(page.locator("main").getByRole("link",{name:/My material & references/})).toContainText("14 saved items");
+  await page.goto("/essays/materials");
+  await expect(page.getByText("1–10 of 14 items")).toBeVisible();
+  await page.getByRole("navigation",{name:"Material pages"}).getByRole("button",{name:"Next"}).click();
+  await expect(page.getByText("11–14 of 14 items")).toBeVisible();
+  await page.getByRole("button",{name:"Private references",exact:true}).click();
+  await expect(page.getByText("1–1 of 1 items")).toBeVisible();
   await page.goto(essayUrl);await expect(page.getByRole("link",{name:"Practice for this prompt"})).toBeVisible();
   await expect(page.getByText(/Characters \(with spaces\)/)).toBeVisible();
   await page.getByText("Prompt workshop · offline", { exact: true }).click();

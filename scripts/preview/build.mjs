@@ -15,7 +15,7 @@ for (const { language, filename } of overviewPages) {
 }
 await cp("scripts/preview/overview.css", `${out}/overview.css`);
 await cp("public/showcase/macos-installer.jpg", `${out}/macos-installer.jpg`);
-for (const file of ["writing-workspace.jpg", "writing-workspace.zh-CN.jpg"]) {
+for (const file of ["writing-workspace.jpg", "writing-workspace.zh-CN.jpg", "school-discovery.jpg", "essay-workspace.jpg", "writing-lab.jpg"]) {
   await cp(`public/showcase/${file}`, `${out}/${file}`);
 }
 await cp("public/brand/truedraft.png", `${out}/icon.png`);

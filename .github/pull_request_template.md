@@ -4,4 +4,4 @@ Describe the problem and the resulting behavior. Link a related issue if there i
 
 ## Validation
 
-What did you check? Note any checks you could not run. Include screenshots for UI changes and official source links for college data corrections.
+What did you check? Note any checks you could not run. Include screenshots for UI changes and official source links for supplemental prompt corrections.

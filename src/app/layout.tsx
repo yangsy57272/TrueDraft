@@ -14,11 +14,13 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ToastProvider } from "@/components/ui/Toaster";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
+  const { t, locale } = await getT();
   const name = productName();
   return {
     title: { default: `${name} — ${isEssayEdition() ? brand.tagline.en : "Your application, clearly planned"}`, template: `%s · ${name}` },
-    description: t("meta.description"),
+    description: isEssayEdition() ? t("meta.description") : locale === "zh-CN"
+      ? "探索学校与专业，规划选校、预算、截止日期和申请任务。"
+      : "Explore colleges and majors, organize your college list, deadlines, budget, and application tasks.",
     referrer: "no-referrer",
     icons: { icon: `/brand/${name.toLowerCase()}.png` },
   };

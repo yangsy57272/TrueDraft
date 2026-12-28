@@ -79,7 +79,8 @@ export default async function JourneyPage() {
         </div>
         <Link className="btn btn-primary" href="/my-list/hub">{locale === "zh-CN" ? "申请行动中心" : "Application action centre"} <span aria-hidden="true">→</span></Link>
       </div>
-      <section className="card mt-6 p-5" aria-label={locale === "zh-CN" ? "申请进度" : "Application progress"}>
+      <div className="mt-6 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <section className="card p-5" aria-label={locale === "zh-CN" ? "申请进度" : "Application progress"}>
         <p className="text-sm font-semibold text-ink">{t("journey.progress", { started: startedCount, total: planningSteps.length })}</p>
         <div className="mt-2 flex gap-1" aria-hidden="true">
           {planningSteps.map((s) => (
@@ -90,13 +91,13 @@ export default async function JourneyPage() {
         <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-4 sm:grid-cols-3">
           {[
             { label: locale === "zh-CN" ? "选校清单中的学校" : "Schools on your list", value: list.length, color: "text-teal" },
-            { label: locale === "zh-CN" ? "待办截止事项" : "Open deadlines", value: allDeadlines.filter(deadline => !deadline.done).length, color: "text-amber" },
+            { label: locale === "zh-CN" ? "已记录的待办截止事项" : "Recorded open deadlines", value: allDeadlines.filter(deadline => !deadline.done).length, color: "text-amber" },
             { label: locale === "zh-CN" ? "已保存的文书" : "Saved essays", value: essays.length, color: "text-sage" },
           ].map(item => <div key={item.label}><p className={`text-2xl font-semibold tabular-nums ${item.color}`}>{item.value}</p><p className="text-sm text-ink-soft">{item.label}</p></div>)}
         </div>
       </section>
 
-      <div className={`mt-6 grid gap-4 ${resumeEssay && next ? "md:grid-cols-2" : ""}`}>
+      <div className="grid gap-3">
         {next ? (
           <section className="card border-l-4 p-5 sm:p-6" style={{ borderLeftColor: next.color, background: next.soft }} aria-labelledby="next-step">
             <p className="text-sm font-semibold" style={{ color: next.color }}>
@@ -117,6 +118,8 @@ export default async function JourneyPage() {
             <Link href={`/essays/${resumeEssay.id}`} className="btn btn-secondary mt-auto">{t("journey.openDraft")} <span aria-hidden="true">→</span></Link>
           </section>
         ) : null}
+      </div>
+
       </div>
 
       <h2 className="mt-8 text-xl font-semibold">{t("journey.allSteps")}</h2>

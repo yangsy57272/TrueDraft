@@ -15,6 +15,10 @@ function view(row: typeof writingMaterial.$inferSelect): MaterialView {
 function fingerprint(userId: string, input: MaterialInput) {
   return input.kind === "reference" ? createHmac("sha256", process.env.BETTER_AUTH_SECRET!).update(userId).update("\0").update(input.title).update("\0").update(input.body).digest("hex") : null;
 }
+export async function countWritingMaterials(userId: string) {
+  const [row] = await db.select({ count: sql<number>`count(*)` }).from(writingMaterial).where(eq(writingMaterial.userId, userId));
+  return row?.count ?? 0;
+}
 export async function listWritingMaterials(userId: string) {
   const rows = await db.select().from(writingMaterial).where(eq(writingMaterial.userId, userId)).orderBy(desc(writingMaterial.updatedAt));
   return rows.map(view);

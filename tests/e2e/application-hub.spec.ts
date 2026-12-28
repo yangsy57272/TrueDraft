@@ -44,6 +44,9 @@ test("action centre empty state is bilingual and fits a phone @mobile", async ({
   expect(await noHorizontalOverflow(page)).toBe(true);
   const added = await page.request.post("/api/list", { data: { customSchoolName: "FICTIONAL International School with a deliberately long name", intendedMajor: "Mathematics and interdisciplinary computational science", platform: "other" } });
   expect(added.ok()).toBe(true); await page.reload();
+  await expect(page.getByRole("link", { name: "Review missing dates →" })).toHaveAttribute("href", "#hub-confirm");
+  await expect(page.locator("#hub-confirm")).toContainText("Confirm the application deadline");
+  await expect(page.locator("nav[aria-label='Application journey navigation']")).toHaveCount(0);
   expect(await noHorizontalOverflow(page)).toBe(true);
   const language = await page.request.post("/api/locale", { data: { locale: "zh-CN" } }); expect(language.ok()).toBe(true);
   await page.reload(); await expect(page.getByRole("heading", { name: "申请行动中心", exact: true })).toBeVisible();

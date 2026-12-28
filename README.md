@@ -12,6 +12,9 @@ TrueDraft gives students one space to plan, write and revise personal statements
 
 ![TrueDraft writing dashboard with fictional personal statement and supplemental essay drafts](public/showcase/writing-workspace.jpg)
 
+![TrueDraft school discovery and prompt coverage filter](public/showcase/school-discovery.jpg)
+
+
 *Actual TrueDraft test workspace with fictional drafts.*
 
 | Essay workspace | Guided writing lab |

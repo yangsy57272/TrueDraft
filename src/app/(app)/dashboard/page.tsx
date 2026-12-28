@@ -4,6 +4,7 @@ import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/translate";
 import { requirePageUser } from "@/server/session";
 import { listEssays } from "@/server/services/essays";
+import { countWritingMaterials } from "@/server/services/writing-material";
 import { purgeExpiredEssays } from "@/server/services/account";
 import { isEssayEdition } from "@/config/edition";
 import { EssayActions } from "./EssayActions";
@@ -17,7 +18,7 @@ export default async function DashboardPage({searchParams}: {searchParams: Promi
   const user = await requirePageUser();
   const { t, messages, locale } = await getT();
   await purgeExpiredEssays({ userId: user.id });
-  const essays = await listEssays(user.id);
+  const [essays, materialCount] = await Promise.all([listEssays(user.id), countWritingMaterials(user.id)]);
   const essayEdition = isEssayEdition();
   const params=await searchParams;
   const track=params.track==="personal"||params.track==="supplements"?params.track:"";
@@ -32,7 +33,7 @@ export default async function DashboardPage({searchParams}: {searchParams: Promi
     { value: "supplements", label: say("Supplements & other", "补充文书及其他"), count: essays.filter(essay => essay.applicationType !== "personal_statement").length },
   ];
   const tools = [
-    { href: "/essays/materials", title: say("My material & references", "我的素材与私人资料"), detail: say("Collect real stories and private references.", "保存真实经历及私人参考资料。"), color: "bg-teal-soft text-teal-dark" },
+    { href: "/essays/materials", title: say("My material & references", "我的素材与私人资料"), detail: materialCount ? say(`${materialCount} saved ${materialCount === 1 ? "item" : "items"} · browse your library.`, `已保存 ${materialCount} 条资料 · 浏览资料库。`) : say("Collect real stories and private references.", "保存真实经历及私人参考资料。"), color: "bg-teal-soft text-teal-dark" },
     { href: "/writing-lab", title: say("Writing lab", "写作实验室"), detail: say("Practice each stage of writing.", "从选题到校对进行实操练习。"), color: "bg-sage-soft text-sage" },
     { href: "/model-essays", title: say("Model essays", "示例文书"), detail: say("Study annotated writing techniques.", "学习示例中的逐段写作技巧。"), color: "bg-amber-soft text-amber" },
     { href: "/essays/reuse", title: say("Essay reuse planner", "文书复用规划"), detail: say("Map overlapping prompts and adapt your material.", "规划相似题目并调整已有素材。"), color: "bg-coral-soft text-coral-dark" },

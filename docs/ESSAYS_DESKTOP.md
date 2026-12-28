@@ -1,10 +1,13 @@
-# TrueDraft v0.4.0 — Writing studio / 独立文书系统
+# TrueDraft v0.4.1 — Writing studio / 独立文书系统
 
 TrueDraft is the free, bilingual writing studio for personal statements and supplemental essays. It includes a shared writing workspace, school prompt catalog, 17 original guided exercises, eleven original fictional model essays with paragraph annotations, student-owned material and private references, and optional AI coaching informed by the relevant practice guides. Exercises and example reading work without an AI connection. The separately published [CollegeAtlas project](https://github.com/yangsy57272/CollegeAtlas) covers university research and application planning.
 
 TrueDraft 是主文书与补充文书共用的免费双语写作工作台，提供选校题库、17 项原创实操练习、11 篇原创虚构示例及逐段解析、个人素材库与私人参考资料库，以及结合题目相关练习的可选 AI 辅导。练习和示例阅读无需 AI 服务。综合选校及申请规划由 [CollegeAtlas 独立项目](https://github.com/yangsy57272/CollegeAtlas) 提供。
 
 ## What's new / 本次更新
+
+- v0.4.1 adds a branded macOS drag-to-Applications installer for Apple Silicon and Intel Macs, with ZIP downloads still available.
+- v0.4.1 新增 Apple Silicon 和 Intel Mac 的品牌化 DMG 拖拽式安装界面，继续提供 ZIP 下载。
 
 - [Free school prompt library](https://yangsy57272.github.io/TrueDraft/supplements.html) with bilingual search by school, coverage and theme. All public worksheets run in the browser without a login or AI provider.
 - The 2026–2027 catalog covers 144 institutions, with 484 recorded writing tasks across 121 schools. New or expanded tasks include Drexel Westphal, Florida State honors, Grinnell, Ohio State Stamps Eminence, Toronto Trinity College and the National University of Singapore. Programme-specific and externally reported entries include source links and scope notes; three schools still require portal verification (Florida A&M University, Morgan State University and the United States Military Academy at West Point).
@@ -17,10 +20,10 @@ TrueDraft 是主文书与补充文书共用的免费双语写作工作台，提�
 
 ## Install / 安装
 
-- macOS: unzip and open **TrueDraft.app**. The bundle uses ad-hoc signing; macOS may ask you to confirm the download in Privacy & Security.
+- macOS: open the DMG, drag **TrueDraft.app** to Applications, then launch it from Applications. A ZIP download is also available. The bundle uses ad-hoc signing; macOS may ask you to confirm the download in Privacy & Security.
 - Windows: run **TrueDraft-Windows-x64.exe**. The separate TrueDraft Writing shortcut opens the writing edition.
 - Linux: extract the archive, run `./TrueDraft` or `./install.sh` to add a TrueDraft Writing menu entry.
-- macOS：解压后打开 **TrueDraft.app**。此版本使用临时签名，系统可能要求在隐私与安全性设置中确认打开。
+- macOS：打开 DMG，将 **TrueDraft.app** 拖入 Applications（应用程序）后启动。也可下载 ZIP 版本。此版本使用临时签名，系统可能要求在隐私与安全性设置中确认打开。
 - Windows：运行 **TrueDraft-Windows-x64.exe**，通过 TrueDraft Writing 快捷方式打开文书版。
 - Linux：解压后运行 `./TrueDraft`，或通过 `./install.sh` 添加应用菜单入口。
 
@@ -46,4 +49,4 @@ Private references can be pasted or imported as TXT, Markdown or a local JSON bu
 
 ## Downloads / 下载
 
-[Windows x64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.0/TrueDraft-Windows-x64.exe) · [Apple Silicon](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.0/TrueDraft-macOS-arm64.zip) · [Intel Mac](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.0/TrueDraft-macOS-x64.zip) · [Linux x64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.0/TrueDraft-Linux-x64.tar.gz) · [Linux ARM64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.0/TrueDraft-Linux-arm64.tar.gz)
+[Windows x64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.1/TrueDraft-Windows-x64.exe) · [Apple Silicon](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.1/TrueDraft-macOS-arm64.dmg) · [Intel Mac](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.1/TrueDraft-macOS-x64.dmg) · [Linux x64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.1/TrueDraft-Linux-x64.tar.gz) · [Linux ARM64](https://github.com/yangsy57272/TrueDraft/releases/download/essays-v0.4.1/TrueDraft-Linux-arm64.tar.gz)

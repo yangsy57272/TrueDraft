@@ -24,10 +24,12 @@ Choose your computer's file from the [TrueDraft release page](https://github.com
 | Platform | File |
 | --- | --- |
 | Windows x64 | `TrueDraft-Windows-x64.exe` |
-| macOS, Apple Silicon | `TrueDraft-macOS-arm64.zip` |
-| macOS, Intel | `TrueDraft-macOS-x64.zip` |
+| macOS, Apple Silicon | [TrueDraft-macOS-arm64.dmg](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-macOS-arm64.dmg) |
+| macOS, Intel | [TrueDraft-macOS-x64.dmg](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-macOS-x64.dmg) |
 | Linux x64 | `TrueDraft-Linux-x64.tar.gz` |
 | Linux ARM64 | `TrueDraft-Linux-arm64.tar.gz` |
+
+On macOS, open the DMG and drag **TrueDraft** to Applications. ZIP archives are also available on the release page.
 
 See the [installation and backup guide](docs/ESSAYS_DESKTOP.md) for upgrading from TrueDraft Essays and retaining your writing profile.
 
@@ -44,6 +46,8 @@ npm run cds:import
 npm run supplements:import
 npm run dev
 ```
+
+For macOS desktop builds, use Python 3.10+ and install `python3 -m pip install -r scripts/desktop/dmg-requirements.txt` in your build environment. Set `DMG_PYTHON` to your virtual environment’s Python executable if needed.
 
 Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run quality:check` to verify changes. `npm run desktop:build` creates the TrueDraft writing-edition archive or installer. `npm run preview:build` creates the public static learning site.
 

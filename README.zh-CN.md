@@ -17,6 +17,8 @@ TrueDraft 将主文书、补充文书与素材放在统一写作工作台。无�
 
 ## 下载
 
+macOS 用户下载 DMG 安装映像，打开后将 **TrueDraft** 拖入 Applications（应用程序）。
+
 从 [TrueDraft 发布页面](https://github.com/yangsy57272/TrueDraft/releases/latest) 下载适合 macOS、Windows 或 Linux 的文书版。升级和本地数据保存说明见 [桌面指南](docs/ESSAYS_DESKTOP.md)。
 
 ## 独立相关项目

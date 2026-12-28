@@ -473,25 +473,7 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
             </div>
           ) : null}
 
-          <div className="mt-4">
-            <label htmlFor={`${uid}-editor`} className="sr-only">{t("editor.editorLabel")}</label>
-            <textarea
-              id={`${uid}-editor`}
-              ref={textareaRef}
-              className="paper-lines block w-full resize-none rounded-[var(--radius-card)] border border-line bg-card px-4 py-4 font-serif text-[1.075rem] leading-8 wrap-break-word text-ink focus-visible:outline-3 focus-visible:outline-focus sm:px-6"
-              wrap="soft"
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              onSelect={captureSelection}
-              onKeyUp={captureSelection}
-              onMouseUp={captureSelection}
-              onBlur={() => void save()}
-              spellCheck
-              aria-describedby={`${uid}-wc ${uid}-save`}
-            />
-          </div>
-
-          <div className="mt-3 rounded-xl border border-line bg-paper px-3 py-3">
+          <div className="mt-4 rounded-xl border border-line bg-card px-3 py-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="text-sm">
                 <p id={`${uid}-wc`} aria-live="polite" className="font-medium">
@@ -512,7 +494,7 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
                 <button type="button" className="btn btn-secondary btn-sm" onClick={() => setVersionDialog(true)} disabled={!draft.trim()}>
                   {t("editor.saveVersion")}
                 </button>
-                <button type="button" className="btn btn-accent btn-sm" onClick={getFeedback} disabled={!ai.configured || busy || !draft.trim()} aria-describedby={`${uid}-privacy`}>
+                <button type="button" className="btn btn-primary btn-sm" onClick={getFeedback} disabled={!ai.configured || busy || !draft.trim()} aria-describedby={ai.configured ? `${uid}-privacy` : undefined}>
                   {busy && activeRun?.kind === "full_feedback" ? t("tools.running") : t("editor.getFeedback")}
                 </button>
               </div>
@@ -524,6 +506,24 @@ export function Workspace({ essay, versions, runs, latestFeedback, ai, notes, li
               </p>
             ) : null}
           </div>
+          <div className="mt-3">
+            <label htmlFor={`${uid}-editor`} className="mb-2 block text-sm font-semibold text-ink">{t("editor.editorLabel")}</label>
+            <textarea
+              id={`${uid}-editor`}
+              ref={textareaRef}
+              className="paper-lines block w-full resize-none rounded-[var(--radius-card)] border border-line bg-card px-4 py-4 font-serif text-[1.075rem] leading-8 wrap-break-word text-ink focus-visible:outline-3 focus-visible:outline-focus sm:px-6"
+              wrap="soft"
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              onSelect={captureSelection}
+              onKeyUp={captureSelection}
+              onMouseUp={captureSelection}
+              onBlur={() => void save()}
+              spellCheck
+              aria-describedby={`${uid}-wc ${uid}-save`}
+            />
+          </div>
+
           <p className="mt-2 text-xs text-ink-faint">{t("editor.wordCountNote")}</p>
           <a href={`#${uid}-panel`} className="btn btn-secondary btn-sm mt-3 lg:hidden">{t("editor.openPanel")} ↓</a>
         </div>

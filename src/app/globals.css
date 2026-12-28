@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f6f7fb;
-  --color-paper-2: #eceff7;
+  --color-paper: #f3f6f9;
+  --color-paper-2: #e7edf4;
   --color-card: #ffffff;
-  --color-ink: #172033;
-  --color-ink-soft: #475569;
-  --color-ink-faint: #5b6577;
-  --color-line: #e2e6ef;
-  --color-line-strong: #c3cadb;
-  --color-teal: #4f46e5;
-  --color-teal-dark: #3730a3;
-  --color-teal-soft: #e0e7ff;
+  --color-ink: #202f45;
+  --color-ink-soft: #47566a;
+  --color-ink-faint: #596579;
+  --color-line: #dae2eb;
+  --color-line-strong: #b9c9d9;
+  --color-teal: #2c5288;
+  --color-teal-dark: #24436f;
+  --color-teal-soft: #e2ebf6;
   --color-sage: #0f766e;
   --color-sage-soft: #ccfbf1;
   --color-coral: #e11d48;
@@ -19,12 +19,40 @@
   --color-coral-soft: #ffe4e6;
   --color-amber: #92400e;
   --color-amber-soft: #fef3c7;
-  --color-focus: #1f5fbf;
+  --color-focus: #2d65aa;
 
   --font-serif: "Source Serif 4 Variable", "Source Serif 4", "Iowan Old Style", Georgia, "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
 
   --radius-card: 0.875rem;
+}
+
+/* Match each desktop product's installation artwork. Semantic status colors stay shared. */
+:root {
+  color-scheme: light;
+  --brand-action: #9b4f32;
+  --brand-action-hover: #7f4029;
+  --brand-notice: #edf3fa;
+  --brand-notice-border: #c7d8eb;
+  --brand-rules: rgba(44, 82, 136, 0.06);
+}
+:root[data-product="truedraft"] {
+  --color-paper: #f7f7f1;
+  --color-paper-2: #e8eee7;
+  --color-ink: #20352d;
+  --color-ink-soft: #455950;
+  --color-ink-faint: #59695e;
+  --color-line: #dce4da;
+  --color-line-strong: #b8cabb;
+  --color-teal: #1c684f;
+  --color-teal-dark: #15543f;
+  --color-teal-soft: #e1eee4;
+  --color-focus: #23785b;
+  --brand-action: #8c5828;
+  --brand-action-hover: #72471f;
+  --brand-notice: #eaf3e9;
+  --brand-notice-border: #bfd8c3;
+  --brand-rules: rgba(28, 104, 79, 0.06);
 }
 
 @layer base {
@@ -67,7 +95,7 @@
     border-radius: 4px;
   }
   ::selection {
-    background: #c7d2fe;
+    background: var(--color-teal-soft); color: var(--color-ink);
   }
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -104,10 +132,10 @@
     background: var(--color-card);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
-    box-shadow: 0 1px 2px rgba(23, 32, 51, 0.04), 0 1px 8px rgba(23, 32, 51, 0.03);
+    box-shadow: 0 2px 8px rgba(25, 43, 37, 0.035);
   }
   .paper-lines {
-    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(79, 70, 229, 0.07) 31px, rgba(79, 70, 229, 0.07) 32px);
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--brand-rules) 31px, var(--brand-rules) 32px);
   }
 
   .btn {
@@ -132,20 +160,20 @@
     cursor: not-allowed;
   }
   .btn-primary {
-    background: linear-gradient(135deg, #4f46e5, #6d28d9);
+    background: var(--color-teal);
     color: #fff;
-    box-shadow: 0 1px 2px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 1px 2px rgba(23, 42, 35, 0.12);
   }
   .btn-primary:hover:not(:disabled) {
-    background: linear-gradient(135deg, #4338ca, #5b21b6);
+    background: var(--color-teal-dark);
   }
   .btn-accent {
-    background: linear-gradient(135deg, #e11d48, #c2410c);
+    background: var(--brand-action);
     color: #fff;
-    box-shadow: 0 1px 2px rgba(225, 29, 72, 0.3);
+    box-shadow: 0 1px 2px rgba(23, 42, 35, 0.12);
   }
   .btn-accent:hover:not(:disabled) {
-    background: linear-gradient(135deg, #be123c, #9a3412);
+    background: var(--brand-action-hover);
   }
   .btn-secondary {
     background: var(--color-card);
@@ -249,8 +277,8 @@
     font-size: 0.925rem;
   }
   .notice-info {
-    background: #eef2ff;
-    border-color: #c7d2fe;
+    background: var(--brand-notice);
+    border-color: var(--brand-notice-border);
   }
   .notice-warn {
     background: var(--color-amber-soft);

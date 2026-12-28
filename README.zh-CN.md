@@ -6,6 +6,10 @@
 
 TrueDraft 将主文书、补充文书与素材放在统一写作工作台。无需注册即可在线阅读原创示例，填写练习并下载笔记。桌面版支持私人参考资料、草稿、版本、选校题库和可选 AI 辅导。
 
+![TrueDraft 中文文书工作台，包含虚构主文书和补充文书](public/showcase/writing-workspace.zh-CN.jpg)
+
+*实际界面截图，使用虚构文书。*
+
 ## 主要功能
 
 - 17 项原创互动写作练习与 11 篇逐段解析的原创示例文书。
@@ -19,7 +23,17 @@ TrueDraft 将主文书、补充文书与素材放在统一写作工作台。无�
 
 macOS 用户下载 DMG 安装映像，打开后将 **TrueDraft** 拖入 Applications（应用程序）。
 
-从 [TrueDraft 发布页面](https://github.com/yangsy57272/TrueDraft/releases/latest) 下载适合 macOS、Windows 或 Linux 的文书版。升级和本地数据保存说明见 [桌面指南](docs/ESSAYS_DESKTOP.md)。
+![TrueDraft macOS 拖拽式安装界面](public/showcase/macos-installer.jpg)
+
+| 系统 | 下载 |
+| --- | --- |
+| macOS Apple Silicon（M 系列） | [安装包](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-macOS-arm64.dmg) |
+| macOS Intel | [安装包](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-macOS-x64.dmg) |
+| Windows x64 | [安装程序](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-Windows-x64.exe) |
+| Linux x64 | [压缩包](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-Linux-x64.tar.gz) |
+| Linux ARM64 | [压缩包](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-Linux-arm64.tar.gz) |
+
+升级和本地数据保存说明见 [桌面指南](docs/ESSAYS_DESKTOP.md)。
 
 ## 独立相关项目
 

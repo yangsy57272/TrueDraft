@@ -71,12 +71,15 @@ export default async function JourneyPage() {
   const resumeEssay = essays.find((essay) => essay.status !== "submitted");
 
   return (
-    <div className="container-prose max-w-4xl py-10">
-      <h1 className="text-3xl font-semibold">{t("journey.title")}</h1>
-      <p className="mt-2 text-ink-soft">{t("journey.intro")}</p>
-
-      <p className="mt-5"><Link className="btn btn-primary" href="/my-list/hub">{locale === "zh-CN" ? "申请行动中心：下一步与提交后跟进" : "Application action centre: next steps & follow-ups"}</Link></p>
-      <div className="mt-6">
+    <div className="container-page py-8 sm:py-10">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+        <div className="max-w-2xl">
+          <h1 className="text-3xl font-semibold sm:text-4xl">{t("journey.title")}</h1>
+          <p className="mt-2 text-ink-soft">{t("journey.intro")}</p>
+        </div>
+        <Link className="btn btn-primary" href="/my-list/hub">{locale === "zh-CN" ? "申请行动中心" : "Application action centre"} <span aria-hidden="true">→</span></Link>
+      </div>
+      <section className="card mt-6 p-5" aria-label={locale === "zh-CN" ? "申请进度" : "Application progress"}>
         <p className="text-sm font-semibold text-ink">{t("journey.progress", { started: startedCount, total: planningSteps.length })}</p>
         <div className="mt-2 flex gap-1" aria-hidden="true">
           {planningSteps.map((s) => (
@@ -84,7 +87,14 @@ export default async function JourneyPage() {
           ))}
         </div>
         <p className="mt-2 text-xs text-ink-soft">{t("journey.progressHelp")}</p>
-      </div>
+        <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-4 sm:grid-cols-3">
+          {[
+            { label: locale === "zh-CN" ? "选校清单中的学校" : "Schools on your list", value: list.length, color: "text-teal" },
+            { label: locale === "zh-CN" ? "待办截止事项" : "Open deadlines", value: allDeadlines.filter(deadline => !deadline.done).length, color: "text-amber" },
+            { label: locale === "zh-CN" ? "已保存的文书" : "Saved essays", value: essays.length, color: "text-sage" },
+          ].map(item => <div key={item.label}><p className={`text-2xl font-semibold tabular-nums ${item.color}`}>{item.value}</p><p className="text-sm text-ink-soft">{item.label}</p></div>)}
+        </div>
+      </section>
 
       <div className={`mt-6 grid gap-4 ${resumeEssay && next ? "md:grid-cols-2" : ""}`}>
         {next ? (
@@ -109,36 +119,28 @@ export default async function JourneyPage() {
         ) : null}
       </div>
 
-      {/* Timeline: numbered circles in each step's colour, joined by a line. */}
-      <h2 className="mt-10 text-xl font-semibold">{t("journey.allSteps")}</h2>
-      <ol className="relative mt-4">
+      <h2 className="mt-8 text-xl font-semibold">{t("journey.allSteps")}</h2>
+      <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {steps.map((s, i) => {
           const st = STATUS_STYLE[statuses[s.key]];
-          const started = statuses[s.key] === "started";
           return (
-            <li key={s.key} className="relative flex gap-4 pb-5 last:pb-0">
-              {i < steps.length - 1 ? <span aria-hidden="true" className="absolute left-5 top-11 bottom-0 w-0.5 -translate-x-1/2" style={{ background: started ? s.color : "#d6d3d1" }} /> : null}
-              <span
-                aria-hidden="true"
-                className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-serif text-lg font-bold"
-                style={started ? { background: s.color, color: "#fff" } : { background: "#fff", color: s.color, border: `2px solid ${s.color}` }}
-              >
-                {i + 1}
-              </span>
-              <div className="card min-w-0 flex-1 p-4 sm:p-5">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h3 className="flex-[1_1_12rem] text-lg font-semibold">
-                    <span className="sr-only">{i + 1}. </span>
-                    {t(`journey.steps.${s.key}.title`)}
-                  </h3>
-                  <span className={`badge ${st.cls}`}>
-                    <span aria-hidden="true">{st.icon}</span>
-                    {t(st.key as never)}
-                  </span>
-                </div>
+            <li key={s.key} className="card flex min-w-0 flex-col border-t-4 p-4 sm:p-5" style={{ borderTopColor: s.color }}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-lg text-sm font-semibold" style={{ background: s.soft, color: s.color }}>
+                  {i + 1}
+                </span>
+                <span className={`badge ${st.cls}`}>
+                  <span aria-hidden="true">{st.icon}</span>
+                  {t(st.key as never)}
+                </span>
+              </div>
+              <h3 className="mt-3 text-lg font-semibold">
+                <span className="sr-only">{i + 1}. </span>
+                {t(`journey.steps.${s.key}.title`)}
+              </h3>
                 <p className="mt-2 text-sm text-ink-soft">{t(`journey.steps.${s.key}.body`)}</p>
                 {facts[s.key] ? <p className="mt-2 text-sm font-medium">{facts[s.key]}</p> : null}
-                <div className="mt-3 flex flex-wrap items-center gap-2">
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
                   <Link href={s.href} className="btn btn-secondary btn-sm">
                     {t(`journey.actions.${s.key}`)} <span aria-hidden="true">→</span>
                   </Link>
@@ -150,7 +152,6 @@ export default async function JourneyPage() {
                     <Link href="/guides/personal-statement" className="btn btn-secondary btn-sm">{t("guide.navLink")}</Link>
                   ) : null}
                 </div>
-              </div>
             </li>
           );
         })}

@@ -2,9 +2,21 @@
 
 **Free bilingual writing practice and application-essay coaching.**
 
+[![Latest release](https://img.shields.io/github/v/release/yangsy57272/TrueDraft?label=download&color=1c684f)](https://github.com/yangsy57272/TrueDraft/releases/latest)
+[![CI](https://github.com/yangsy57272/TrueDraft/actions/workflows/ci.yml/badge.svg)](https://github.com/yangsy57272/TrueDraft/actions/workflows/ci.yml)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 [Try the free writing lab](https://yangsy57272.github.io/TrueDraft/writing.html) · [School prompt library](https://yangsy57272.github.io/TrueDraft/supplements.html) · [Download TrueDraft](https://github.com/yangsy57272/TrueDraft/releases/latest) · [中文说明](README.zh-CN.md) · [Installation guide](docs/ESSAYS_DESKTOP.md) · [Report an issue](https://github.com/yangsy57272/TrueDraft/issues)
 
 TrueDraft gives students one space to plan, write and revise personal statements and supplemental essays. The public writing lab is free to use in a browser, with downloadable exercises and annotated original fictional examples. The desktop app adds private, encrypted writing material, a school prompt catalog, drafts, versions and optional AI coaching.
+
+![TrueDraft writing dashboard with fictional personal statement and supplemental essay drafts](public/showcase/writing-workspace.jpg)
+
+*Actual TrueDraft test workspace with fictional drafts.*
+
+| Essay workspace | Guided writing lab |
+| --- | --- |
+| [![TrueDraft prompt, draft and coaching workspace](public/showcase/essay-workspace.jpg)](public/showcase/essay-workspace.jpg) | [![TrueDraft guided exercise catalogue](public/showcase/writing-lab.jpg)](public/showcase/writing-lab.jpg) |
 
 ## Writing tools
 
@@ -23,13 +35,15 @@ Choose your computer's file from the [TrueDraft release page](https://github.com
 
 | Platform | File |
 | --- | --- |
-| Windows x64 | `TrueDraft-Windows-x64.exe` |
+| Windows x64 | [TrueDraft-Windows-x64.exe](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-Windows-x64.exe) |
 | macOS, Apple Silicon | [TrueDraft-macOS-arm64.dmg](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-macOS-arm64.dmg) |
 | macOS, Intel | [TrueDraft-macOS-x64.dmg](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-macOS-x64.dmg) |
-| Linux x64 | `TrueDraft-Linux-x64.tar.gz` |
-| Linux ARM64 | `TrueDraft-Linux-arm64.tar.gz` |
+| Linux x64 | [TrueDraft-Linux-x64.tar.gz](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-Linux-x64.tar.gz) |
+| Linux ARM64 | [TrueDraft-Linux-arm64.tar.gz](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-Linux-arm64.tar.gz) |
 
 On macOS, open the DMG and drag **TrueDraft** to Applications. ZIP archives are also available on the release page.
+
+![TrueDraft native macOS drag-to-Applications installer](public/showcase/macos-installer.jpg)
 
 See the [installation and backup guide](docs/ESSAYS_DESKTOP.md) for upgrading from TrueDraft Essays and retaining your writing profile.
 

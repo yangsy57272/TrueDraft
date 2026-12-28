@@ -4,13 +4,13 @@
  * where they are; every colour passes WCAG AA (4.5:1) with white text.
  */
 export const JOURNEY_STEPS = [
-  { key: "profile", href: "/profile", paths: ["/profile"], color: "#4338ca", soft: "#e0e7ff" },
-  { key: "majors", href: "/majors", paths: ["/majors"], color: "#6d28d9", soft: "#ede9fe" },
-  { key: "cds", href: "/cds", paths: ["/cds"], color: "#0369a1", soft: "#e0f2fe" },
-  { key: "schools", href: "/schools/recommended", paths: ["/schools"], color: "#0f766e", soft: "#ccfbf1" },
-  { key: "list", href: "/my-list", paths: ["/my-list"], color: "#c2410c", soft: "#ffedd5" },
-  { key: "essays", href: "/dashboard", paths: ["/dashboard", "/essays"], color: "#be185d", soft: "#fce7f3" },
-  { key: "track", href: "/my-list/deadlines", paths: ["/my-list/deadlines"], color: "#15803d", soft: "#dcfce7" },
+  { key: "profile", href: "/profile", paths: ["/profile"], color: "#32598d", soft: "#e5edf9" },
+  { key: "majors", href: "/majors", paths: ["/majors"], color: "#735397", soft: "#eee7f5" },
+  { key: "cds", href: "/cds", paths: ["/cds"], color: "#256a8c", soft: "#e3f0f5" },
+  { key: "schools", href: "/schools/recommended", paths: ["/schools"], color: "#257262", soft: "#e2f1ea" },
+  { key: "list", href: "/my-list", paths: ["/my-list"], color: "#9b542e", soft: "#faeadb" },
+  { key: "essays", href: "/dashboard", paths: ["/dashboard", "/essays"], color: "#a14761", soft: "#f6e5ec" },
+  { key: "track", href: "/my-list/deadlines", paths: ["/my-list/deadlines"], color: "#276d46", soft: "#e4f1e6" },
 ] as const;
 
 export type JourneyStepKey = (typeof JOURNEY_STEPS)[number]["key"];

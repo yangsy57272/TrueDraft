@@ -111,6 +111,8 @@ function packMac() {
   const zip = path.join(dist, `${packageName}-macOS-${process.arch}.zip`);
   if (fs.existsSync(zip)) fs.unlinkSync(zip);
   run('ditto', ['-c', '-k', '--keepParent', bundle, zip]);
+  const dmg = path.join(dist, `${packageName}-macOS-${process.arch}.dmg`);
+  run(process.env.DMG_PYTHON || 'python3', [path.join(import.meta.dirname, 'build-dmg.py'), bundle, dmg]);
 }
 
 function packLinux() {

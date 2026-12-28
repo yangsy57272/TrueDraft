@@ -1,12 +1,12 @@
-# TrueDraft
+# TrueDraft — Free College Essay Writing Studio
 
-**Free bilingual writing practice and application-essay coaching.**
+**Free open-source personal statement and supplemental essay writing, school prompt search, annotated model essays and optional AI coaching.**
 
 [![Latest release](https://img.shields.io/github/v/release/yangsy57272/TrueDraft?label=download&color=1c684f)](https://github.com/yangsy57272/TrueDraft/releases/latest)
 [![CI](https://github.com/yangsy57272/TrueDraft/actions/workflows/ci.yml/badge.svg)](https://github.com/yangsy57272/TrueDraft/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[Try the free writing lab](https://yangsy57272.github.io/TrueDraft/writing.html) · [School prompt library](https://yangsy57272.github.io/TrueDraft/supplements.html) · [Download TrueDraft](https://github.com/yangsy57272/TrueDraft/releases/latest) · [中文说明](README.zh-CN.md) · [Installation guide](docs/ESSAYS_DESKTOP.md) · [Report an issue](https://github.com/yangsy57272/TrueDraft/issues)
+[Product website](https://yangsy57272.github.io/TrueDraft/) · [Try the free writing lab](https://yangsy57272.github.io/TrueDraft/writing.html) · [School prompt library](https://yangsy57272.github.io/TrueDraft/supplements.html) · [Download TrueDraft](https://github.com/yangsy57272/TrueDraft/releases/latest) · [中文说明](README.zh-CN.md) · [Installation guide](docs/ESSAYS_DESKTOP.md) · [Report an issue](https://github.com/yangsy57272/TrueDraft/issues)
 
 TrueDraft gives students one space to plan, write and revise personal statements and supplemental essays. The public writing lab is free to use in a browser, with downloadable exercises and annotated original fictional examples. The desktop app adds private, encrypted writing material, a school prompt catalog, drafts, versions and optional AI coaching.
 
@@ -27,7 +27,7 @@ TrueDraft gives students one space to plan, write and revise personal statements
 - 11 annotated original model essays to study paragraph-level writing choices.
 - A unified writing workspace with school selection, 144 tracked institutions, 484 recorded tasks across 121 schools, and reuse planning. The prompt library includes current-cycle source links, evidence maps, offline worksheets, timed practice, and paragraph/field-by-field review.
 - Searchable public prompt library, prompt-specific outlines, live word/character budgets, worksheet export, school-task progress filters and saved private notes.
-- A private library of student-owned stories, notes and references, with encrypted storage and explicit per-reference AI permission.
+- A searchable, paginated private library of student-owned stories, notes and references, with saved item counts, encrypted storage and explicit per-reference AI permission.
 - Prompt-specific coaching, brainstorming, feedback, paragraph planning, revision checks, word and character counts, version comparison and export.
 
 TrueDraft supports English and Simplified Chinese. Writing exercises, model essays, and local workspaces are available without an AI connection. AI coaching uses the provider you configure. See the [real-model evaluation](docs/AI_EVALUATION.md) for the test scenarios, observed results and limitations.
@@ -43,6 +43,8 @@ Choose your computer's file from the [TrueDraft release page](https://github.com
 | macOS, Intel | [TrueDraft-macOS-x64.dmg](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-macOS-x64.dmg) |
 | Linux x64 | [TrueDraft-Linux-x64.tar.gz](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-Linux-x64.tar.gz) |
 | Linux ARM64 | [TrueDraft-Linux-arm64.tar.gz](https://github.com/yangsy57272/TrueDraft/releases/latest/download/TrueDraft-Linux-arm64.tar.gz) |
+
+[Verify downloads (SHA256)](https://github.com/yangsy57272/TrueDraft/releases/latest/download/SHA256SUMS.txt) · [Release notes](https://github.com/yangsy57272/TrueDraft/releases/latest)
 
 On macOS, open the DMG and drag **TrueDraft** to Applications. ZIP archives are also available on the release page.
 

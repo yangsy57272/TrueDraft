@@ -20,10 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: `${name} — ${isEssayEdition() ? brand.tagline.en : "Your application, clearly planned"}`, template: `%s · ${name}` },
     description: t("meta.description"),
     referrer: "no-referrer",
+    icons: { icon: `/brand/${name.toLowerCase()}.png` },
   };
 }
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#4f46e5" };
+export function generateViewport(): Viewport {
+  return { width: "device-width", initialScale: 1, themeColor: isEssayEdition() ? "#1c684f" : "#2c5288" };
+}
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { t, locale } = await getT();
@@ -33,7 +36,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const demo = process.env.NODE_ENV === "production" && isDemoMode();
 
   return (
-    <html lang={htmlLang(locale)}>
+    <html lang={htmlLang(locale)} data-product={productName().toLowerCase()}>
       <body className="flex min-h-screen flex-col">
         <I18nProvider locale={locale} product={productName()}>
           <ToastProvider>

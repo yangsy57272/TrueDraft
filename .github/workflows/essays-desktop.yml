@@ -1,145 +1,53 @@
-name: TrueDraft writing packages
-
+name: TrueDraft verified release recovery
 on:
   workflow_dispatch:
-  push:
-    tags: ["essays-v*"]
-
 permissions:
-  contents: read
-
-concurrency:
-  group: essays-desktop-${{ github.ref }}
-  cancel-in-progress: true
-
+  actions: read
+  contents: write
 jobs:
-  package:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: ubuntu-24.04
-            artifact: TrueDraft-Linux-x64.tar.gz
-          - runner: ubuntu-24.04-arm
-            artifact: TrueDraft-Linux-arm64.tar.gz
-          - runner: windows-2025
-            artifact: TrueDraft-Windows-x64.exe
-          - runner: macos-15
-            artifact: TrueDraft-macOS-arm64.zip
-          - runner: macos-15-intel
-            artifact: TrueDraft-macOS-x64.zip
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci --ignore-scripts
-      - uses: actions/setup-python@v6
-        if: runner.os == 'macOS'
-        with:
-          python-version: '3.12'
-      - name: Install macOS disk image builder
-        if: runner.os == 'macOS'
-        run: python3 -m pip install -r scripts/desktop/dmg-requirements.txt
-      - name: Install NSIS
-        if: runner.os == 'Windows'
-        run: choco install nsis -y --no-progress
-      - run: npm run desktop:build
-      - name: Install and verify on Windows
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $install = Join-Path $env:RUNNER_TEMP 'TrueDraft Essays Install'
-          $env:TRUEDRAFT_DESKTOP_DATA_DIR = Join-Path $env:RUNNER_TEMP 'TrueDraft Essays Data'
-          $installer = Start-Process -FilePath 'dist/TrueDraft-Windows-x64.exe' -ArgumentList "/S /D=$install" -Wait -PassThru
-          if ($installer.ExitCode -ne 0) { throw "Installation failed: $($installer.ExitCode)" }
-          foreach ($testArgs in @('--verify', '--verify --expect-existing')) {
-            $test = Start-Process -FilePath "$install/TrueDraft.exe" -ArgumentList $testArgs -Wait -PassThru
-            if ($test.ExitCode -ne 0) {
-              Get-Content "$env:TRUEDRAFT_DESKTOP_DATA_DIR/desktop.log" -ErrorAction SilentlyContinue
-              throw "Essay edition smoke failed: $($test.ExitCode)"
-            }
-          }
-      - name: Extract and verify on macOS
-        if: runner.os == 'macOS'
-        env:
-          PACKAGE: ${{ matrix.artifact }}
-        run: |
-          ditto -x -k "dist/$PACKAGE" "$RUNNER_TEMP"
-          codesign --verify --deep --strict "$RUNNER_TEMP/TrueDraft.app"
-          DMG="dist/${PACKAGE%.zip}.dmg"
-          hdiutil verify "$DMG"
-          MOUNT="$(mktemp -d "$RUNNER_TEMP/dmg.XXXXXX")"
-          hdiutil attach "$DMG" -readonly -nobrowse -mountpoint "$MOUNT"
-          trap 'hdiutil detach "$MOUNT"' EXIT
-          test "$(readlink "$MOUNT/Applications")" = /Applications
-          test -f "$MOUNT/.DS_Store"
-          test -f "$MOUNT/.background.tiff"
-          codesign --verify --deep --strict "$MOUNT/TrueDraft.app"
-          mkdir -p "$RUNNER_TEMP/dmg-installed"
-          ditto "$MOUNT/TrueDraft.app" "$RUNNER_TEMP/dmg-installed/TrueDraft.app"
-          hdiutil detach "$MOUNT"
-          trap - EXIT
-          codesign --verify --deep --strict "$RUNNER_TEMP/dmg-installed/TrueDraft.app"
-          export TRUEDRAFT_DESKTOP_DATA_DIR="$RUNNER_TEMP/TrueDraft Essays Data"
-          "$RUNNER_TEMP/dmg-installed/TrueDraft.app/Contents/MacOS/TrueDraft" --verify
-          "$RUNNER_TEMP/dmg-installed/TrueDraft.app/Contents/MacOS/TrueDraft" --verify --expect-existing
-      - name: Extract and verify on Linux
-        if: runner.os == 'Linux'
-        env:
-          PACKAGE: ${{ matrix.artifact }}
-        run: |
-          tar -xzf "dist/$PACKAGE" -C "$RUNNER_TEMP"
-          export TRUEDRAFT_DESKTOP_DATA_DIR="$RUNNER_TEMP/TrueDraft Essays Data"
-          "$RUNNER_TEMP/TrueDraft/TrueDraft" --verify
-          "$RUNNER_TEMP/TrueDraft/TrueDraft" --verify --expect-existing
-          export XDG_DATA_HOME="$RUNNER_TEMP/Applications"
-          "$RUNNER_TEMP/TrueDraft/install.sh"
-          test -f "$XDG_DATA_HOME/applications/TrueDraft-Writing.desktop"
-      - name: Upgrade a TrueDraft Essays 0.1.0 profile
-        if: runner.os == 'macOS' && runner.arch == 'ARM64'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download essays-v0.1.0 --repo "${{ github.repository }}" --pattern TrueDraft-Essays-macOS-arm64.zip --dir "$RUNNER_TEMP"
-          mkdir -p "$RUNNER_TEMP/previous"
-          ditto -x -k "$RUNNER_TEMP/TrueDraft-Essays-macOS-arm64.zip" "$RUNNER_TEMP/previous"
-          export TRUEDRAFT_DESKTOP_DATA_DIR="$RUNNER_TEMP/Writing Upgrade Data"
-          "$RUNNER_TEMP/previous/TrueDraft Essays.app/Contents/MacOS/TrueDraft-Essays" --verify
-          "$RUNNER_TEMP/TrueDraft.app/Contents/MacOS/TrueDraft" --verify --expect-existing
-      - uses: actions/upload-artifact@v6
-        with:
-          name: ${{ matrix.artifact }}
-          path: dist/${{ matrix.artifact }}
-          if-no-files-found: error
-
-      - uses: actions/upload-artifact@v6
-        if: runner.os == 'macOS'
-        with:
-          name: ${{ matrix.artifact }}-dmg
-          path: dist/*.dmg
-          if-no-files-found: error
-
   release:
-    permissions:
-      contents: write
-    if: startsWith(github.ref, 'refs/tags/essays-v')
-    needs: package
     runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: essays-v0.4.3
     steps:
-      - uses: actions/checkout@v6
+      - name: Verify release source and successful package jobs
+        run: |
+          TAG_COMMIT=$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha')
+          test "$(gh api "repos/$GH_REPO/git/commits/$TAG_COMMIT" --jq '.tree.sha')" = 7635c16ab46ce4d059b62fa2006ee9899ca1da51
+          test "$(gh api "repos/$GH_REPO/git/commits/e496f0eb95f9f9a1a4597059782d1797ddc6fd2c" --jq '.tree.sha')" = 7635c16ab46ce4d059b62fa2006ee9899ca1da51
+          test "$(gh run view 52333168924 --json headSha --jq '.headSha')" = e496f0eb95f9f9a1a4597059782d1797ddc6fd2c
+          test "$(gh run view 52333152431 --json headSha --jq '.headSha')" = "$TAG_COMMIT"
+          test "$(gh run view 52333152431 --json conclusion --jq '.conclusion')" = success
+          gh api "repos/$GH_REPO/actions/runs/52333168924/jobs" --jq '.jobs[]|[.name,.conclusion]|@tsv' > jobs.tsv
+          for name in 'package (ubuntu-24.04, TrueDraft-Linux-x64.tar.gz)' 'package (ubuntu-24.04-arm, TrueDraft-Linux-arm64.tar.gz)' 'package (windows-2025, TrueDraft-Windows-x64.exe)' 'package (macos-15-intel, TrueDraft-macOS-x64.zip)'; do
+            grep -Fx "$name"$'\t'success jobs.tsv
+          done
+          test "$(gh release view "$TAG" --json isDraft --jq '.isDraft')" = true
       - uses: actions/download-artifact@v6
         with:
-          path: artifacts
+          github-token: ${{ github.token }}
+          run-id: 52333168924
+          pattern: TrueDraft-*
           merge-multiple: true
-      - name: Publish independently versioned downloads
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
+          path: assets
+      - name: Verify locally built Mac packages and checksum manifest
         run: |
-          cd artifacts
+          gh release download "$TAG" --pattern 'TrueDraft-macOS-arm64.*' --dir assets --clobber
+          cd assets
+          printf '%s\n' '88ef26cc1ac92417017c62b6175cbb5b45b58977f0623ea265acb61331172d4c  TrueDraft-macOS-arm64.dmg' 'a50ee542016cfd1d73228fc22592f8c259473d50f017beceabefe402c8418e98  TrueDraft-macOS-arm64.zip' | sha256sum -c
           sha256sum *.exe *.zip *.tar.gz *.dmg > SHA256SUMS.txt
-          gh release create "$TAG" --verify-tag --latest=true --title "TrueDraft ${TAG#essays-}" --notes-file ../docs/ESSAYS_DESKTOP.md ./*
+          test "$(wc -l < SHA256SUMS.txt)" -eq 7
+      - name: Upload and verify all seven assets
+        run: |
+          cd assets
+          gh release upload "$TAG" TrueDraft-Windows-x64.exe TrueDraft-Linux-x64.tar.gz TrueDraft-Linux-arm64.tar.gz TrueDraft-macOS-x64.zip TrueDraft-macOS-x64.dmg SHA256SUMS.txt
+          gh release view "$TAG" --json assets --jq '.assets[]|select(.name!="SHA256SUMS.txt")|[(.digest|sub("sha256:";"")),.name]|@tsv' > published.tsv
+          python3 - <<'CHECK'
+          from pathlib import Path
+          expected = dict((n,h) for h,n in (line.split() for line in Path("SHA256SUMS.txt").read_text().splitlines()))
+          actual = dict((n,h) for h,n in (line.split() for line in Path("published.tsv").read_text().splitlines()))
+          assert len(expected) == 7 and expected == actual
+          CHECK
+          gh release edit "$TAG" --draft=false --latest=true

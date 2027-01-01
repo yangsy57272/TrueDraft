@@ -1,0 +1,32 @@
+.library {container-type:inline-size; width:100%; max-width:35rem; margin:auto; color:#173e34}
+.library button {cursor:pointer; font:inherit; border:0; padding:0}
+.orbit {position:relative; aspect-ratio:1; touch-action:pan-y; border-radius:50%; background:radial-gradient(circle,#fffdf6 42%,#e6eadd 43%,transparent 69%); border:1px solid #b8c5ae}
+.shelf {position:absolute; inset:0; transition:transform .48s cubic-bezier(.22,.7,.28,1)}
+.book {position:absolute; top:3%; left:44%; width:12%; height:17%; transform-origin:50% 276.47%; transform:rotate(var(--angle)); border-radius:3% 8% 8% 3%; background:linear-gradient(90deg,#0002,transparent 6%,#fff3 8%,#0002 10%,transparent 13%),var(--cloth,#285e50); color:#fff8dc; box-shadow:0 2px #fff8df,0 4px #aca386,0 7px 12px #283c3026}
+.library .book {font:italic 4.6cqi Georgia,serif}
+.book:nth-child(3n+2){--cloth:#9d4a33}
+.book:nth-child(3n){--cloth:#305575}
+.book:nth-child(4n){--cloth:#84612f}
+.book::before {content:"";position:absolute;inset:9% 10% 9% 17%;border-block:1px solid #ffeabcaa}
+.book:hover,.book:focus-visible {filter:brightness(1.22)}
+.book[aria-current=true] {outline:2px solid #a15c2f;outline-offset:5px}
+.hub {position:absolute;inset:23%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2.6cqi;border-radius:50%;border:1px dashed #b1bba9}
+.hub small,.reader small {font:650 max(.68rem,2.2cqi) system-ui;letter-spacing:.14em;text-transform:uppercase;color:#86502d}
+.hub strong {font:500 5.6cqi/1.04 Georgia,"Songti SC",serif;letter-spacing:-.035em;max-width:91%;text-wrap:balance}
+.library .read,.reader article button {background:#164d40;color:white;padding:.65em 1.15em;border-radius:2em;font:600 max(.8rem,2.6cqi) system-ui}
+.turn {display:flex;align-items:center;justify-content:center;gap:1rem;font-size:.85rem;margin-top:1rem}
+.turn button,.reader form button {background:white;border:1px solid #b5c7bc;width:44px;height:44px;border-radius:50%;font-size:1.3rem;color:#174939}
+.library button:not(.book):hover {background:#286654;color:white}
+.reader {width:min(94vw,44rem);max-height:86dvh;border:0;border-radius:1.2rem;background:#fffdf7;color:#183d35;padding:clamp(1.2rem,5vw,3rem);overscroll-behavior:contain}
+.reader::backdrop {background:#0a241eb5;backdrop-filter:blur(6px)}
+.reader form {position:sticky;top:0;float:right}
+.reader h2 {font:normal clamp(2rem,5vw,3rem)/1.08 Georgia,"Songti SC",serif;margin:.6rem 0}
+.reader blockquote {border-left:3px solid #bb8959;padding-left:1em;margin:1.5rem 0}
+.reader article>p {font:1.18rem/1.75 Georgia,serif;color:#253932}
+.reader details {background:#ebf1e9;border-radius:.65rem;padding:.8rem;margin:1rem 0}
+.reader summary {cursor:pointer;font-weight:600}
+body:has(.reader[open]) {overflow:hidden}
+@media(prefers-reduced-motion:reduce){.shelf{transition:none}}
+.shelf {transform:rotate(var(--turn))}
+.book span {display:block;transform:rotate(calc(-1 * (var(--angle) + var(--turn))));transition:transform .48s cubic-bezier(.22,.7,.28,1)}
+@media(prefers-reduced-motion:reduce){.book span{transition:none}}

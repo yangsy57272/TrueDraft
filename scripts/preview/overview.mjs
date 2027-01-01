@@ -26,6 +26,7 @@ export function renderOverview(language) {
     [say("Private essay workspace", "私人文书工作台"), say("Keep school prompts, notes, drafts and edit history locally. Search and browse your material by category and page.", "在本地保存选校题目、素材、草稿和修改记录，分类、搜索并分页浏览资料。")],
   ];
   const cards = [
+    [heroFile, say("Writing workspace","写作工作台"), say("Browse drafts and saved material.","浏览草稿与素材。")],
     ["school-discovery.jpg", say("Schools and supplemental essays", "选校与补充文书"), say("Search by school name or prompt coverage, build your writing list and open each prompt's coaching workspace.", "按校名或题库覆盖状态搜索，建立文书清单，进入每道题的辅导工作区。截图为英文界面。")],
     ["essay-workspace.jpg", say("Personal statement and essay editor", "主文书与文书编辑器"), say("Keep track of the original prompt, draft, word budget and revision tools.", "同时查看原题、草稿、字数和修改工具。截图为英文界面。")],
     [zh ? "writing-workspace.jpg" : "writing-workspace.zh-CN.jpg", say("Simplified Chinese writing workspace", "英文文书工作台"), say("Switch between English and Simplified Chinese and see saved material counts at a glance.", "支持中英文界面切换，并在工作台查看私人资料数量。")],
@@ -60,7 +61,7 @@ export function renderOverview(language) {
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
   <meta name="twitter:image" content="${site}social-preview.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <script type="application/ld+json">${structured}</script>
   <title>${title}</title>
   <link rel="canonical" href="${canonical}">
@@ -69,6 +70,9 @@ export function renderOverview(language) {
   <link rel="alternate" hreflang="x-default" href="${site}">
   <link rel="stylesheet" href="./overview.css">
   <link rel="icon" href="./icon.png" type="image/png">
+  <link rel="stylesheet" href="./library.css">
+  <script type="module" src="./library.js"></script>
+  <script defer src="./viewer.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">${say("Skip to content", "跳转到主要内容")}</a>
@@ -83,7 +87,7 @@ export function renderOverview(language) {
     <section class="hero hero-product">
       <div>
         <a class="eyebrow" href="${release}">${say("Desktop", "桌面版")} v${version}</a>
-        <h1>${say("Make your own story the starting point.", "从自己的真实经历开始写作。")}</h1>
+        <h1>${say("Start with a story <em>only you can tell.</em>", "写下<em>你的故事。</em>")}</h1>
         <p class="intro">${say("Personal statements and supplemental essays in one free bilingual writing studio. Learn through practical exercises, annotated examples and a private desktop workspace.", "主文书与补充文书共用的免费双语写作工作台。通过实操练习、逐段示例解析和私人桌面工作区学习写作。")}</p>
         <div class="actions">
           <a class="button primary" href="./writing.html">${say("Writing lab", "写作实验室")}</a>
@@ -92,10 +96,9 @@ export function renderOverview(language) {
         </div>
         <p class="platforms">${say("macOS, Windows and Linux. Writing practice works without an AI connection.", "支持 macOS、Windows 和 Linux。写作练习无需 AI 连接。")}</p>
       </div>
-      <a class="product-preview" href="./${heroFile}">
-        <img src="./${heroFile}" width="1440" height="1000" alt="${say("TrueDraft desktop writing workspace showing fictional personal and supplemental essays", "TrueDraft 桌面文书工作台，展示虚构的主文书与补充文书")}">
-        <span>${say("View the writing workspace", "查看文书工作台")}</span>
-      </a>
+      <section id="essay-bank" class="library" aria-label="${say("Model essay library","示例文书库")}">
+        <a href="./writing.html">${say("Writing lab","写作实验室")}</a>
+      </section>
     </section>
     <section class="workflow" aria-labelledby="workflow">
       <h2 id="workflow">${say("Learn, plan and revise", "学习、规划与修改")}</h2>
